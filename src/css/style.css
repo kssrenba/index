@@ -18993,3 +18993,86 @@ ol.ranking.mode-season-ranks li.anime-item.season-card .meta > .season-card-scor
 ol.ranking.mode-season-ranks li.anime-item.season-card .meta > .season-card-score::after { display: none; }
 ol.ranking.mode-season-ranks li.anime-item.season-card .meta > .season-card-score .season-card-star { margin: 0; font-size: 12px; }
 ol.ranking.mode-season-ranks li.anime-item.season-card .meta > .season-card-score b { font-size: 14px; }
+
+/* Dock inferior inteligente (mobile): some ao rolar pra baixo e volta ao rolar
+   pra cima (classe .is-auto-hidden controlada pelo JS). O botão de topo desce
+   junto pra não ficar flutuando acima de um espaço vazio. */
+@media (max-width: 760px) {
+  html body > #mobileBottomNav.mobile-bottom-nav {
+    transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.24s ease, visibility 0s linear 0s, background 0.22s ease, box-shadow 0.22s ease !important;
+    will-change: transform;
+  }
+  html body > #mobileBottomNav.mobile-bottom-nav.is-auto-hidden {
+    transform: translateY(calc(100% + 28px + env(safe-area-inset-bottom, 0px))) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.24s ease, visibility 0s linear 0.3s !important;
+  }
+  html body > #scrollFab.scroll-fab {
+    transition: bottom 0.3s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.2s ease, transform 0.2s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+  }
+  body.nav-auto-hidden > #scrollFab.scroll-fab {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  html body > #mobileBottomNav.mobile-bottom-nav,
+  html body > #mobileBottomNav.mobile-bottom-nav.is-auto-hidden,
+  html body > #scrollFab.scroll-fab { transition: none !important; }
+}
+
+/* Dock mobile colado nas bordas, com o fundo estendido sob a barra de gestos */
+@media (max-width: 600px) {
+  html body > #mobileBottomNav.mobile-bottom-nav,
+  html body > #mobileBottomNav.mobile-bottom-nav.has-side-active {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    min-height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(255,255,255,0.08) !important;
+    border-radius: 0 !important;
+    background: var(--dock-bg, #0b0b0b) !important;
+    background-color: var(--dock-bg, #0b0b0b) !important;
+    box-shadow: 0 -8px 24px -6px rgba(0,0,0,0.6) !important;
+  }
+  html body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body > #scrollFab.scroll-fab { bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* Dock mobile: item ativo só com o ícone colorido (sem caixa e sem barrinha) */
+@media (max-width: 600px) {
+  html body > #mobileBottomNav .mobile-nav-btn.active:not(.mobile-nav-btn--menu),
+  html body > #mobileBottomNav.has-side-active .mobile-nav-btn.active:not(.mobile-nav-btn--menu) {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    color: var(--nav-color, #fff) !important;
+  }
+  html body > #mobileBottomNav .mobile-nav-btn::before,
+  html body > #mobileBottomNav .mobile-nav-btn::after,
+  html body > #mobileBottomNav .mobile-nav-btn.active::before,
+  html body > #mobileBottomNav .mobile-nav-btn.active::after {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+/* Desktop: botão de recolher o drawer visível, porém indisponível (drawer sempre expandido) */
+@media (min-width: 1024px) {
+  html body .category-drawer .drawer-expand:disabled,
+  html body .category-drawer .drawer-expand:disabled:hover,
+  html body .category-drawer .drawer-expand:disabled:active {
+    display: inline-flex !important;
+    background: transparent !important;
+    color: rgba(255,255,255,0.22) !important;
+    opacity: 0.62 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+  }
+}

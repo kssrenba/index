@@ -7869,6 +7869,23 @@ function getMetaFor(animeId) {
         mobileBottomNavEl.classList.toggle('has-side-active', hasAccent);
         if (hasAccent) mobileBottomNavEl.style.setProperty('--mobile-nav-accent', accent);
         else mobileBottomNavEl.style.removeProperty('--mobile-nav-accent');
+        // Cor final do dock (6% do accent sobre #0b0b0b) usada no fundo e no theme-color
+        let dockColor = '#0b0b0b';
+        if (hasAccent && /^#/.test(accent)) {
+          const a = hexToRgb(accent), base = 11, k = 0.0;
+          const mix = v => Math.round(v * k + base * (1 - k));
+          dockColor = '#' + [mix(a.r), mix(a.g), mix(a.b)]
+            .map(v => v.toString(16).padStart(2, '0')).join('');
+        }
+        mobileBottomNavEl.style.setProperty('--dock-bg', dockColor);
+        document.documentElement.style.setProperty('--dock-bg', dockColor);
+        let themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (!themeMeta) {
+          themeMeta = document.createElement('meta');
+          themeMeta.name = 'theme-color';
+          document.head.appendChild(themeMeta);
+        }
+        themeMeta.content = dockColor;
       }
     }
 
@@ -7999,7 +8016,11 @@ function getMetaFor(animeId) {
       // (valor '0' salvo), essa escolha é respeitada.
       const savedExpanded = localStorage.getItem(DRAWER_EXPANDED_KEY);
       const isDesktopDrawer = window.matchMedia('(min-width: 1024px)').matches;
-      if (savedExpanded === '1' || (savedExpanded === null && isDesktopDrawer)) setDrawerExpanded(true, false);
+      // Desktop: o drawer fica sempre expandido (botão de recolher removido).
+      if (isDesktopDrawer || savedExpanded === '1') setDrawerExpanded(true, false);
+      window.matchMedia('(min-width: 1024px)').addEventListener('change', (ev) => {
+        if (ev.matches) setDrawerExpanded(true, false);
+      });
     } catch (e) {
       if (window.matchMedia('(min-width: 1024px)').matches) setDrawerExpanded(true, false);
     }
@@ -12710,6 +12731,8 @@ function getMetaFor(animeId) {
       const k = (e.key || '').toLowerCase();
       if (k !== 't' && k !== 'f') return;
       if (!isDrawerOpen) return;
+      // Desktop: o drawer não recolhe mais, então T/F não fazem nada.
+      if (window.matchMedia('(min-width: 1024px)').matches) return;
       const t = e.target;
       const tag = (t && t.tagName) || '';
       if (t && (t.isContentEditable || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) return;
@@ -13404,6 +13427,94 @@ function getCalendarItems() {
         event.stopPropagation();
         scrollToTop();
       }, true);
+    })();
+
+    // ── Dock inferior "inteligente" (mobile) ──
+    // Some sozinho ao rolar a página pra baixo e volta ao rolar pra cima, ao
+    // chegar no topo/rodapé da página, ou quando o drawer/lightbox abre.
+    // O visual vem do CSS (.is-auto-hidden); aqui só se decide quando.
+    (function initSmartBottomNav() {
+      const nav = document.getElementById('mobileBottomNav');
+      if (!nav) return;
+      const mq = window.matchMedia('(max-width: 760px)');
+      const TOP_ZONE = 60;      // perto do topo: sempre visível
+      const HIDE_AFTER = 120;   // só esconde depois de rolar isso
+      const THRESHOLD = 10;     // ignora tremidas pequenas
+      const JUMP = 600;         // salto grande (restaurar scroll, trocar de lista): mostra
+      // Quem rola pode ser a janela, o <html> ou o <body> (depende do CSS/navegador):
+      // lê o maior scrollTop entre eles em vez de confiar só em window.scrollY.
+      function readScroll() {
+        const root = document.scrollingElement || document.documentElement;
+        let best = root;
+        [document.documentElement, document.body].forEach(el => {
+          if (el && (el.scrollTop || 0) > (best.scrollTop || 0)) best = el;
+        });
+        const y = Math.max(window.scrollY || 0, best.scrollTop || 0);
+        const max = best.scrollHeight - (best.clientHeight || window.innerHeight);
+        return { y, max };
+      }
+
+      let lastY = readScroll().y;
+      let accum = 0;
+      let hidden = false;
+      let ticking = false;
+
+      function overlayOpen() {
+        const drawer = document.getElementById('categoryDrawer');
+        const lb = document.getElementById('posterLightbox');
+        return !!((drawer && drawer.classList.contains('show')) || (lb && lb.classList.contains('open')));
+      }
+
+      function setHidden(value) {
+        if (hidden === value) return;
+        hidden = value;
+        nav.classList.toggle('is-auto-hidden', value);
+        document.body.classList.toggle('nav-auto-hidden', value);
+      }
+
+      function update() {
+        ticking = false;
+        const s = readScroll();
+        const y = Math.max(0, s.y);
+        const maxY = s.max;
+        const dy = y - lastY;
+        lastY = y;
+        if (!mq.matches || overlayOpen()) { accum = 0; setHidden(false); return; }
+        if (y <= TOP_ZONE || y >= maxY - 8 || Math.abs(dy) > JUMP) { accum = 0; setHidden(false); return; }
+        if (dy === 0) return;
+        accum = (accum !== 0 && (accum > 0) === (dy > 0)) ? accum + dy : dy;
+        if (accum > THRESHOLD && y > HIDE_AFTER) setHidden(true);
+        else if (accum < -THRESHOLD) setHidden(false);
+      }
+
+      // Captura em document: pega o scroll da janela e também o de html/body;
+      // ignora contêineres internos (drawer, lightbox, carrosséis).
+      document.addEventListener('scroll', (event) => {
+        const t = event.target;
+        if (t !== document && t !== document.documentElement && t !== document.body) return;
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+      }, { passive: true, capture: true });
+
+      const reset = () => { accum = 0; lastY = readScroll().y; setHidden(false); };
+      // A barra de endereço do navegador recolhe ao rolar e dispara "resize"
+      // (só a altura muda): só reseta quando a LARGURA muda (girar a tela etc.).
+      let lastW = window.innerWidth;
+      window.addEventListener('resize', () => {
+        if (window.innerWidth !== lastW) { lastW = window.innerWidth; reset(); }
+      });
+      window.addEventListener('orientationchange', reset);
+      if (mq.addEventListener) mq.addEventListener('change', reset);
+
+      // Drawer/lightbox abrindo: garante o dock visível ao voltar.
+      const watch = new MutationObserver(() => { if (overlayOpen()) reset(); });
+      ['categoryDrawer', 'posterLightbox'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) watch.observe(el, { attributes: true, attributeFilter: ['class'] });
+      });
+
+      window.__showMobileNav = reset;
     })();
     initReleaseCalendar();
     updatePageTexts();
