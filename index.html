@@ -1,0 +1,595 @@
+<!doctype html>
+    <html lang="pt-br">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <meta name="myhtml-build" content="performance-v30-season-movie-ranks-v7" />
+      <title>myhtml</title>
+      <link id="siteFavicon" rel="icon" href="assets/icon-site.webp" type="image/webp">
+      <link id="siteManifest" rel="manifest" href="manifest.json">
+      <meta name="theme-color" content="#030303">
+      <link id="siteAppleTouchIcon" rel="apple-touch-icon" href="assets/icon-192.png">
+      <meta name="mobile-web-app-capable" content="yes">
+      <meta name="apple-mobile-web-app-capable" content="yes">
+      <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+      <meta name="apple-mobile-web-app-title" content="myhtml">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+      <script>
+        // Cria uma versão a partir dos bytes dos ícones. Quando qualquer imagem
+        // for trocada mantendo o mesmo nome, o navegador passa a enxergar uma
+        // URL nova e atualiza também o ícone do PWA já instalado.
+        (function () {
+          const ICON_FILES = [
+            'assets/icon-site.webp',
+            'assets/icon-192.png',
+            'assets/icon-512.png'
+          ];
+
+          function hashBytes(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let hash = 2166136261;
+            for (let i = 0; i < bytes.length; i += 1) {
+              hash ^= bytes[i];
+              hash = Math.imul(hash, 16777619);
+            }
+            return `${bytes.length.toString(36)}${(hash >>> 0).toString(36)}`;
+          }
+
+          function withIconVersion(path, version) {
+            const url = new URL(path, document.baseURI);
+            url.searchParams.set('iconVersion', version);
+            return url.href;
+          }
+
+          async function refreshPwaIconVersion() {
+            try {
+              const versions = await Promise.all(
+                ICON_FILES.map(async (path) => {
+                  const response = await fetch(path, { cache: 'no-cache' });
+                  if (!response.ok) throw new Error(`Icon not found: ${path}`);
+                  return hashBytes(await response.arrayBuffer());
+                })
+              );
+
+              const version = versions.join('-');
+              const manifest = document.getElementById('siteManifest');
+              const favicon = document.getElementById('siteFavicon');
+              const appleIcon = document.getElementById('siteAppleTouchIcon');
+
+              if (manifest) manifest.href = withIconVersion('manifest.json', version);
+              if (favicon) favicon.href = withIconVersion(ICON_FILES[0], versions[0]);
+              if (appleIcon) appleIcon.href = withIconVersion(ICON_FILES[1], versions[1]);
+
+              try {
+                localStorage.setItem('myhtml_pwa_icon_version', version);
+              } catch (e) {}
+
+              return version;
+            } catch (error) {
+              // Se estiver offline, mantém os ícones que já estavam disponíveis.
+              return null;
+            }
+          }
+
+          window.refreshPwaIconVersion = refreshPwaIconVersion;
+          window.addEventListener('load', () => {
+            const scheduleRefresh = () => refreshPwaIconVersion();
+            if ('requestIdleCallback' in window) {
+              requestIdleCallback(scheduleRefresh, { timeout: 2500 });
+            } else {
+              setTimeout(scheduleRefresh, 1200);
+            }
+          });
+          let lastIconRefreshAt = 0;
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && Date.now() - lastIconRefreshAt > 300000) {
+              lastIconRefreshAt = Date.now();
+              refreshPwaIconVersion();
+            }
+          });
+        })();
+      </script>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+      <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
+      <link rel="preload" href="info.js?v=season-movie-ranks-v7" as="script">
+      <link rel="preload" href="script.js?v=season-movie-ranks-v7" as="script">
+      <link rel="stylesheet" href="style.css?v=season-movie-ranks-v7">
+
+    </head>
+
+    <body>
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+      <aside class="category-drawer" id="categoryDrawer" aria-hidden="true">
+        <div class="drawer-top">
+          <div class="drawer-top-text">
+            <span class="drawer-eyebrow"> ©2025-2026 myhtml - <a href="https://github.com/abnerssk" class="drawer-eyebrow-credits" id="creditsTrigger" target="_blank" rel="noopener noreferrer">abnerssk</a></span>
+            <h2 class="drawer-title" id="drawerTitleEl">You Decided That:</h2>
+
+          </div>
+          <div class="drawer-title-trio" aria-hidden="true">
+            <h2 class="drawer-title dtt-search">リサーチはここから始まります</h2>
+            <h2 class="drawer-title dtt-ranks">私のランキング</h2>
+            <h2 class="drawer-title dtt-lists">自分用のリスト</h2>
+          </div>
+          <div class="drawer-top-actions">
+            <button class="drawer-expand" id="drawerExpandBtn" aria-label="Expandir" aria-pressed="false" data-tooltip="Expand">
+              <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 8V3h5"></path>
+                <path d="M21 8V3h-5"></path>
+                <path d="M3 16v5h5"></path>
+                <path d="M21 16v5h-5"></path>
+              </svg>
+              <svg class="icon-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3v5H3"></path>
+                <path d="M16 3v5h5"></path>
+                <path d="M8 21v-5H3"></path>
+                <path d="M16 21v-5h5"></path>
+              </svg>
+            </button>
+            <button class="drawer-close" id="drawerCloseBtn" aria-label="Fechar" data-tooltip="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="drawer-tabs" role="tablist">
+          <button class="drawer-tab active" data-tab="ranks" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 21h8"></path>
+              <path d="M12 17v4"></path>
+              <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"></path>
+              <path d="M17 5h2.5a1 1 0 0 1 1 1v1a3 3 0 0 1-3 3"></path>
+              <path d="M7 5H4.5a1 1 0 0 0-1 1v1a3 3 0 0 0 3 3"></path>
+            </svg>
+            MyRanks
+          </button>
+          <button class="drawer-tab" data-tab="search" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            Search
+          </button>
+          <button class="drawer-tab" data-tab="lists" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            MyLists
+          </button>
+        </div>
+
+        <div class="drawer-content">
+          <div class="drawer-panel active" data-panel="ranks">
+            <div class="drawer-section">
+              <div class="drawer-section-title">My Main Anime Ranks</div>
+              <div class="drawer-grid">
+                <button class="drawer-item" data-mode="all" role="menuitem" style="--cat-color: #e2e8f0;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">All Animes</span>
+                    <span class="drawer-item-count" data-count-mode="all"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+                <button class="drawer-item" data-mode="seasonRanks" role="menuitem" style="--cat-color: #cbd5e1;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-3 6h6L7 7Z"></path><path d="M17 7l-3 6h6l-3-6Z"></path><path d="M8 21h8"></path></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">Seasons &amp; Movies</span>
+                    <span class="drawer-item-count" data-count-mode="seasonRanks"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="drawer-section">
+              <div class="drawer-section-title">My Sub 5 Anime Ranks</div>
+              <div class="drawer-grid">
+                <button class="drawer-item" data-mode="romance" role="menuitem" style="--cat-color: #f472b6;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.7-4.35-9.3-8.2C1 10 1.6 6.6 4.4 5.2 6.6 4.1 9 4.9 12 8c3-3.1 5.4-3.9 7.6-2.8 2.8 1.4 3.4 4.8 1.7 7.6C18.7 16.65 12 21 12 21Z"></path></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">Romance Anime</span>
+                    <span class="drawer-item-count" data-count-mode="romance"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+                <button class="drawer-item" data-mode="isekai" role="menuitem" style="--cat-color: #a78bfa;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">Isekai &amp; Reincarnation</span>
+                    <span class="drawer-item-count" data-count-mode="isekai"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+                <button class="drawer-item" data-mode="sports" role="menuitem" style="--cat-color: #facc15;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"></path></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">Sport Anime</span>
+                    <span class="drawer-item-count" data-count-mode="sports"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+                <button class="drawer-item" data-mode="mecha" role="menuitem" style="--cat-color: #38bdf8;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">Mecha/Cyberpunk</span>
+                    <span class="drawer-item-count" data-count-mode="mecha"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="drawer-lists-col">
+          <div class="drawer-panel" data-panel="lists">
+            <div class="drawer-section">
+              <div class="drawer-section-title">My Principal Anime Lists</div>
+              <div class="drawer-grid">
+                <button class="drawer-item" data-mode="watching" role="menuitem" style="--cat-color: #2dd4bf;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8.5v7l6-3.5-6-3.5Z"></path></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">Watching Now</span>
+                    <span class="drawer-item-count" data-count-mode="watching"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+                <button class="drawer-item" data-mode="plan" role="menuitem" style="--cat-color: #f59e0b;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21 12 16.5 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"></path></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">Plan to Watch</span>
+                    <span class="drawer-item-count" data-count-mode="plan"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="drawer-panel" data-panel="lists">
+            <div class="drawer-section">
+              <div class="drawer-section-title">Secondary Anime Lists</div>
+              <div class="drawer-grid">
+                <button class="drawer-item" data-mode="incomplete" role="menuitem" style="--cat-color: #f87171;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">Incomplete Anime</span>
+                    <span class="drawer-item-count" data-count-mode="incomplete"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+                <button class="drawer-item" data-mode="announced" role="menuitem" style="--cat-color: #34d399;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">Coming Soon</span>
+                    <span class="drawer-item-count" data-count-mode="announced"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+                <button class="drawer-item" data-mode="favEpisodes" role="menuitem" style="--cat-color: #3b82f6;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"></rect><path d="M8 21h8"></path><path d="M12 18v3"></path></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">Peak Episodes</span>
+                    <span class="drawer-item-count" data-count-mode="favEpisodes"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+                <button class="drawer-item" data-mode="trueCharacters" role="menuitem" style="--cat-color: #f472b6;">
+                  <span class="drawer-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="8" r="5"></circle></svg>
+                  </span>
+                  <span class="drawer-item-text">
+                    <span class="label">True Characters</span>
+                    <span class="drawer-item-count" data-count-mode="trueCharacters"></span>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          </div>
+
+          <div class="drawer-panel search-panel-live" data-panel="search">
+            <div class="search-drawer-input-wrap">
+              <div class="search-box-drawer" id="searchBoxDrawer">
+                <span class="search-icon-shell" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                </span>
+                <div class="search-input-ghost-wrap">
+                  <span class="search-ghost-hint" id="searchGhostHint" aria-hidden="true"></span>
+                  <input type="text" id="searchDrawerInput" placeholder="search anime, character or list" autocomplete="off" autocapitalize="off" spellcheck="false">
+                </div>
+                <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Limpar busca" tabindex="-1">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="M6 6l12 12"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="search-stage">
+              <div class="search-preview-blur" aria-hidden="true">
+                <div class="search-marquee-row search-marquee-row-right">
+                  <div class="search-marquee-track" id="searchMarqueeRight"></div>
+                </div>
+                <div class="search-marquee-row search-marquee-row-left">
+                  <div class="search-marquee-track" id="searchMarqueeLeft"></div>
+                </div>
+                <div class="search-marquee-row search-marquee-row-right">
+                  <div class="search-marquee-track" id="searchMarqueeRight2"></div>
+                </div>
+              </div>
+
+              <div class="search-drawer-results" id="searchDrawerResults"></div>
+
+              <div class="slash-command-list" id="slashCommandList" role="listbox" aria-hidden="true"></div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <div class="wrap">
+        <header class="page-header">
+          <div class="header-content">
+            <h1 class="title" id="pageTitle"></h1>
+            <div>
+              <div class="subtitle legend" aria-live="polite">
+                <div class="subtitle-left">
+                  <span class="subtitle-main">
+                    <span class="legend-item"><span class="pause-icon">IC</span><span class="legend-text">more to watch</span></span>
+                    <span class="legend-item"><span class="rewatch-icon">RW</span><span class="legend-text">anime i’m rewatching</span></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="header-controls">
+            <button id="calendarBtn" class="calendar-toggle-btn" type="button" disabled data-tooltip="Unavailable" aria-label="Unavailable" aria-disabled="true" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M16 3v4M8 3v4M3 10h18"></path>
+                <path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"></path>
+              </svg>
+            </button>
+            <button id="randomPlanBtn" class="calendar-toggle-btn" type="button" hidden data-tooltip="Random Anime" aria-label="Random Anime">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h2.4c1.55 0 3.02 0.72 3.96 1.95l5.28 6.9A4.02 4.02 0 0 0 19 17h2"></path>
+                <path d="M4 17h2.4c1.55 0 3.02-0.72 3.96-1.95l5.28-6.9A4.02 4.02 0 0 1 19 7h2"></path>
+                <path d="m18.2 4 2.8 3-2.8 3"></path>
+                <path d="m18.2 14 2.8 3-2.8 3"></path>
+              </svg>
+            </button>
+            <div class="filter-wrapper">
+              <button id="filterBtn" class="filter-btn icon-only" type="button" data-tooltip="Drawer" aria-expanded="false" aria-haspopup="true" aria-controls="categoryDrawer" aria-label="Drawer">
+                <span class="left-pill">
+                  <svg class="icon-left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"></path>
+                  </svg>
+                  <span class="filter-text" id="filterBtnText"></span>
+                </span>
+                <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+
+        <div id="rankingContainer">
+          <ol class="ranking" id="animeRankingList"></ol>
+        </div>
+
+        <div id="releaseCalendarView" class="release-calendar-view" hidden aria-hidden="true"></div>
+
+        <div class="load-more-container">
+          <button id="toggleBtn" class="toggle-btn" style="display:none;">
+            <span id="btnText">Mostrar Tudo</span>
+            <span class="arrow"></span>
+          </button>
+        </div>
+
+        <footer class="site-footer"></footer>
+      </div>
+
+      <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navegação principal mobile">
+        <button type="button" class="mobile-nav-btn" data-mobile-mode="all" style="--nav-color:#e2e8f0" aria-label="Abrir All Ranking">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-mobile-action="search" style="--nav-color:#ffffff" aria-label="Abrir busca">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        </button>
+        <button type="button" class="mobile-nav-btn mobile-nav-btn--menu" data-mobile-action="menu" aria-label="Abrir menu de listas" aria-expanded="false" aria-controls="categoryDrawer">
+          <span class="mobile-nav-menu-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"></path></svg>
+          </span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-mobile-mode="watching" style="--nav-color:#2dd4bf" aria-label="Abrir Watching Now">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8.5v7l6-3.5-6-3.5Z"></path></svg>
+        </button>
+        <button type="button" class="mobile-nav-btn" id="mobilePlanCalendarBtn" data-mobile-mode="plan" style="--nav-color:#f59e0b" aria-label="Abrir Plan to Watch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21 12 16.5 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"></path></svg>
+        </button>
+      </nav>
+
+      <button type="button" class="scroll-fab" id="scrollFab" aria-label="Ir para o final ou para o topo da página">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </button>
+
+      <div class="poster-lightbox" id="posterLightbox" aria-hidden="true">
+        <div class="poster-lightbox-ambient" id="posterLightboxAmbient">
+          <img id="posterLightboxAmbientImg" src="" alt="" aria-hidden="true">
+        </div>
+        <!-- Filtro de nitidez (unsharp leve) usado no banner -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <filter id="lbBannerSharpen" color-interpolation-filters="sRGB">
+            <feConvolveMatrix order="3" preserveAlpha="true"
+              kernelMatrix="0 -0.35 0  -0.35 2.4 -0.35  0 -0.35 0" />
+          </filter>
+        </svg>
+        <div class="poster-lightbox-banner" id="posterLightboxBanner" aria-hidden="true">
+          <img id="posterLightboxBannerImgBlur" class="poster-lightbox-banner-blur" src="" alt="" aria-hidden="true">
+          <img id="posterLightboxBannerImg" src="" alt="" aria-hidden="true">
+        </div>
+        <button type="button" class="poster-lightbox-calendar" id="posterLightboxCalendar" aria-label="Go to the Calendar" data-tooltip="Go to the Calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 10h18"></path>
+            <path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"></path>
+          </svg>
+        </button>
+        <button type="button" class="poster-lightbox-sound" id="posterLightboxSound" aria-label="Mute (M)" data-tooltip="Mute (M)" aria-pressed="false">
+          <svg class="poster-lightbox-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M18 6a8.5 8.5 0 0 1 0 12"></path>
+          </svg>
+          <svg class="poster-lightbox-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+            <path d="m16 9 5 5"></path>
+            <path d="m21 9-5 5"></path>
+          </svg>
+        </button>
+        <button type="button" class="poster-lightbox-search" id="posterLightboxSearch" aria-label="Search in Drawer" data-tooltip="Search in Drawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4.2-4.2"></path>
+          </svg>
+        </button>
+        <button type="button" class="poster-lightbox-randomizer" id="posterLightboxRandomizer" aria-label="Escolher Other Random Anime" data-tooltip="Other Random Anime" aria-hidden="true" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h2.4c1.55 0 3.02 0.72 3.96 1.95l5.28 6.9A4.02 4.02 0 0 0 19 17h2"></path>
+                <path d="M4 17h2.4c1.55 0 3.02-0.72 3.96-1.95l5.28-6.9A4.02 4.02 0 0 1 19 7h2"></path>
+                <path d="m18.2 4 2.8 3-2.8 3"></path>
+                <path d="m18.2 14 2.8 3-2.8 3"></path>
+              </svg>
+        </button>
+        <button type="button" class="poster-lightbox-close" id="posterLightboxClose" aria-label="Close" data-tooltip="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="M6 6l12 12"></path>
+          </svg>
+        </button>
+        <figure class="poster-lightbox-figure">
+          <div id="posterLightboxSimpleCaption" class="poster-lightbox-simple-caption"></div>
+          <div class="poster-lightbox-media">
+            <div class="poster-lightbox-image-wrap">
+              <img id="posterLightboxImg" src="" alt="">
+              <div id="posterLightboxAnnounce" class="poster-lightbox-announce"></div>
+            </div>
+            <div id="posterLightboxMediaCategory" class="poster-lightbox-media-category"></div>
+            <div id="posterLightboxMediaWatchNow" class="poster-lightbox-media-watchnow"></div>
+          </div>
+          <div id="posterLightboxSimpleCategory" class="poster-lightbox-simple-category"></div>
+          <div id="posterLightboxSimpleLink" class="poster-lightbox-simple-link"></div>
+          <div class="poster-lightbox-panel">
+            <div id="posterLightboxHeroRank" class="poster-lightbox-hero-rank" aria-hidden="true"></div>
+            <figcaption id="posterLightboxTitle" class="poster-lightbox-title"></figcaption>
+            <div id="posterLightboxInfo" class="poster-lightbox-info"></div>
+            <div id="posterLightboxList" class="poster-lightbox-list"></div>
+            <div id="posterLightboxMeta" class="rank-meta"></div>
+            <div id="posterLightboxMoreInfo" class="poster-lightbox-more-info"></div>
+            <div id="posterLightboxMal" class="rank-mal"></div>
+            <div id="posterLightboxCharacters" class="poster-lightbox-characters"></div>
+          </div>
+        </figure>
+        <div class="poster-lightbox-scroll-indicator" id="posterLightboxScrollIndicator" aria-hidden="true">
+          <span class="poster-lightbox-scroll-indicator-line"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m7 10 5 5 5-5"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ── Zoom mobile do poster-lightbox: ao tocar na imagem pequena (layout
+          lado a lado do mobile), ela aparece ampliada e centralizada por cima
+          de tudo. Só é ativado via JS quando a media query de mobile bate. ── -->
+      <div class="poster-lightbox-zoom" id="posterLightboxZoom" aria-hidden="true">
+        <img id="posterLightboxZoomImg" src="" alt="">
+      </div>
+
+      <script defer src="info.js?v=season-movie-ranks-v7"></script>
+      <script defer src="script.js?v=season-movie-ranks-v7"></script>
+
+      <script>
+        // Registra e atualiza o service worker sem reutilizar uma cópia antiga.
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('DOMContentLoaded', () => {
+            navigator.serviceWorker
+              // A versão na URL força o navegador a instalar esta revisão do
+              // worker, inclusive para quem ainda tem um cache antigo ativo.
+              .register('service-worker.js?v=season-movie-ranks-v7', { updateViaCache: 'none' })
+              // register já faz a verificação de atualização, sem recarregar a tela.
+              .then(() => navigator.serviceWorker.ready)
+              .catch(() => {});
+          });
+        }
+      </script>
+    </body>
+    </html>
