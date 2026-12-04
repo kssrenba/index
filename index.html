@@ -5,10 +5,10 @@
       <meta name="viewport" content="width=device-width,initial-scale=1" />
       <meta name="myhtml-build" content="performance-v30-season-movie-ranks-v7" />
       <title>myhtml</title>
-      <link id="siteFavicon" rel="icon" href="assets/icon-site.webp" type="image/webp">
+      <link id="siteFavicon" rel="icon" href="assets/icons/icon-site.webp" type="image/webp">
       <link id="siteManifest" rel="manifest" href="manifest.json">
       <meta name="theme-color" content="#030303">
-      <link id="siteAppleTouchIcon" rel="apple-touch-icon" href="assets/icon-192.png">
+      <link id="siteAppleTouchIcon" rel="apple-touch-icon" href="assets/icons/icon-192.png">
       <meta name="mobile-web-app-capable" content="yes">
       <meta name="apple-mobile-web-app-capable" content="yes">
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,9 +22,9 @@
         // URL nova e atualiza também o ícone do PWA já instalado.
         (function () {
           const ICON_FILES = [
-            'assets/icon-site.webp',
-            'assets/icon-192.png',
-            'assets/icon-512.png'
+            'assets/icons/icon-site.webp',
+            'assets/icons/icon-192.png',
+            'assets/icons/icon-512.png'
           ];
 
           function hashBytes(buffer) {
@@ -93,9 +93,9 @@
       </script>
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
       <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
-      <link rel="preload" href="info.js?v=season-movie-ranks-v7" as="script">
-      <link rel="preload" href="script.js?v=season-movie-ranks-v7" as="script">
-      <link rel="stylesheet" href="style.css?v=season-movie-ranks-v7">
+      <link rel="preload" href="src/data/info.js?v=season-movie-ranks-v7" as="script">
+      <link rel="preload" href="src/js/script.js?v=season-movie-ranks-v7" as="script">
+      <link rel="stylesheet" href="src/css/style.css?v=season-movie-ranks-v7">
 
     </head>
 
@@ -574,8 +574,8 @@
         <img id="posterLightboxZoomImg" src="" alt="">
       </div>
 
-      <script defer src="info.js?v=season-movie-ranks-v7"></script>
-      <script defer src="script.js?v=season-movie-ranks-v7"></script>
+      <script defer src="src/data/info.js?v=season-movie-ranks-v7"></script>
+      <script defer src="src/js/script.js?v=season-movie-ranks-v7"></script>
 
       <script>
         // Registra e atualiza o service worker sem reutilizar uma cópia antiga.

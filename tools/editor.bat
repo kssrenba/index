@@ -5,27 +5,27 @@ chcp 65001 >nul 2>&1
 title Anime Manager
 color 07
 
-set "base=C:\Users\Pichau\Desktop\myhtml"
+for %%I in ("%~dp0..") do set "base=%%~fI"
 set "res=%temp%\anime_res.txt"
 set "esc=0"
 
 :MENU
 cls
 echo.
-echo ANIME MANAGER
+echo Anime Manager
 echo.
-echo 1 - MOVE IMAGES
-echo 2 - DEL IMAGES
-echo 3 - EXIT
-echo 4 - COPY IMAGES
+echo 1 - Move Images
+echo 2 - Copy Images
+echo 3 - Del Images
+echo 4 - Exit
 echo.
 call :ASK "Escolha uma opção:" op
 if "%esc%"=="1" goto MENU
 
 if "%op%"=="1" goto MOVER
-if "%op%"=="2" goto DELETAR
-if "%op%"=="3" goto SAIR
-if "%op%"=="4" goto COPIAR
+if "%op%"=="2" goto COPIAR
+if "%op%"=="3" goto DELETAR
+if "%op%"=="4" goto SAIR
 
 call :PAUSA "Opção inválida."
 goto MENU
@@ -84,6 +84,33 @@ echo Anime : !origemName!  -^>  !destinoName!
 echo ID    : !anime!
 echo.
 
+set /a found=0
+for %%N in (1 2 3 4) do (
+    set "p=!origem%%N!"
+    call :FIND_MATCHING "!p!"
+)
+
+if !found! EQU 0 (
+    echo Nenhum arquivo encontrado.
+    call :PAUSA_MENU_L
+    goto MENU
+)
+
+if !found! EQU 1 (
+    echo Encontrado: 1 arquivo
+) else (
+    echo Encontrados: !found! arquivos
+)
+echo.
+set "confirm="
+call :ASK "Confirmar movimento? S/N:" confirm
+if "%esc%"=="1" goto MENU
+if /i not "%confirm%"=="S" (
+    call :PAUSA "Movimento cancelado."
+    goto MENU
+)
+
+echo.
 set /a moved=0
 
 for %%N in (1 2 3) do (
@@ -101,9 +128,9 @@ if !moved! EQU 0 (
 ) else (
     echo.
     if !moved! EQU 1 (
-        echo Total Movido: 1 arquivo.
+        echo Total movido: 1 arquivo.
     ) else (
-        echo Total Movido: !moved! arquivos.
+        echo Total movido: !moved! arquivos.
     )
 )
 call :PAUSA_MENU_L
@@ -163,6 +190,33 @@ echo Anime : !origemName!  -^>  !destinoName!
 echo ID    : !anime!
 echo.
 
+set /a found=0
+for %%N in (1 2 3 4) do (
+    set "p=!origem%%N!"
+    call :FIND_MATCHING "!p!"
+)
+
+if !found! EQU 0 (
+    echo Nenhum arquivo encontrado.
+    call :PAUSA_MENU_L
+    goto MENU
+)
+
+if !found! EQU 1 (
+    echo Encontrado: 1 arquivo
+) else (
+    echo Encontrados: !found! arquivos
+)
+echo.
+set "confirm="
+call :ASK "Confirmar cópia? S/N:" confirm
+if "%esc%"=="1" goto MENU
+if /i not "%confirm%"=="S" (
+    call :PAUSA "Cópia cancelada."
+    goto MENU
+)
+
+echo.
 set /a copied=0
 
 for %%N in (1 2 3) do (
@@ -207,14 +261,18 @@ call :PAUSA "Grupo inválido."
 goto MENU
 
 :DELETE_GROUP_OK
-call :ASK "ID ou nome do anime:" anime
+call :SET_GROUP "%grupo%" apagar
+
+set "cand=%temp%\anime_cand.txt"
+break > "%cand%"
+for %%N in (1 2 3 4) do call :LIST_NAMES "!apagar%%N!"
+
+call :ASK "ID ou nome do anime:" anime "%cand%"
 if "%esc%"=="1" goto MENU
 if not defined anime (
     call :PAUSA "O nome do anime não pode ficar vazio."
     goto MENU
 )
-
-call :SET_GROUP "%grupo%" apagar
 
 cls
 echo.
@@ -312,28 +370,28 @@ set "%prefix%Name="
 
 if "%num%"=="1" (
     set "%prefix%Name=Plan to Watch"
-    set "%prefix%1=%base%\plantowatch-images\plantowatch"
-    set "%prefix%2=%base%\plantowatch-images\plantowatch-search"
-    set "%prefix%3=%base%\plantowatch-images\plantowatch-sequels"
-    set "%prefix%4=%base%\plantowatch-images\plantowatch-banner"
+    set "%prefix%1=%base%\assets\images\plantowatch-images\plantowatch"
+    set "%prefix%2=%base%\assets\images\plantowatch-images\plantowatch-search"
+    set "%prefix%3=%base%\assets\images\plantowatch-images\plantowatch-sequels"
+    set "%prefix%4=%base%\assets\images\plantowatch-images\plantowatch-banner"
     exit /b
 )
 
 if "%num%"=="2" (
     set "%prefix%Name=Watching Now"
-    set "%prefix%1=%base%\watchingnow-images\watchingnow"
-    set "%prefix%2=%base%\watchingnow-images\watchingnow-search"
-    set "%prefix%3=%base%\watchingnow-images\watchingnow-sequels"
-    set "%prefix%4=%base%\watchingnow-images\watchingnow-banner"
+    set "%prefix%1=%base%\assets\images\watchingnow-images\watchingnow"
+    set "%prefix%2=%base%\assets\images\watchingnow-images\watchingnow-search"
+    set "%prefix%3=%base%\assets\images\watchingnow-images\watchingnow-sequels"
+    set "%prefix%4=%base%\assets\images\watchingnow-images\watchingnow-banner"
     exit /b
 )
 
 if "%num%"=="3" (
     set "%prefix%Name=MyRanks"
-    set "%prefix%1=%base%\myranks-images\myranks"
-    set "%prefix%2=%base%\myranks-images\myranks-search"
-    set "%prefix%3=%base%\myranks-images\myranks-sequels"
-    set "%prefix%4=%base%\myranks-images\myranks-banner"
+    set "%prefix%1=%base%\assets\images\myranks-images\myranks"
+    set "%prefix%2=%base%\assets\images\myranks-images\myranks-search"
+    set "%prefix%3=%base%\assets\images\myranks-images\myranks-sequels"
+    set "%prefix%4=%base%\assets\images\myranks-images\myranks-banner"
     exit /b
 )
 exit /b

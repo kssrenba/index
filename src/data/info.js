@@ -16,7 +16,7 @@
 const rawAnimeData = [
   {
     id: "code-geass",
-    img: "myranks-images/myranks/code-geass.webp",
+    img: "assets/images/myranks-images/myranks/code-geass.webp",
     title: "Code Geass: Lelouch of the Rebellion",
     info: "2 temporadas: 50 episódios",
     studio: "Sunrise",
@@ -52,7 +52,7 @@ const rawAnimeData = [
   },
   {
     id: "hxh",
-    img: "myranks-images/myranks/hxh.webp",
+    img: "assets/images/myranks-images/myranks/hxh.webp",
     title: "Hunter x Hunter",
     info: "1 temporada: 148 episódios",
     studio: "MADHOUSE",
@@ -68,7 +68,7 @@ const rawAnimeData = [
   },
   {
     id: "one-piece",
-    img: "myranks-images/myranks/one-piece.webp",
+    img: "assets/images/myranks-images/myranks/one-piece.webp",
     title: "One Piece",
     info: "1 temporada: 1180 episódios",
     studio: "Toei Animation",
@@ -95,7 +95,7 @@ const rawAnimeData = [
   },
   {
     id: "jjk",
-    img: "myranks-images/myranks/jjk.webp",
+    img: "assets/images/myranks-images/myranks/jjk.webp",
     title: "Jujutsu Kaisen",
     info: "3 temporadas: 59 episódios <br>Movie: 1h45m",
     studio: "MAPPA",
@@ -117,7 +117,7 @@ const rawAnimeData = [
   },
   {
     id: "frieren",
-    img: "myranks-images/myranks/frieren.webp",
+    img: "assets/images/myranks-images/myranks/frieren.webp",
     title: "Frieren: Beyond Journey's End",
     info: "2 temporadas: 38 episódios",
     studio: "MADHOUSE",
@@ -135,7 +135,7 @@ const rawAnimeData = [
   },
   {
     id: "oshi-no-ko",
-    img: "myranks-images/myranks/oshi-no-ko.webp",
+    img: "assets/images/myranks-images/myranks/oshi-no-ko.webp",
     title: "[Oshi no Ko]",
     info: "3 temporadas: 35 episódios",
     studio: "Doga Kobo",
@@ -151,7 +151,7 @@ const rawAnimeData = [
   },
   {
     id: "haikyuu",
-    img: "myranks-images/myranks/haikyuu.webp",
+    img: "assets/images/myranks-images/myranks/haikyuu.webp",
     title: "Haikyuu!!",
     info: "4 temporadas: 85 episódios <br>Movie: 1h24m",
     studio: "Production I.G",
@@ -178,7 +178,7 @@ const rawAnimeData = [
   },
   {
     id: "mushoku",
-    img: "myranks-images/myranks/mushoku.webp",
+    img: "assets/images/myranks-images/myranks/mushoku.webp",
     title: "Mushoku Tensei: Jobless Reincarnation",
     info: "3 temporadas: 61 episódios",
     studio: "Studio Bind",
@@ -224,7 +224,7 @@ const rawAnimeData = [
   },
   {
     id: "re-zero",
-    img: "myranks-images/myranks/re-zero.webp",
+    img: "assets/images/myranks-images/myranks/re-zero.webp",
     title: "Re:ZERO - Starting Life in Another World",
     malSearch: "Re:Zero",
     info: "4 temporadas: 85 episódios",
@@ -243,7 +243,7 @@ const rawAnimeData = [
   },
   {
     id: "cyberpunk",
-    img: "myranks-images/myranks/cyberpunk.webp",
+    img: "assets/images/myranks-images/myranks/cyberpunk.webp",
     title: "Cyberpunk: Edgerunners",
     info: "2 temporadas: 20 episódios",
     studio: "Trigger",
@@ -261,7 +261,7 @@ const rawAnimeData = [
   },
   {
     id: "dr-stone",
-    img: "myranks-images/myranks/dr-stone.webp",
+    img: "assets/images/myranks-images/myranks/dr-stone.webp",
     title: "Dr. Stone",
     info: "4 temporadas: 94 episódios",
     studio: "TMS Entertainment",
@@ -283,7 +283,7 @@ const rawAnimeData = [
   },
   {
     id: "kingdom",
-    img: "myranks-images/myranks/kingdom.webp",
+    img: "assets/images/myranks-images/myranks/kingdom.webp",
     title: "Kingdom",
     info: "6 temporadas: 155 episódios",
     studios: [
@@ -303,7 +303,7 @@ const rawAnimeData = [
   },
   {
     id: "solo-leveling",
-    img: "myranks-images/myranks/solo-leveling.webp",
+    img: "assets/images/myranks-images/myranks/solo-leveling.webp",
     title: "Solo Leveling",
     info: "2 temporadas: 25 episódios",
     studio: "A-1 Pictures",
@@ -318,7 +318,7 @@ const rawAnimeData = [
   },
   {
     id: "aot",
-    img: "myranks-images/myranks/aot.webp",
+    img: "assets/images/myranks-images/myranks/aot.webp",
     title: "Attack on Titan",
     info: "4 temporadas: 89 episódios",
     studios: [
@@ -341,7 +341,7 @@ const rawAnimeData = [
   },
   {
     id: "grand-blue",
-    img: "myranks-images/myranks/grand-blue.webp",
+    img: "assets/images/myranks-images/myranks/grand-blue.webp",
     title: "Grand Blue Dreaming",
     info: "3 temporadas: 36 episódios",
     studios: [
@@ -361,7 +361,7 @@ const rawAnimeData = [
   },
   {
     id: "cote",
-    img: "myranks-images/myranks/cote.webp",
+    img: "assets/images/myranks-images/myranks/cote.webp",
     title: "Classroom of the Elite",
     info: "4 temporadas: 54 episódios",
     studio: "Lerche",
@@ -379,7 +379,7 @@ const rawAnimeData = [
   },
   {
     id: "mha",
-    img: "myranks-images/myranks/my-hero-academia.webp",
+    img: "assets/images/myranks-images/myranks/my-hero-academia.webp",
     title: "My Hero Academia",
     info: "8 temporadas: 170 episódios <br>3 Movies: 5h10m",
     studio: "Bones",
@@ -407,7 +407,7 @@ const rawAnimeData = [
   },
   {
     id: "dan-da-dan",
-    img: "myranks-images/myranks/dan-da-dan.webp",
+    img: "assets/images/myranks-images/myranks/dan-da-dan.webp",
     title: "Dan da Dan",
     info: "2 temporadas: 24 episódios",
     studio: "Science SARU",
@@ -420,7 +420,7 @@ const rawAnimeData = [
   },
   {
     id: "tensei-shitara-slime",
-    img: "myranks-images/myranks/tensei-shitara-slime.webp",
+    img: "assets/images/myranks-images/myranks/tensei-shitara-slime.webp",
     title: "That Time I Got Reincarnated as a Slime",
     info: "4 temporadas: 96 episódios",
     studio: "8-Bit",
@@ -440,7 +440,7 @@ const rawAnimeData = [
   },
   {
     id: "hells-paradise",
-    img: "myranks-images/myranks/hells-paradise.webp",
+    img: "assets/images/myranks-images/myranks/hells-paradise.webp",
     title: "Hell's Paradise: Jigokuraku",
     info: "2 temporadas: 25 episódios",
     studio: "MAPPA",
@@ -455,7 +455,7 @@ const rawAnimeData = [
   },
   {
     id: "chainsaw-man",
-    img: "myranks-images/myranks/chainsaw-man.webp",
+    img: "assets/images/myranks-images/myranks/chainsaw-man.webp",
     title: "Chainsaw Man",
     info: "1 temporada: 12 episódios <br>Movie: 1h40m",
     studio: "MAPPA",
@@ -468,7 +468,7 @@ const rawAnimeData = [
   },
   {
     id: "shadow",
-    img: "myranks-images/myranks/shadow.webp",
+    img: "assets/images/myranks-images/myranks/shadow.webp",
     title: "The Eminence in Shadow",
     info: "2 temporadas: 32 episódios",
     studio: "Nexus",
@@ -483,7 +483,7 @@ const rawAnimeData = [
   },
   {
     id: "gachiakuta",
-    img: "myranks-images/myranks/gachiakuta.webp",
+    img: "assets/images/myranks-images/myranks/gachiakuta.webp",
     title: "Gachiakuta",
     info: "1 temporada: 24 episódios",
     studio: "Bones",
@@ -493,7 +493,7 @@ const rawAnimeData = [
   },
   {
     id: "opm",
-    img: "myranks-images/myranks/opm.webp",
+    img: "assets/images/myranks-images/myranks/opm.webp",
     title: "One-Punch Man",
     info: "3 temporadas: 36 episódios",
     studios: [
@@ -512,7 +512,7 @@ const rawAnimeData = [
   },
   {
     id: "hajime-no-ippo",
-    img: "myranks-images/myranks/hajime-no-ippo.webp",
+    img: "assets/images/myranks-images/myranks/hajime-no-ippo.webp",
     title: "Hajime no Ippo: The Fighting",
     info: "(~) 2 temporadas: 101 episódios",
     studio: "MADHOUSE",
@@ -526,7 +526,7 @@ const rawAnimeData = [
   },
   {
     id: "horimiya",
-    img: "myranks-images/myranks/horimiya.webp",
+    img: "assets/images/myranks-images/myranks/horimiya.webp",
     title: "Horimiya",
     info: "2 temporadas: 26 episódios",
     studio: "CloverWorks",
@@ -541,7 +541,7 @@ const rawAnimeData = [
   },
   {
     id: "vinland-saga",
-    img: "myranks-images/myranks/vinland-saga.webp",
+    img: "assets/images/myranks-images/myranks/vinland-saga.webp",
     title: "Vinland Saga",
     info: "2 temporadas: 48 episódios",
     studios: [
@@ -559,7 +559,7 @@ const rawAnimeData = [
   },
   {
     id: "fragrant-flowers",
-    img: "myranks-images/myranks/fragrant-flowers.webp",
+    img: "assets/images/myranks-images/myranks/fragrant-flowers.webp",
     title: "The Fragrant Flowers Bloom with Dignity",
     info: "13 episódios",
     studio: "CloverWorks",
@@ -571,7 +571,7 @@ const rawAnimeData = [
   },
   {
     id: "opposites",
-    img: "myranks-images/myranks/opposites.webp",
+    img: "assets/images/myranks-images/myranks/opposites.webp",
     title: "You and I are Polar Opposites",
     info: "2 temporadas: 25 episódios",
     studio: "Lapin Track",
@@ -584,7 +584,7 @@ const rawAnimeData = [
   },
   {
     id: "demon-slayer",
-    img: "myranks-images/myranks/demon-slayer.webp",
+    img: "assets/images/myranks-images/myranks/demon-slayer.webp",
     title: "Demon Slayer: Kimetsu no Yaiba",
     info: "5 temporadas: 63 episódios <br>Movie: 2h35m",
     studio: "ufotable",
@@ -603,7 +603,7 @@ const rawAnimeData = [
   },
   {
     id: "shangri-la-frontier",
-    img: "myranks-images/myranks/shangri-la-frontier.webp",
+    img: "assets/images/myranks-images/myranks/shangri-la-frontier.webp",
     title: "Shangri-La Frontier",
     info: "2 temporadas: 50 episódios",
     studio: "C2C",
@@ -616,7 +616,7 @@ const rawAnimeData = [
   },
   {
     id: "bunny-girl-senpai",
-    img: "myranks-images/myranks/bunny-girl-senpai.webp",
+    img: "assets/images/myranks-images/myranks/bunny-girl-senpai.webp",
     title: "Rascal Does Not Dream of Bunny Girl Senpai",
     info: "(~~~) 1ª temporada: 13 episódios",
     studio: "CloverWorks",
@@ -655,7 +655,7 @@ const rawAnimeData = [
   },
   {
     id: "your-lie-in-april",
-    img: "myranks-images/myranks/your-lie-in-april.webp",
+    img: "assets/images/myranks-images/myranks/your-lie-in-april.webp",
     title: "Your Lie in April",
     info: "22 episódios",
     studio: "A-1 Pictures",
@@ -665,7 +665,7 @@ const rawAnimeData = [
   },
   {
     id: "sentenced-hero",
-    img: "myranks-images/myranks/sentenced-hero.webp",
+    img: "assets/images/myranks-images/myranks/sentenced-hero.webp",
     title: "Sentenced to be a Hero",
     info: "12 episódios",
     studio: "Studio KAI",
@@ -675,7 +675,7 @@ const rawAnimeData = [
   },
   {
     id: "akame-ga-kill",
-    img: "myranks-images/myranks/akame-ga-kill.webp",
+    img: "assets/images/myranks-images/myranks/akame-ga-kill.webp",
     title: "Akame ga Kill",
     info: "24 episódios",
     studio: "White Fox",
@@ -685,7 +685,7 @@ const rawAnimeData = [
   },
   {
     id: "wistoria",
-    img: "myranks-images/myranks/wistoria.webp",
+    img: "assets/images/myranks-images/myranks/wistoria.webp",
     title: "Wistoria: Wand and Sword",
     info: "2 temporadas: 24 episódios",
     studio: "Bandai Filmworks / Actas",
@@ -700,7 +700,7 @@ const rawAnimeData = [
   },
   {
     id: "blue-box",
-    img: "myranks-images/myranks/blue-box.webp",
+    img: "assets/images/myranks-images/myranks/blue-box.webp",
     title: "Blue Box",
     info: "1 temporada: 25 episódios",
     studios: [
@@ -718,7 +718,7 @@ const rawAnimeData = [
   },
   {
     id: "roshidere",
-    img: "myranks-images/myranks/roshidere.webp",
+    img: "assets/images/myranks-images/myranks/roshidere.webp",
     title: "Alya Sometimes Hides Her Feelings in Russian",
     info: "1 temporada: 12 episódios",
     studio: "Doga Kobo",
@@ -730,7 +730,7 @@ const rawAnimeData = [
   },
   {
     id: "mashle",
-    img: "myranks-images/myranks/mashle.webp",
+    img: "assets/images/myranks-images/myranks/mashle.webp",
     title: "Mashle: Magic and Muscles",
     info: "2 temporadas: 24 episódios",
     studio: "A-1 Pictures",
@@ -745,7 +745,7 @@ const rawAnimeData = [
   },
   {
     id: "cinderella-gray",
-    img: "myranks-images/myranks/cinderella-gray.webp",
+    img: "assets/images/myranks-images/myranks/cinderella-gray.webp",
     title: "Uma Musume: Cinderella Gray",
     info: "23 episódios",
     studio: "CygamesPictures",
@@ -758,7 +758,7 @@ const rawAnimeData = [
   },
   {
     id: "zom-100",
-    img: "myranks-images/myranks/zom-100.webp",
+    img: "assets/images/myranks-images/myranks/zom-100.webp",
     title: "Zom 100: Bucket List of the Dead",
     info: "12 episódios",
     studio: "Bug Films",
@@ -770,7 +770,7 @@ const rawAnimeData = [
   },
   {
     id: "eighty-six",
-    img: "myranks-images/myranks/eighty-six.webp",
+    img: "assets/images/myranks-images/myranks/eighty-six.webp",
     title: "86 Eighty-Six",
     info: "2 temporadas: 23 episódios",
     studio: "A-1 Pictures",
@@ -783,7 +783,7 @@ const rawAnimeData = [
   },
   {
     id: "sign-of-affection",
-    img: "myranks-images/myranks/sign-of-affection.webp",
+    img: "assets/images/myranks-images/myranks/sign-of-affection.webp",
     title: "A Sign of Affection",
     info: "12 episódios",
     studio: "Ajia-do",
@@ -795,7 +795,7 @@ const rawAnimeData = [
   },
   {
     id: "astra-space",
-    img: "myranks-images/myranks/astra-space.webp",
+    img: "assets/images/myranks-images/myranks/astra-space.webp",
     title: "Astra Lost in Space",
     info: "12 episódios",
     studio: "Lerche",
@@ -805,7 +805,7 @@ const rawAnimeData = [
   },
   {
     id: "nippon-sangoku",
-    img: "myranks-images/myranks/nippon-sangoku.webp",
+    img: "assets/images/myranks-images/myranks/nippon-sangoku.webp",
     title: "NIPPON SANGOKU: The Three Nations of the Crimson Sun",
     info: "12 episódios",
     studio: "Studio Kafka",
@@ -815,7 +815,7 @@ const rawAnimeData = [
   },
   {
     id: "food-wars",
-    img: "myranks-images/myranks/food-wars.webp",
+    img: "assets/images/myranks-images/myranks/food-wars.webp",
     title: "Food Wars! Shokugeki no Soma",
     info: "5 temporadas: 86 episódios",
     malSearch: "Food Wars",
@@ -835,7 +835,7 @@ const rawAnimeData = [
   },
   {
     id: "danmachi",
-    img: "myranks-images/myranks/danmachi.webp",
+    img: "assets/images/myranks-images/myranks/danmachi.webp",
     title: "Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon",
     malSearch: "Is It Wrong to Try to Pick Up Girls in a Dungeon",
     info: "(~) 4 temporadas: 59 episódios",
@@ -856,7 +856,7 @@ const rawAnimeData = [
   },
   {
     id: "chitose",
-    img: "myranks-images/myranks/chitose.webp",
+    img: "assets/images/myranks-images/myranks/chitose.webp",
     title: "Chitose is in Ramune Bottle",
     malSearch: "Chitose",
     info: "1 temporada: 13 episódios",
@@ -870,7 +870,7 @@ const rawAnimeData = [
   },
   {
     id: "makeine",
-    img: "myranks-images/myranks/makeine.webp",
+    img: "assets/images/myranks-images/myranks/makeine.webp",
     title: "Makeine: Too Many Losing Heroines!",
     info: "1 temporada: 12 episódios",
     studio: "A-1 Pictures",
@@ -880,7 +880,7 @@ const rawAnimeData = [
   },
   {
     id: "tsukimichi",
-    img: "myranks-images/myranks/tsukimichi.webp",
+    img: "assets/images/myranks-images/myranks/tsukimichi.webp",
     title: "Tsukimichi -Moonlit Fantasy-",
     malSearch: "tsukimichi",
     info: "2 temporadas: 37 episódios",
@@ -897,7 +897,7 @@ const rawAnimeData = [
   },
   {
     id: "my-dress-up-darling",
-    img: "myranks-images/myranks/my-dress-up-darling.webp",
+    img: "assets/images/myranks-images/myranks/my-dress-up-darling.webp",
     title: "My Dress-Up Darling",
     info: "(~) 1ª temporada: 12 episódios",
     studio: "CloverWorks",
@@ -910,7 +910,7 @@ const rawAnimeData = [
   },
   {
     id: "welcome-to-the-ballroom",
-    img: "myranks-images/myranks/welcome-to-the-ballroom.webp",
+    img: "assets/images/myranks-images/myranks/welcome-to-the-ballroom.webp",
     title: "Welcome to the Ballroom",
     info: "24 episódios",
     studio: "Production I.G",
@@ -920,7 +920,7 @@ const rawAnimeData = [
   },
   {
     id: "the-100-girlfriends",
-    img: "myranks-images/myranks/the-100-girlfriends.webp",
+    img: "assets/images/myranks-images/myranks/the-100-girlfriends.webp",
     title: "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You",
     info: "2 temporadas: 24 episódios",
     studio: "SynergySP",
@@ -934,7 +934,7 @@ const rawAnimeData = [
   },
   {
     id: "silent-voice",
-    img: "myranks-images/myranks/silent-voice.webp",
+    img: "assets/images/myranks-images/myranks/silent-voice.webp",
     title: "A Silent Voice",
     info: "Movie: 2h10m",
     studio: "Kyoto Animation",
@@ -944,7 +944,7 @@ const rawAnimeData = [
   },
   {
     id: "apothecary-diaries",
-    img: "myranks-images/myranks/apothecary-diaries.webp",
+    img: "assets/images/myranks-images/myranks/apothecary-diaries.webp",
     title: "The Apothecary Diaries",
     info: "(~) 1ª temporada: 24 episódios",
     studio: "",
@@ -963,7 +963,7 @@ const rawAnimeData = [
   },
   {
     id: "gurren-lagann",
-    img: "myranks-images/myranks/gurren-lagann.webp",
+    img: "assets/images/myranks-images/myranks/gurren-lagann.webp",
     title: "Gurren Lagann",
     info: "(~~) 1 temporada: 27 episódios",
     studio: "Gainax",
@@ -977,7 +977,7 @@ const rawAnimeData = [
   },
   {
     id: "yamada-kun-lv999",
-    img: "myranks-images/myranks/yamada-kun-lv999.webp",
+    img: "assets/images/myranks-images/myranks/yamada-kun-lv999.webp",
     title: "My Love Story with Yamada-kun at LV999",
     info: "13 episódios",
     studio: "Project No.9",
@@ -989,7 +989,7 @@ const rawAnimeData = [
   },
   {
     id: "sword-art-online",
-    img: "myranks-images/myranks/sword-art-online.webp",
+    img: "assets/images/myranks-images/myranks/sword-art-online.webp",
     title: "Sword Art Online",
     info: "(~~~) 1ª temporada: 25 episódios",
     studio: "A-1 Pictures",
@@ -1010,7 +1010,7 @@ const rawAnimeData = [
   },
   {
     id: "prison-school",
-    img: "myranks-images/myranks/prison-school.webp",
+    img: "assets/images/myranks-images/myranks/prison-school.webp",
     title: "Prison School",
     info: "12 episódios",
     studio: "J.C. Staff",
@@ -1023,7 +1023,7 @@ const rawAnimeData = [
   },
   {
     id: "shield-hero",
-    img: "myranks-images/myranks/shield-hero.webp",
+    img: "assets/images/myranks-images/myranks/shield-hero.webp",
     title: "The Rising of the Shield Hero",
     info: "(~) 1ª temporada: 25 episódios",
     studio: "Kinema Citrus",
@@ -1038,7 +1038,7 @@ const rawAnimeData = [
   },
   {
     id: "nanatsu-no-taizai",
-    img: "myranks-images/myranks/nanatsu-no-taizai.webp",
+    img: "assets/images/myranks-images/myranks/nanatsu-no-taizai.webp",
     title: "The Seven Deadly Sins: Nanatsu no Taizai",
     info: "4 temporadas: 100 episódios <br>3 Movies: 3h50m",
     studios: [
@@ -1064,7 +1064,7 @@ const rawAnimeData = [
   },
   {
     id: "gals-cant-be-kind-to-otaku",
-    img: "myranks-images/myranks/gals-cant-be-kind-to-otaku.webp",
+    img: "assets/images/myranks-images/myranks/gals-cant-be-kind-to-otaku.webp",
     title: "Gals Can't Be Kind to Otaku",
     info: "12 episódios",
     studio: "TMS Entertainment",
@@ -1074,7 +1074,7 @@ const rawAnimeData = [
   },
   {
     id: "nisekoi",
-    img: "myranks-images/myranks/nisekoi.webp",
+    img: "assets/images/myranks-images/myranks/nisekoi.webp",
     title: "Nisekoi: False Love",
     info: "2 temporadas: 32 episódios",
     studio: "Shaft",
@@ -1087,7 +1087,7 @@ const rawAnimeData = [
   },
   {
     id: "prism-rondo",
-    img: "myranks-images/myranks/prism-rondo.webp",
+    img: "assets/images/myranks-images/myranks/prism-rondo.webp",
     title: "Love Through a Prism",
     info: "20 episódios",
     studio: "Wit Studio",
@@ -1097,7 +1097,7 @@ const rawAnimeData = [
   },
   {
     id: "angel-next-door",
-    img: "myranks-images/myranks/angel-next-door.webp",
+    img: "assets/images/myranks-images/myranks/angel-next-door.webp",
     title: "The Angel Next Door Spoils Me Rotten",
     info: "(~) 1 temporada: 12 episódios",
     studio: "Project No.9",
@@ -1112,7 +1112,7 @@ const rawAnimeData = [
   },
   {
     id: "farming-life",
-    img: "myranks-images/myranks/farming-life.webp",
+    img: "assets/images/myranks-images/myranks/farming-life.webp",
     title: "Farming Life in Another World",
     info: "(~) 1 temporada: 12 episódios",
     studio: "Zero-G",
@@ -1125,7 +1125,7 @@ const rawAnimeData = [
   },
   {
     id: "the-girl-i-like-forgot-her-glasses",
-    img: "myranks-images/myranks/the-girl-i-like-forgot-her-glasses.webp",
+    img: "assets/images/myranks-images/myranks/the-girl-i-like-forgot-her-glasses.webp",
     title: "The Girl I Like Forgot Her Glasses",
     info: "13 episódios",
     studio: "Project No.9",
@@ -1135,7 +1135,7 @@ const rawAnimeData = [
   },
   {
     id: "highschool-of-the-dead",
-    img: "myranks-images/myranks/highschool-of-the-dead.webp",
+    img: "assets/images/myranks-images/myranks/highschool-of-the-dead.webp",
     title: "Highschool of the Dead",
     info: "12 episódios",
     studio: "MADHOUSE",
@@ -1148,7 +1148,7 @@ const rawAnimeData = [
   },
   {
     id: "midnight-heart",
-    img: "myranks-images/myranks/midnight-heart.webp",
+    img: "assets/images/myranks-images/myranks/midnight-heart.webp",
     title: "Tune In to the Midnight Heart",
     info: "12 episódios",
     season: "winter-2026",
@@ -1159,7 +1159,7 @@ const rawAnimeData = [
   },
   {
     id: "more-than-married-couple",
-    img: "myranks-images/myranks/more-than-married-couple.webp",
+    img: "assets/images/myranks-images/myranks/more-than-married-couple.webp",
     title: "More than a Married Couple, but Not Lovers",
     info: "12 episódios",
     studio: "Project No.9",
@@ -1171,7 +1171,7 @@ const rawAnimeData = [
   },
   {
     id: "toradora",
-    img: "myranks-images/myranks/toradora.webp",
+    img: "assets/images/myranks-images/myranks/toradora.webp",
     title: "Toradora!",
     info: "25 episódios",
     studio: "J.C. Staff",
@@ -1181,7 +1181,7 @@ const rawAnimeData = [
   },
   {
     id: "lookism",
-    img: "myranks-images/myranks/lookism.webp",
+    img: "assets/images/myranks-images/myranks/lookism.webp",
     title: "Lookism",
     info: "8 episódios",
     studio: "Studio Mir",
@@ -1191,7 +1191,7 @@ const rawAnimeData = [
   },
   {
     id: "tower-of-god",
-    img: "myranks-images/myranks/tower-of-god.webp",
+    img: "assets/images/myranks-images/myranks/tower-of-god.webp",
     title: "Tower of God",
     info: "(~) 1ª temporada: 13 episódios",
     studios: [
@@ -1208,7 +1208,7 @@ const rawAnimeData = [
   },
   {
     id: "the-god-of-high-school",
-    img: "myranks-images/myranks/the-god-of-high-school.webp",
+    img: "assets/images/myranks-images/myranks/the-god-of-high-school.webp",
     title: "The God of High School",
     info: "13 episódios",
     studio: "MAPPA",
@@ -1218,7 +1218,7 @@ const rawAnimeData = [
   },
   {
     id: "healing-magic",
-    img: "myranks-images/myranks/healing-magic.webp",
+    img: "assets/images/myranks-images/myranks/healing-magic.webp",
     title: "The Wrong Way to Use Healing Magic",
     info: "1 temporada: 13 episódios",
     studio: "Studio Blanc",
@@ -1228,7 +1228,7 @@ const rawAnimeData = [
   },
   {
     id: "the-water-magician",
-    img: "myranks-images/myranks/the-water-magician.webp",
+    img: "assets/images/myranks-images/myranks/the-water-magician.webp",
     title: "The Water Magician",
     info: "12 episódios",
     studio: "Arvo Animation",
@@ -1238,7 +1238,7 @@ const rawAnimeData = [
   },
   {
     id: "immortal-king",
-    img: "myranks-images/myranks/immortal-king.webp",
+    img: "assets/images/myranks-images/myranks/immortal-king.webp",
     title: "The Daily Life of the Immortal King",
     info: "(~) 1ª temporada: 15 episódios",
     studios: [
@@ -1258,7 +1258,7 @@ const rawAnimeData = [
   },
   {
     id: "golden-boy",
-    img: "myranks-images/myranks/golden-boy.webp",
+    img: "assets/images/myranks-images/myranks/golden-boy.webp",
     title: "Golden Boy",
     info: "6 episódios",
     studio: "APPP",
@@ -1268,7 +1268,7 @@ const rawAnimeData = [
   },
   {
     id: "blue-period",
-    img: "myranks-images/myranks/blue-period.webp",
+    img: "assets/images/myranks-images/myranks/blue-period.webp",
     title: "Blue Period",
     info: "12 episódios",
     studio: "Seven Arcs",
@@ -1278,7 +1278,7 @@ const rawAnimeData = [
   },
   {
     id: "my-little-monster",
-    img: "myranks-images/myranks/my-little-monster.webp",
+    img: "assets/images/myranks-images/myranks/my-little-monster.webp",
     title: "My Little Monster",
     info: "13 episódios",
     studio: "Brain's Base",
@@ -1288,7 +1288,7 @@ const rawAnimeData = [
   },
   {
     id: "masamune-kuns-revenge",
-    img: "myranks-images/myranks/masamune-kuns-revenge.webp",
+    img: "assets/images/myranks-images/myranks/masamune-kuns-revenge.webp",
     title: "Masamune-kun's Revenge",
     info: "(~) 1ª temporada: 12 episódios",
     studio: "SILVER LINK",
@@ -1301,7 +1301,7 @@ const rawAnimeData = [
   },
   {
     id: "i-got-a-cheat-skill",
-    img: "myranks-images/myranks/i-got-a-cheat-skill.webp",
+    img: "assets/images/myranks-images/myranks/i-got-a-cheat-skill.webp",
     title: "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too",
     info: "(~) 13 episódios",
     studio: "Marvy Jack",
@@ -1319,7 +1319,7 @@ const rawAnimeData = [
   },
   {
     id: "no-game-no-life-zero",
-    img: "myranks-images/myranks/no-game-no-life-zero.webp",
+    img: "assets/images/myranks-images/myranks/no-game-no-life-zero.webp",
     title: "No Game No Life: Zero",
     sequel: "No Game No Life",
     info: "Movie: 1h47m",
@@ -1330,7 +1330,7 @@ const rawAnimeData = [
   },
   {
     id: "bottom-tier",
-    img: "myranks-images/myranks/bottom-tier.webp",
+    img: "assets/images/myranks-images/myranks/bottom-tier.webp",
     title: "Bottom-Tier Character Tomozaki",
     info: "(~) 1ª temporada: 12 episódios",
     studio: "Project No.9",
@@ -1343,7 +1343,7 @@ const rawAnimeData = [
   },
   {
     id: "bubble",
-    img: "myranks-images/myranks/bubble.webp",
+    img: "assets/images/myranks-images/myranks/bubble.webp",
     title: "Bubble",
     info: "Movie: 1h40m",
     studio: "Wit Studio",
@@ -1353,7 +1353,7 @@ const rawAnimeData = [
   },
   {
     id: "magi-sinbad",
-    img: "myranks-images/myranks/magi-adventure-of-sinbad.webp",
+    img: "assets/images/myranks-images/myranks/magi-adventure-of-sinbad.webp",
     title: "Magi: Adventure of Sinbad",
     malSearch: "Magi: Adventure of Sinb",
     info: "13 episódios",
@@ -1364,7 +1364,7 @@ const rawAnimeData = [
   },
   {
     id: "failure-frame",
-    img: "myranks-images/myranks/failure-frame.webp",
+    img: "assets/images/myranks-images/myranks/failure-frame.webp",
     title: "Failure Frame: I Became the Strongest and Annihilated Everything With Low-Level Spells",
     info: "12 episódios",
     studio: "Arvo Animation",
@@ -1374,7 +1374,7 @@ const rawAnimeData = [
   },
   {
     id: "campfire-cooking",
-    img: "myranks-images/myranks/campfire-cooking.webp",
+    img: "assets/images/myranks-images/myranks/campfire-cooking.webp",
     title: "Campfire Cooking in Another World with My Absurd Skill",
     info: "(~) 1ª temporada: 12 episódios",
     studio: "MAPPA",
@@ -1387,7 +1387,7 @@ const rawAnimeData = [
   },
   {
     id: "trapped-in-a-dating-sim",
-    img: "myranks-images/myranks/trapped-in-a-dating-sim.webp",
+    img: "assets/images/myranks-images/myranks/trapped-in-a-dating-sim.webp",
     title: "Trapped in a Dating Sim: The World of Otome Games is Tough for Mobs",
     info: "(~) 1ª temporada: 12 episódios",
     studio: "ENGI",
@@ -1400,7 +1400,7 @@ const rawAnimeData = [
   },
   {
     id: "4-cut",
-    img: "myranks-images/myranks/4-cut.webp",
+    img: "assets/images/myranks-images/myranks/4-cut.webp",
     title: "4 Cut Hero",
     info: "10 episódios",
     studio: "PHANTOM",
@@ -1410,7 +1410,7 @@ const rawAnimeData = [
   },
   {
     id: "the-worlds-finest-assassin",
-    img: "myranks-images/myranks/the-worlds-finest-assassin.webp",
+    img: "assets/images/myranks-images/myranks/the-worlds-finest-assassin.webp",
     title: "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
     info: "1 temporada: 12 episódios",
     studios: [
@@ -1423,7 +1423,7 @@ const rawAnimeData = [
   },
   {
     id: "haibara-teenage",
-    img: "myranks-images/myranks/haibara-teenage.webp",
+    img: "assets/images/myranks-images/myranks/haibara-teenage.webp",
     title: "Haibara's Teenage New Game",
     info: "12 episódios",
     studio: "Studio Comet",
@@ -1433,7 +1433,7 @@ const rawAnimeData = [
   },
   {
     id: "akashic-records",
-    img: "myranks-images/myranks/akashic-records.webp",
+    img: "assets/images/myranks-images/myranks/akashic-records.webp",
     title: "Akashic Records of Bastard Magic Instructor",
     info: "12 episódios",
     studio: "LIDENFILMS",
@@ -1443,7 +1443,7 @@ const rawAnimeData = [
   },
   {
     id: "black-summoner",
-    img: "myranks-images/myranks/black-summoner.webp",
+    img: "assets/images/myranks-images/myranks/black-summoner.webp",
     title: "Black Summoner",
     info: "12 episódios",
     studio: "Satelight",
@@ -1453,7 +1453,7 @@ const rawAnimeData = [
   },
   {
     id: "cannon-busters",
-    img: "myranks-images/myranks/cannon-busters.webp",
+    img: "assets/images/myranks-images/myranks/cannon-busters.webp",
     title: "Cannon Busters",
     info: "12 episódios",
     studio: "Satelight / Yumeta Company",
@@ -1463,7 +1463,7 @@ const rawAnimeData = [
   },
   {
     id: "wind-breaker",
-    img: "myranks-images/myranks/wind-breaker.webp",
+    img: "assets/images/myranks-images/myranks/wind-breaker.webp",
     title: "Wind Breaker",
     info: "(~) 1ª temporada: 13 episódios",
     studio: "CloverWorks",
@@ -1481,7 +1481,7 @@ const rawWatchingData = [
   // Non-Seasonal Anime
   {
     id: "sbr",
-    img: "plantowatch-images/plantowatch/sbr.webp",
+    img: "assets/images/plantowatch-images/plantowatch/sbr.webp",
     title: "Steel Ball Run: JoJo's Bizarre Adventure",
     info: "Parte 7: NaN episódios",
     prequel: "JoJo's Bizarre Adventure (2012)",
@@ -1499,14 +1499,14 @@ const rawWatchingData = [
 
   {
     id: "roshidere",
-    img: "watchingnow-images/watchingnow/roshidere.webp",
+    img: "assets/images/watchingnow-images/watchingnow/roshidere.webp",
     title: "Alya Sometimes Hides Her Feelings in Russian",
     info: "(rw) 1 temporada: 12 episódios",
     seasons: [12],
   },
   {
     id: "gintama",
-    img: "watchingnow-images/watchingnow/gintama.webp",
+    img: "assets/images/watchingnow-images/watchingnow/gintama.webp",
     title: "Gintama",
     info: "8 temporadas: 367 episódios <br>Movie: 1h44m",
     studios: [
@@ -1545,7 +1545,7 @@ const rawWatchingData = [
   // Fall 2026
   {
     id: "blue-box",
-    img: "watchingnow-images/watchingnow/blue-box.webp",
+    img: "assets/images/watchingnow-images/watchingnow/blue-box.webp",
     title: "Blue Box",
     info: "2ª temporada: 12 episódios", 
     season: "fall-2026",
@@ -1556,7 +1556,7 @@ const rawWatchingData = [
   },
   {
     id: "chitose",
-    img: "watchingnow-images/watchingnow/chitose.webp",
+    img: "assets/images/watchingnow-images/watchingnow/chitose.webp",
     title: "Chitose is in Ramune Bottle",
     info: "1ª temporada II: 11 episódios",
     season: "fall-2026",
@@ -1567,7 +1567,7 @@ const rawWatchingData = [
   },
   {
     id: "firefly-wedding",
-    img: "watchingnow-images/watchingnow/firefly-wedding.webp",
+    img: "assets/images/watchingnow-images/watchingnow/firefly-wedding.webp",
     title: "Firefly Wedding",
     info: "12 episódios",
     season: "fall-2026",
@@ -1582,7 +1582,7 @@ const rawWatchingData = [
   },
   {
     id: "space-mercenary",
-    img: "watchingnow-images/watchingnow/space-mercenary.webp",
+    img: "assets/images/watchingnow-images/watchingnow/space-mercenary.webp",
     title: "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship",
     info: "13 episódios",
     season: "fall-2026",
@@ -1597,7 +1597,7 @@ const rawWatchingData = [
   },
   {
     id: "student-council",
-    img: "watchingnow-images/watchingnow/student-council.webp",
+    img: "assets/images/watchingnow-images/watchingnow/student-council.webp",
     title: "Even the Student Council Has Its Holes!",
     info: "12 episódios",
     season: "fall-2026",
@@ -1612,7 +1612,7 @@ const rawWatchingData = [
   },
   {
     id: "overgeared",
-    img: "watchingnow-images/watchingnow/overgeared.webp",
+    img: "assets/images/watchingnow-images/watchingnow/overgeared.webp",
     title: "Overgeared",
     info: "12 episódios",
     season: "fall-2026",
@@ -1629,7 +1629,7 @@ const rawWatchingData = [
   // Summer 2026
   {
     id: "smoking",
-    img: "watchingnow-images/watchingnow/smoking.webp",
+    img: "assets/images/watchingnow-images/watchingnow/smoking.webp",
     title: "Smoking Behind the Supermarket with You",
     info: "12 episódios",
     season: "summer-2026",
@@ -1642,7 +1642,7 @@ const rawWatchingData = [
   },
   {
     id: "love-unseen",
-    img: "watchingnow-images/watchingnow/love-unseen.webp",
+    img: "assets/images/watchingnow-images/watchingnow/love-unseen.webp",
     title: "Love Unseen Beneath the Clear Night Sky",
     info: "12 episódios",
     season: "summer-2026",
@@ -1655,7 +1655,7 @@ const rawWatchingData = [
   },
   {
     id: "the-100-girlfriends",
-    img: "watchingnow-images/watchingnow/the-100-girlfriends.webp",
+    img: "assets/images/watchingnow-images/watchingnow/the-100-girlfriends.webp",
     title: "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You",
     info: "3ª temporada: 12 episódios",
     season: "summer-2026",
@@ -1668,7 +1668,7 @@ const rawWatchingData = [
   // Spring 2026
   {
     id: "imfwtspgimc",
-    img: "watchingnow-images/watchingnow/imfwtspgimc.webp",
+    img: "assets/images/watchingnow-images/watchingnow/imfwtspgimc.webp",
     title: "I Made Friends with the Second Prettiest Girl in My Class",
     info: "12 episódios",
     season: "spring-2026",
@@ -1681,7 +1681,7 @@ const rawWatchingData = [
   },
   {
     id: "farming-life",
-    img: "watchingnow-images/watchingnow/farming-life.webp",
+    img: "assets/images/watchingnow-images/watchingnow/farming-life.webp",
     title: "Farming Life in Another World",
     info: "2ª temporada: 12 episódios",
     season: "spring-2026",
@@ -1692,7 +1692,7 @@ const rawWatchingData = [
   },
   {
     id: "klutzy-class-monitor",
-    img: "watchingnow-images/watchingnow/klutzy-class-monitor.webp",
+    img: "assets/images/watchingnow-images/watchingnow/klutzy-class-monitor.webp",
     title: "The Klutzy Class Monitor and the Girl with the Short Skirt",
     info: "12 episódios",
     season: "spring-2026",
@@ -1709,7 +1709,7 @@ const rawWatchingData = [
   // On Hold
   {
     id: "tqq",
-    img: "watchingnow-images/watchingnow/tqq.webp",
+    img: "assets/images/watchingnow-images/watchingnow/tqq.webp",
     title: "The Quintessential Quintuplets",
     info: "2 temporadas: 24 episódios <br>Movie: 2h16m",
     studios: [
@@ -1729,7 +1729,7 @@ const rawWatchingData = [
   },
   {
     id: "aoashi",
-    img: "watchingnow-images/watchingnow/aoashi.webp",
+    img: "assets/images/watchingnow-images/watchingnow/aoashi.webp",
     title: "Aoashi",
     info: "24 episódios",
     studio: "Production I.G",
@@ -1744,7 +1744,7 @@ const rawWatchingData = [
   },
   {
     id: "no-game-no-life",
-    img: "watchingnow-images/watchingnow/no-game-no-life.webp",
+    img: "assets/images/watchingnow-images/watchingnow/no-game-no-life.webp",
     title: "No Game No Life",
     prequel: "No Game No Life: Zero",
     info: "12 episódios",
@@ -1761,7 +1761,7 @@ const rawWatchingData = [
 
   {
     id: "to-be-hero-x",
-    img: "watchingnow-images/watchingnow/to-be-hero-x.webp",
+    img: "assets/images/watchingnow-images/watchingnow/to-be-hero-x.webp",
     title: "To be Hero X",
     info: "24 episódios",
     studio: "PB Animation, LAN Studio, Paper Plane Animation Studio, B.COOL STUDIO",
@@ -1786,13 +1786,13 @@ const favoriteEpisodesData = [
     id: "code-geass",
     anime: "T2.E25 — Zero Requiem",
     episodeLabel: "Code Geass: Lelouch of the Rebellion",
-    img: "other-images/peakepisodes/code-geass-1.webp",
+    img: "assets/images/extras/best-episodes/code-geass-1.webp",
     images: [
-      "other-images/peakepisodes/code-geass-1.webp",
-      "other-images/peakepisodes/code-geass-2.webp",
-      "other-images/peakepisodes/code-geass-3.webp",
-      "other-images/peakepisodes/code-geass-4.webp",
-      "other-images/peakepisodes/code-geass-5.webp",
+      "assets/images/extras/best-episodes/code-geass-1.webp",
+      "assets/images/extras/best-episodes/code-geass-2.webp",
+      "assets/images/extras/best-episodes/code-geass-3.webp",
+      "assets/images/extras/best-episodes/code-geass-4.webp",
+      "assets/images/extras/best-episodes/code-geass-5.webp",
     ],
     rating: 9.9,
     imdbUrl: "https://www.imdb.com/pt/title/tt1310121/",
@@ -1804,16 +1804,16 @@ const favoriteEpisodesData = [
     id: "jjk",
     anime: "T3.E12 — Sendai Colony",
     episodeLabel: "Jujutsu Kaisen",
-    img: "other-images/peakepisodes/jjk-1.webp",
+    img: "assets/images/extras/best-episodes/jjk-1.webp",
     images: [
-      "other-images/peakepisodes/jjk-1.webp",
-      "other-images/peakepisodes/jjk-2.webp",
-      "other-images/peakepisodes/jjk-3.webp",
-      "other-images/peakepisodes/jjk-4.webp",
-      "other-images/peakepisodes/jjk-5.webp",
-      "other-images/peakepisodes/jjk-6.webp",
-      "other-images/peakepisodes/jjk-7.webp",
-      "other-images/peakepisodes/jjk-8.webp",
+      "assets/images/extras/best-episodes/jjk-1.webp",
+      "assets/images/extras/best-episodes/jjk-2.webp",
+      "assets/images/extras/best-episodes/jjk-3.webp",
+      "assets/images/extras/best-episodes/jjk-4.webp",
+      "assets/images/extras/best-episodes/jjk-5.webp",
+      "assets/images/extras/best-episodes/jjk-6.webp",
+      "assets/images/extras/best-episodes/jjk-7.webp",
+      "assets/images/extras/best-episodes/jjk-8.webp",
     ],
     rating: 9.8,
     imdbUrl: "https://www.imdb.com/title/tt40339350",
@@ -1825,14 +1825,14 @@ const favoriteEpisodesData = [
     id: "one-piece",
     anime: "E1136 — Kuma's Life",
     episodeLabel: "One Piece",
-    img: "other-images/peakepisodes/one-piece-1.webp",
+    img: "assets/images/extras/best-episodes/one-piece-1.webp",
     images: [
-      "other-images/peakepisodes/one-piece-1.webp",
-      "other-images/peakepisodes/one-piece-2.webp",
-      "other-images/peakepisodes/one-piece-3.webp",
-      "other-images/peakepisodes/one-piece-4.webp",
-      "other-images/peakepisodes/one-piece-5.webp",
-      "other-images/peakepisodes/one-piece-6.webp",
+      "assets/images/extras/best-episodes/one-piece-1.webp",
+      "assets/images/extras/best-episodes/one-piece-2.webp",
+      "assets/images/extras/best-episodes/one-piece-3.webp",
+      "assets/images/extras/best-episodes/one-piece-4.webp",
+      "assets/images/extras/best-episodes/one-piece-5.webp",
+      "assets/images/extras/best-episodes/one-piece-6.webp",
     ],
     rating: 9.8,
     imdbUrl: "https://www.imdb.com/pt/title/tt37560958/",
@@ -1844,18 +1844,18 @@ const favoriteEpisodesData = [
     id: "oshi-no-ko",
     anime: "T1.E1 — Mother and Children",
     episodeLabel: "[Oshi no Ko]",
-    img: "other-images/peakepisodes/oshi-no-ko-1.webp",
+    img: "assets/images/extras/best-episodes/oshi-no-ko-1.webp",
     images: [
-      "other-images/peakepisodes/oshi-no-ko-1.webp",
-      "other-images/peakepisodes/oshi-no-ko-2.webp",
-      "other-images/peakepisodes/oshi-no-ko-6.webp",
-      "other-images/peakepisodes/oshi-no-ko-3.webp",
-      "other-images/peakepisodes/oshi-no-ko-4.webp",
-      "other-images/peakepisodes/oshi-no-ko-5.webp",
-      "other-images/peakepisodes/oshi-no-ko-7.webp",
-      "other-images/peakepisodes/oshi-no-ko-8.webp",
-      "other-images/peakepisodes/oshi-no-ko-9.webp",
-      "other-images/peakepisodes/oshi-no-ko-10.webp",
+      "assets/images/extras/best-episodes/oshi-no-ko-1.webp",
+      "assets/images/extras/best-episodes/oshi-no-ko-2.webp",
+      "assets/images/extras/best-episodes/oshi-no-ko-6.webp",
+      "assets/images/extras/best-episodes/oshi-no-ko-3.webp",
+      "assets/images/extras/best-episodes/oshi-no-ko-4.webp",
+      "assets/images/extras/best-episodes/oshi-no-ko-5.webp",
+      "assets/images/extras/best-episodes/oshi-no-ko-7.webp",
+      "assets/images/extras/best-episodes/oshi-no-ko-8.webp",
+      "assets/images/extras/best-episodes/oshi-no-ko-9.webp",
+      "assets/images/extras/best-episodes/oshi-no-ko-10.webp",
     ],
     rating: 9.5,
     imdbUrl: "https://www.imdb.com/pt/title/tt27033613/",
@@ -1868,16 +1868,16 @@ const favoriteEpisodesData = [
     animeId: "mha",
     anime: "T8.E3 — The Final Boss",
     episodeLabel: "My Hero Academia",
-    img: "other-images/peakepisodes/mha2-8.webp",
+    img: "assets/images/extras/best-episodes/mha2-8.webp",
     images: [
-      "other-images/peakepisodes/mha2-8.webp",
-      "other-images/peakepisodes/mha2-4.webp",
-      "other-images/peakepisodes/mha2-6.webp",
-      "other-images/peakepisodes/mha2-3.webp",
-      "other-images/peakepisodes/mha2-7.webp",
-      "other-images/peakepisodes/mha2-1.webp",
-      "other-images/peakepisodes/mha2-10.webp",
-      "other-images/peakepisodes/mha2-9.webp",
+      "assets/images/extras/best-episodes/mha2-8.webp",
+      "assets/images/extras/best-episodes/mha2-4.webp",
+      "assets/images/extras/best-episodes/mha2-6.webp",
+      "assets/images/extras/best-episodes/mha2-3.webp",
+      "assets/images/extras/best-episodes/mha2-7.webp",
+      "assets/images/extras/best-episodes/mha2-1.webp",
+      "assets/images/extras/best-episodes/mha2-10.webp",
+      "assets/images/extras/best-episodes/mha2-9.webp",
     ],
     rating: 9.8,
     imdbUrl: "https://www.imdb.com/pt/title/tt38599375/",
@@ -1890,13 +1890,13 @@ const favoriteEpisodesData = [
     animeId: "re-zero",
     anime: "T2.E11 — The Taste of Death",
     episodeLabel: "Re:ZERO - Starting Life in Another World",
-    img: "other-images/peakepisodes/re-zero2-1.webp",
+    img: "assets/images/extras/best-episodes/re-zero2-1.webp",
     images: [
-      "other-images/peakepisodes/re-zero2-1.webp",
-      "other-images/peakepisodes/re-zero2-2.webp",
-      "other-images/peakepisodes/re-zero2-3.webp",
-      "other-images/peakepisodes/re-zero2-4.webp",
-      "other-images/peakepisodes/re-zero2-5.webp",
+      "assets/images/extras/best-episodes/re-zero2-1.webp",
+      "assets/images/extras/best-episodes/re-zero2-2.webp",
+      "assets/images/extras/best-episodes/re-zero2-3.webp",
+      "assets/images/extras/best-episodes/re-zero2-4.webp",
+      "assets/images/extras/best-episodes/re-zero2-5.webp",
     ],
     rating: 9.6,
     imdbUrl: "https://www.imdb.com/pt/title/tt12496222",
@@ -1909,13 +1909,13 @@ const favoriteEpisodesData = [
     animeId: "mha",
     anime: "T4.E13 — Infinite 100%",
     episodeLabel: "My Hero Academia",
-    img: "other-images/peakepisodes/mha-1.webp",
+    img: "assets/images/extras/best-episodes/mha-1.webp",
     images: [
-      "other-images/peakepisodes/mha-1.webp",
-      "other-images/peakepisodes/mha-3.webp",
-      "other-images/peakepisodes/mha-4.webp",
-      "other-images/peakepisodes/mha-6.webp",
-      "other-images/peakepisodes/mha-7.webp",
+      "assets/images/extras/best-episodes/mha-1.webp",
+      "assets/images/extras/best-episodes/mha-3.webp",
+      "assets/images/extras/best-episodes/mha-4.webp",
+      "assets/images/extras/best-episodes/mha-6.webp",
+      "assets/images/extras/best-episodes/mha-7.webp",
     ],
     rating: 9.7,
     imdbUrl: "https://www.imdb.com/pt/title/tt11488600/",
@@ -1927,13 +1927,13 @@ const favoriteEpisodesData = [
     id: "hxh",
     anime: "E131 — Anger × and × Light",
     episodeLabel: "Hunter x Hunter",
-    img: "other-images/peakepisodes/hxh-1.webp",
+    img: "assets/images/extras/best-episodes/hxh-1.webp",
     images: [
-      "other-images/peakepisodes/hxh-1.webp",
-      "other-images/peakepisodes/hxh-2.webp",
-      "other-images/peakepisodes/hxh-3.webp",
-      "other-images/peakepisodes/hxh-4.webp",
-      "other-images/peakepisodes/hxh-5.webp",
+      "assets/images/extras/best-episodes/hxh-1.webp",
+      "assets/images/extras/best-episodes/hxh-2.webp",
+      "assets/images/extras/best-episodes/hxh-3.webp",
+      "assets/images/extras/best-episodes/hxh-4.webp",
+      "assets/images/extras/best-episodes/hxh-5.webp",
     ],
     rating: 9.9,
     imdbUrl: "https://www.imdb.com/pt/title/tt3748420/",
@@ -1945,13 +1945,13 @@ const favoriteEpisodesData = [
     id: "solo-leveling",
     anime: "T2.E12 — Are You the King of Humans",
     episodeLabel: "Solo Leveling",
-    img: "other-images/peakepisodes/solo-leveling-1.webp",
+    img: "assets/images/extras/best-episodes/solo-leveling-1.webp",
     images: [
-      "other-images/peakepisodes/solo-leveling-1.webp",
-      "other-images/peakepisodes/solo-leveling-2.webp",
-      "other-images/peakepisodes/solo-leveling-3.webp",
-      "other-images/peakepisodes/solo-leveling-4.webp",
-      "other-images/peakepisodes/solo-leveling-5.webp",
+      "assets/images/extras/best-episodes/solo-leveling-1.webp",
+      "assets/images/extras/best-episodes/solo-leveling-2.webp",
+      "assets/images/extras/best-episodes/solo-leveling-3.webp",
+      "assets/images/extras/best-episodes/solo-leveling-4.webp",
+      "assets/images/extras/best-episodes/solo-leveling-5.webp",
     ],
     rating: 9.6,
     imdbUrl: "https://www.imdb.com/pt/title/tt36170608/",
@@ -1963,13 +1963,13 @@ const favoriteEpisodesData = [
     id: "re-zero",
     anime: "T1.E15 — Beyond Madness",
     episodeLabel: "Re:ZERO - Starting Life in Another World",
-    img: "other-images/peakepisodes/re-zero-2.webp",
+    img: "assets/images/extras/best-episodes/re-zero-2.webp",
     images: [
-      "other-images/peakepisodes/re-zero-2.webp",
-      "other-images/peakepisodes/re-zero-3.webp",
-      "other-images/peakepisodes/re-zero-1.webp",
-      "other-images/peakepisodes/re-zero-4.webp",
-      "other-images/peakepisodes/re-zero-5.webp",
+      "assets/images/extras/best-episodes/re-zero-2.webp",
+      "assets/images/extras/best-episodes/re-zero-3.webp",
+      "assets/images/extras/best-episodes/re-zero-1.webp",
+      "assets/images/extras/best-episodes/re-zero-4.webp",
+      "assets/images/extras/best-episodes/re-zero-5.webp",
     ],
     rating: 9.8,
     imdbUrl: "http://www.imdb.com/pt/title/tt5908784",
@@ -1982,14 +1982,14 @@ const favoriteEpisodesData = [
     id: "frieren",
     anime: "T2.E8 — A Magnificent End",
     episodeLabel: "Frieren: Beyond Journey's End",
-    img: "other-images/peakepisodes/frieren-1.webp",
+    img: "assets/images/extras/best-episodes/frieren-1.webp",
     images: [
-      "other-images/peakepisodes/frieren-1.webp",
-      "other-images/peakepisodes/frieren-2.webp",
-      "other-images/peakepisodes/frieren-3.webp",
-      "other-images/peakepisodes/frieren-4.webp",
-      "other-images/peakepisodes/frieren-6.webp",
-      "other-images/peakepisodes/frieren-7.webp",
+      "assets/images/extras/best-episodes/frieren-1.webp",
+      "assets/images/extras/best-episodes/frieren-2.webp",
+      "assets/images/extras/best-episodes/frieren-3.webp",
+      "assets/images/extras/best-episodes/frieren-4.webp",
+      "assets/images/extras/best-episodes/frieren-6.webp",
+      "assets/images/extras/best-episodes/frieren-7.webp",
     ],
     rating: 9.6,
     imdbUrl: "https://www.imdb.com/pt/title/tt39373003/",
@@ -2001,8 +2001,8 @@ const favoriteEpisodesData = [
     id: "cote",
     anime: "T2.E12 — Force Without Wisdom Collapses Under Its Own Weight.",
     episodeLabel: "Classroom of the Elite",
-    img: "other-images/peakepisodes/cote-2.webp",
-    images: ["other-images/peakepisodes/cote-2.webp", "other-images/peakepisodes/cote-1.webp", "other-images/peakepisodes/cote-3.webp", "other-images/peakepisodes/cote-4.webp"],
+    img: "assets/images/extras/best-episodes/cote-2.webp",
+    images: ["assets/images/extras/best-episodes/cote-2.webp", "assets/images/extras/best-episodes/cote-1.webp", "assets/images/extras/best-episodes/cote-3.webp", "assets/images/extras/best-episodes/cote-4.webp"],
     rating: 9.6,
     imdbUrl: "https://www.imdb.com/pt/title/tt21935338/",
     // crunchyrollUrl:
@@ -2018,7 +2018,7 @@ const favoriteEpisodesData = [
 const rawReleaseCalendarData = [
   // {
   //   id: "opposites",
-  //   img: "watchingnow-images/watchingnow/opposites.webp",
+  //   img: "assets/images/watchingnow-images/watchingnow/opposites.webp",
   //   title: "You and I are Polar Opposites",
   //   season: "summer-2026",
   //   releaseDay: "sunday",
@@ -2029,7 +2029,7 @@ const rawReleaseCalendarData = [
 const rawPlanToWatchData = [
   {
     id: "fool-night",
-    img: "plantowatch-images/plantowatch/fool-night.webp",
+    img: "assets/images/plantowatch-images/plantowatch/fool-night.webp",
     title: "Fool Night",
     info: "12 episódios",
     studio: "Sunrise and SHAFT",
@@ -2044,7 +2044,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "fruits-basket",
-    img: "plantowatch-images/plantowatch/fruits-basket.webp",
+    img: "assets/images/plantowatch-images/plantowatch/fruits-basket.webp",
     title: "Fruits Basket (2019)",
     info: "3 temporadas: 63 episódios",
     studio: "TMS Entertainment",
@@ -2061,7 +2061,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "harukana-receive",
-    img: "plantowatch-images/plantowatch/harukana-receive.webp",
+    img: "assets/images/plantowatch-images/plantowatch/harukana-receive.webp",
     title: "Harukana Receive",
     info: "12 episódios",
     studio: "C2C",
@@ -2076,7 +2076,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "dragon-ball",
-    img: "plantowatch-images/plantowatch/dragon-ball.webp",
+    img: "assets/images/plantowatch-images/plantowatch/dragon-ball.webp",
     title: "Dragon Ball",
     info: "3 temporadas: ≈312 episódios",
     studio: "Toei Animation",
@@ -2100,7 +2100,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "jojo",
-    img: "plantowatch-images/plantowatch/jojo.webp",
+    img: "assets/images/plantowatch-images/plantowatch/jojo.webp",
     title: "JoJo's Bizarre Adventure (2012)",
     info: "6 Partes: 190 episódios",
     sequel: "Steel Ball Run: JoJo's Bizarre Adventure",
@@ -2124,7 +2124,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "reincarnated-as-a-sword",
-    img: "plantowatch-images/plantowatch/reincarnated-as-a-sword.webp",
+    img: "assets/images/plantowatch-images/plantowatch/reincarnated-as-a-sword.webp",
     title: "Reincarnated as a Sword",
     info: "2 temporadas: 24 episódios",
     studio: "C2C",
@@ -2140,7 +2140,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "saga-of-tanya-the-evil",
-    img: "plantowatch-images/plantowatch/saga-of-tanya-the-evil.webp",
+    img: "assets/images/plantowatch-images/plantowatch/saga-of-tanya-the-evil.webp",
     title: "Saga of Tanya the Evil",
     info: "2 temporadas: 24 episódios <br>Movie: 1h38m",
     studio: "NUT",
@@ -2157,7 +2157,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "bleach",
-    img: "plantowatch-images/plantowatch/bleach.webp",
+    img: "assets/images/plantowatch-images/plantowatch/bleach.webp",
     title: "Bleach",
     info: "5 temporadas: 416 episódios",
     studios: [
@@ -2188,7 +2188,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "lovely-complex",
-    img: "plantowatch-images/plantowatch/lovely-complex.webp",
+    img: "assets/images/plantowatch-images/plantowatch/lovely-complex.webp",
     title: "Lovely Complex",
     info: "24 episódios",
     studio: "Toei Animation",
@@ -2201,7 +2201,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "my-teen-romantic-comedy",
-    img: "plantowatch-images/plantowatch/my-teen-romantic-comedy.webp",
+    img: "assets/images/plantowatch-images/plantowatch/my-teen-romantic-comedy.webp",
     title: "My Teen Romantic Comedy SNAFU",
     info: "3 temporadas: 39 episódios",
     studios: [
@@ -2221,7 +2221,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "terror-in-resonance",
-    img: "plantowatch-images/plantowatch/terror-in-resonance.webp",
+    img: "assets/images/plantowatch-images/plantowatch/terror-in-resonance.webp",
     title: "Terror in Resonance",
     info: "11 episódios",
     studio: "MAPPA",
@@ -2233,7 +2233,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "dxd",
-    img: "plantowatch-images/plantowatch/dxd.webp",
+    img: "assets/images/plantowatch-images/plantowatch/dxd.webp",
     title: "High School DxD",
     info: "4 temporadas: 48 episódios",
     studios: [
@@ -2259,7 +2259,7 @@ const rawPlanToWatchData = [
 
   {
     id: "konosuba",
-    img: "plantowatch-images/plantowatch/konosuba.webp",
+    img: "assets/images/plantowatch-images/plantowatch/konosuba.webp",
     title: "Konosuba - God's Blessing on this Wonderful World",
     info: "3 temporadas: 31 episódios <br>Movie: 1h30m",
     studios: [
@@ -2287,7 +2287,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "mob",
-    img: "plantowatch-images/plantowatch/mob.webp",
+    img: "assets/images/plantowatch-images/plantowatch/mob.webp",
     title: "Mob Psycho 100",
     info: "3 temporadas: 37 episódios",
     studio: "Bones",
@@ -2304,7 +2304,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "fruit-of-grisaia",
-    img: "plantowatch-images/plantowatch/fruit-of-grisaia.webp",
+    img: "assets/images/plantowatch-images/plantowatch/fruit-of-grisaia.webp",
     title: "The Fruit of Grisaia",
     info: "3 temporadas: 33 episódios <br>2 Movies: 1h49m",
     studio: "8-Bit",
@@ -2324,7 +2324,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "wotakoi",
-    img: "plantowatch-images/plantowatch/wotakoi.webp",
+    img: "assets/images/plantowatch-images/plantowatch/wotakoi.webp",
     title: "Wotakoi: Love is Hard for Otaku",
     info: "11 episódios",
     studio: "A-1 Pictures",
@@ -2340,7 +2340,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "spy-x-family",
-    img: "plantowatch-images/plantowatch/spy-x-family.webp",
+    img: "assets/images/plantowatch-images/plantowatch/spy-x-family.webp",
     title: "Spy x Family",
     info: "3 temporadas: 50 episódios",
     studio: "Wit Studio / CloverWorks",
@@ -2361,7 +2361,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "kurokos-basketball",
-    img: "plantowatch-images/plantowatch/kurokos-basketball.webp",
+    img: "assets/images/plantowatch-images/plantowatch/kurokos-basketball.webp",
     title: "Kuroko's Basketball",
     info: "3 temporadas: 75 episódios <br>Movie: 1h30m",
     studio: "Production I.G",
@@ -2384,7 +2384,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "blue-lock",
-    img: "plantowatch-images/plantowatch/blue-lock.webp",
+    img: "assets/images/plantowatch-images/plantowatch/blue-lock.webp",
     title: "Blue Lock",
     info: "2 temporadas: 38 episódios",
     studio: "8-Bit",
@@ -2400,7 +2400,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "evangelion",
-    img: "plantowatch-images/plantowatch/evangelion.webp",
+    img: "assets/images/plantowatch-images/plantowatch/evangelion.webp",
     title: "Neon Genesis Evangelion",
     info: "1 temporada: 26 episódios <br>Movie: 1h27m",
     studios: [
@@ -2419,7 +2419,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "fullmetal",
-    img: "plantowatch-images/plantowatch/fullmetal.webp",
+    img: "assets/images/plantowatch-images/plantowatch/fullmetal.webp",
     title: "Fullmetal Alchemist: Brotherhood",
     info: "64 episódios",
     studio: "Bones",
@@ -2432,7 +2432,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "death-note",
-    img: "plantowatch-images/plantowatch/death-note.webp",
+    img: "assets/images/plantowatch-images/plantowatch/death-note.webp",
     title: "Death Note",
     info: "37 episódios",
     studio: "MADHOUSE",
@@ -2445,7 +2445,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "i-want-to-eat-your-pancreas",
-    img: "plantowatch-images/plantowatch/i-want-to-eat-your-pancreas.webp",
+    img: "assets/images/plantowatch-images/plantowatch/i-want-to-eat-your-pancreas.webp",
     title: "I Want to Eat Your Pancreas",
     info: "Movie: 1h48m",
     studio: "Studio VOLN",
@@ -2458,7 +2458,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "fate-zero",
-    img: "plantowatch-images/plantowatch/fate-zero.webp",
+    img: "assets/images/plantowatch-images/plantowatch/fate-zero.webp",
     title: "Fate Zero",
     info: "2 temporadas: 25 episódios",
     sequel: ["Fate Stay Night: Unlimited Blade Works", "Fate Stay Night: Heaven's Feel"],
@@ -2475,7 +2475,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "fate-heavens-feel",
-    img: "plantowatch-images/plantowatch/fate-heavens-feel.webp",
+    img: "assets/images/plantowatch-images/plantowatch/fate-heavens-feel.webp",
     title: "Fate Stay Night: Heaven's Feel",
     info: "3 Movies: 5h57m",
     prequel: "Fate Zero",
@@ -2493,7 +2493,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "cowboy-bebop",
-    img: "plantowatch-images/plantowatch/cowboy-bebop.webp",
+    img: "assets/images/plantowatch-images/plantowatch/cowboy-bebop.webp",
     title: "Cowboy Bebop",
     info: "1 temporada: 26 episódios <br>Movie: 1h55m",
     studio: "Sunrise",
@@ -2509,7 +2509,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "your-name",
-    img: "plantowatch-images/plantowatch/your-name.webp",
+    img: "assets/images/plantowatch-images/plantowatch/your-name.webp",
     title: "your name",
     info: "Movie: 1h50m",
     studio: "CoMix Wave Films",
@@ -2522,7 +2522,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "heavenly-delusion",
-    img: "plantowatch-images/plantowatch/heavenly-delusion.webp",
+    img: "assets/images/plantowatch-images/plantowatch/heavenly-delusion.webp",
     title: "Heavenly Delusion",
     info: "13 episódios",
     studio: "Production I.G",
@@ -2537,7 +2537,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "erased",
-    img: "plantowatch-images/plantowatch/erased.webp",
+    img: "assets/images/plantowatch-images/plantowatch/erased.webp",
     title: "Erased",
     info: "12 episódios",
     studio: "A-1 Pictures",
@@ -2552,7 +2552,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "beastars",
-    img: "plantowatch-images/plantowatch/beastars.webp",
+    img: "assets/images/plantowatch-images/plantowatch/beastars.webp",
     title: "Beastars",
     info: "3 temporadas: 36 episódios",
     studio: "Orange",
@@ -2569,7 +2569,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "parasyte",
-    img: "plantowatch-images/plantowatch/parasyte.webp",
+    img: "assets/images/plantowatch-images/plantowatch/parasyte.webp",
     title: "Parasyte: The Maxim",
     info: "24 episódios",
     studio: "MADHOUSE",
@@ -2584,7 +2584,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "fire-force",
-    img: "plantowatch-images/plantowatch/fire-force.webp",
+    img: "assets/images/plantowatch-images/plantowatch/fire-force.webp",
     title: "Fire Force",
     info: "3 temporadas: 73 episódios",
     studio: "David Production",
@@ -2602,7 +2602,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "fate-stay-night",
-    img: "plantowatch-images/plantowatch/fate-stay-night.webp",
+    img: "assets/images/plantowatch-images/plantowatch/fate-stay-night.webp",
     title: "Fate Stay Night: Unlimited Blade Works",
     info: "2 temporadas: 25 episódios",
     prequel: "Fate Zero",
@@ -2614,7 +2614,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "the-tunnel-to-summer",
-    img: "plantowatch-images/plantowatch/the-tunnel-to-summer.webp",
+    img: "assets/images/plantowatch-images/plantowatch/the-tunnel-to-summer.webp",
     title: "The Tunnel to Summer, the Exit of Goodbyes",
     info: "Movie: 1h23m",
     studio: "CLAP",
@@ -2625,7 +2625,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "dororo",
-    img: "plantowatch-images/plantowatch/dororo.webp",
+    img: "assets/images/plantowatch-images/plantowatch/dororo.webp",
     title: "Dororo (2019)",
     info: "24 episódios",
     studio: "Tezuka Productions / MAPPA",
@@ -2636,7 +2636,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "link-click",
-    img: "plantowatch-images/plantowatch/link-click.webp",
+    img: "assets/images/plantowatch-images/plantowatch/link-click.webp",
     title: "Link Click",
     info: "3 temporadas: 35 episódios",
     studios: [
@@ -2650,7 +2650,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "ranking-of-kings",
-    img: "plantowatch-images/plantowatch/ranking-of-kings.webp",
+    img: "assets/images/plantowatch-images/plantowatch/ranking-of-kings.webp",
     title: "Ranking of Kings",
     info: "2 temporadas: 33 episódios",
     studio: "Wit Studio",
@@ -2661,7 +2661,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "lom",
-    img: "plantowatch-images/plantowatch/lom.webp",
+    img: "assets/images/plantowatch-images/plantowatch/lom.webp",
     title: "Lord of Mysteries",
     info: "1 temporada: 13 episódios",
     studio: "B.CMAY PICTURES",
@@ -2672,7 +2672,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "takopi",
-    img: "plantowatch-images/plantowatch/takopi.webp",
+    img: "assets/images/plantowatch-images/plantowatch/takopi.webp",
     title: "Takopi's Original Sin",
     info: "1 temporada: 6 episódios",
     studio: "Enishiya",
@@ -2683,7 +2683,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "monster",
-    img: "plantowatch-images/plantowatch/monster.webp",
+    img: "assets/images/plantowatch-images/plantowatch/monster.webp",
     title: "Monster",
     info: "74 episódios",
     studio: "MADHOUSE",
@@ -2695,7 +2695,7 @@ const rawPlanToWatchData = [
 
   {
     id: "fate-strange-fake",
-    img: "plantowatch-images/plantowatch/fate-strange-fake.webp",
+    img: "assets/images/plantowatch-images/plantowatch/fate-strange-fake.webp",
     title: "Fate Strange Fake",
     info: "13 episódios",
     studio: "A-1 Pictures",
@@ -2706,7 +2706,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "call-of-the-night",
-    img: "plantowatch-images/plantowatch/call-of-the-night.webp",
+    img: "assets/images/plantowatch-images/plantowatch/call-of-the-night.webp",
     title: "Call of the Night",
     info: "2 temporadas: 25 episódios",
     studio: "LIDENFILMS",
@@ -2717,7 +2717,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "100-meters",
-    img: "plantowatch-images/plantowatch/100-meters.webp",
+    img: "assets/images/plantowatch-images/plantowatch/100-meters.webp",
     title: "100 Meters",
     info: "Movie: 1h47m",
     studio: "Rock'n Roll Mountain",
@@ -2728,7 +2728,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "hellsing",
-    img: "plantowatch-images/plantowatch/hellsing.webp",
+    img: "assets/images/plantowatch-images/plantowatch/hellsing.webp",
     title: "Hellsing",
     info: "13 episódios",
     studio: "Gonzo",
@@ -2739,7 +2739,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "pretty-derby",
-    img: "plantowatch-images/plantowatch/pretty-derby.webp",
+    img: "assets/images/plantowatch-images/plantowatch/pretty-derby.webp",
     title: "Uma Musume: Pretty Derby",
     info: "3 temporadas: 39 episódios",
     studios: [
@@ -2753,7 +2753,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "spice-and-wolf",
-    img: "plantowatch-images/plantowatch/spice-and-wolf.webp",
+    img: "assets/images/plantowatch-images/plantowatch/spice-and-wolf.webp",
     title: "Spice and Wolf: Merchant Meets the Wise Wolf",
     info: "1 temporada: 25 episódios",
     studio: "Passione",
@@ -2764,7 +2764,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "noragami",
-    img: "plantowatch-images/plantowatch/noragami.webp",
+    img: "assets/images/plantowatch-images/plantowatch/noragami.webp",
     title: "Noragami",
     info: "2 temporadas: 25 episódios",
     studio: "Bones",
@@ -2775,7 +2775,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "barakamon",
-    img: "plantowatch-images/plantowatch/barakamon.webp",
+    img: "assets/images/plantowatch-images/plantowatch/barakamon.webp",
     title: "Barakamon",
     info: "12 episódios",
     studio: "Kinema Citrus",
@@ -2786,7 +2786,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "greatest-demon-lord",
-    img: "plantowatch-images/plantowatch/greatest-demon-lord.webp",
+    img: "assets/images/plantowatch-images/plantowatch/greatest-demon-lord.webp",
     title: "The Greatest Demon Lord Is Reborn as a Typical Nobody",
     info: "12 episódios",
     studio: "SILVER LINK / BLADE",
@@ -2797,7 +2797,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "radiant",
-    img: "plantowatch-images/plantowatch/radiant.webp",
+    img: "assets/images/plantowatch-images/plantowatch/radiant.webp",
     title: "Radiant",
     info: "2 temporadas: 42 episódios",
     studio: "Lerche",
@@ -2808,7 +2808,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "ramparts-of-ice",
-    img: "plantowatch-images/plantowatch/ramparts-of-ice.webp",
+    img: "assets/images/plantowatch-images/plantowatch/ramparts-of-ice.webp",
     title: "The Ramparts of Ice",
     info: "14 episódios",
     studio: "Studio KAI",
@@ -2819,7 +2819,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "yamada-witches",
-    img: "plantowatch-images/plantowatch/yamada-witches.webp",
+    img: "assets/images/plantowatch-images/plantowatch/yamada-witches.webp",
     title: "Yamada-kun and the Seven Witches",
     info: "12 episódios",
     studio: "LIDENFILMS",
@@ -2831,7 +2831,7 @@ const rawPlanToWatchData = [
 
   {
     id: "clevatess",
-    img: "plantowatch-images/plantowatch/clevatess.webp",
+    img: "assets/images/plantowatch-images/plantowatch/clevatess.webp",
     title: "Clevatess",
     info: "1 temporada: 12 episódios",
     studio: "Lay-duce",
@@ -2842,7 +2842,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "secrets-of-the-silent-witch",
-    img: "plantowatch-images/plantowatch/secrets-of-the-silent-witch.webp",
+    img: "assets/images/plantowatch-images/plantowatch/secrets-of-the-silent-witch.webp",
     title: "Secrets of the Silent Witch",
     info: "13 episódios",
     studio: "Studio Gokumi",
@@ -2853,7 +2853,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "darling-in-the-franxx",
-    img: "plantowatch-images/plantowatch/darling-in-the-franxx.webp",
+    img: "assets/images/plantowatch-images/plantowatch/darling-in-the-franxx.webp",
     title: "DARLING in the FRANXX",
     info: "24 episódios",
     studio: "CloverWorks / Trigger",
@@ -2864,7 +2864,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "cute-girl-in-the-heros-party",
-    img: "plantowatch-images/plantowatch/cute-girl-in-the-heros-party.webp",
+    img: "assets/images/plantowatch-images/plantowatch/cute-girl-in-the-heros-party.webp",
     title: "There was a Cute Girl in the Hero’s Party, so I Tried Confessing to Her",
     info: "13 episódios",
     studio: "Gekkou",
@@ -2875,7 +2875,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "spare-me",
-    img: "plantowatch-images/plantowatch/spare-me.webp",
+    img: "assets/images/plantowatch-images/plantowatch/spare-me.webp",
     title: "Spare Me, Great Lord",
     info: "2 temporadas: 24 episódios",
     studio: "BigFireBird",
@@ -2886,7 +2886,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "aura-last-war",
-    img: "plantowatch-images/plantowatch/aura-last-war.webp",
+    img: "assets/images/plantowatch-images/plantowatch/aura-last-war.webp",
     title: "Aura: Koga Maryuin's Last War",
     info: "Movie: 1h22m",
     studio: "AIC ASTA",
@@ -2897,7 +2897,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "afro-samurai",
-    img: "plantowatch-images/plantowatch/afro-samurai.webp",
+    img: "assets/images/plantowatch-images/plantowatch/afro-samurai.webp",
     title: "Afro Samurai",
     info: "1 temporada: 5 episódios <br>Movie: 1h37m",
     studio: "Gonzo",
@@ -2908,7 +2908,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "amagami-ss",
-    img: "plantowatch-images/plantowatch/amagami-ss.webp",
+    img: "assets/images/plantowatch-images/plantowatch/amagami-ss.webp",
     title: "Amagami SS",
     info: "2 temporadas: 38 episódios",
     studio: "AIC",
@@ -2919,7 +2919,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "burn-the-witch",
-    img: "plantowatch-images/plantowatch/burn-the-witch.webp",
+    img: "assets/images/plantowatch-images/plantowatch/burn-the-witch.webp",
     title: "Burn the Witch",
     info: "3 episódios",
     studio: "Studio Colorido / team Yamahitsuji",
@@ -2930,7 +2930,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "disney-twisted-wonderland",
-    img: "plantowatch-images/plantowatch/disney-twisted-wonderland.webp",
+    img: "assets/images/plantowatch-images/plantowatch/disney-twisted-wonderland.webp",
     title: "Disney: Twisted-Wonderland The Animation - Episode of Heartslabyul",
     info: "1 temporada: 8 episódios",
     studio: "Yumeta Company / Graphinica",
@@ -2941,7 +2941,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "dragon-raja",
-    img: "plantowatch-images/plantowatch/dragon-raja.webp",
+    img: "assets/images/plantowatch-images/plantowatch/dragon-raja.webp",
     title: "Dragon Raja: The Blazing Dawn",
     info: "1 temporada: 16 episódios",
     studio: "Garden Culture",
@@ -2952,7 +2952,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "dusk-beyond",
-    img: "plantowatch-images/plantowatch/dusk-beyond.webp",
+    img: "assets/images/plantowatch-images/plantowatch/dusk-beyond.webp",
     title: "Dusk Beyond the End of the World",
     info: "13 episódios",
     studio: "P.A. Works",
@@ -2963,7 +2963,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "eureka-seven",
-    img: "plantowatch-images/plantowatch/eureka-seven.webp",
+    img: "assets/images/plantowatch-images/plantowatch/eureka-seven.webp",
     title: "Eureka Seven",
     info: "1 temporada: 50 episódios",
     studio: "Bones",
@@ -2974,7 +2974,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "full-time-magister",
-    img: "plantowatch-images/plantowatch/full-time-magister.webp",
+    img: "assets/images/plantowatch-images/plantowatch/full-time-magister.webp",
     title: "Full-Time Magister",
     info: "6 temporadas: 72 episódios",
     studio: "Foch Film",
@@ -2985,7 +2985,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "girlfriend-girlfriend",
-    img: "plantowatch-images/plantowatch/girlfriend-girlfriend.webp",
+    img: "assets/images/plantowatch-images/plantowatch/girlfriend-girlfriend.webp",
     title: "Girlfriend, Girlfriend",
     info: "2 temporadas: 24 episódios",
     studios: [
@@ -2999,7 +2999,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "gleipnir",
-    img: "plantowatch-images/plantowatch/gleipnir.webp",
+    img: "assets/images/plantowatch-images/plantowatch/gleipnir.webp",
     title: "Gleipnir",
     info: "13 episódios",
     studio: "Pine Jam",
@@ -3010,7 +3010,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "hanaori-san-still-wants-to-fight",
-    img: "plantowatch-images/plantowatch/hanaori-san-still-wants-to-fight.webp",
+    img: "assets/images/plantowatch-images/plantowatch/hanaori-san-still-wants-to-fight.webp",
     title: "Hanaori-san Still Wants to Fight in the Next Life",
     info: "12 episódios",
     studio: "LIDENFILMS",
@@ -3022,7 +3022,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "villainess",
-    img: "plantowatch-images/plantowatch/villainess.webp",
+    img: "assets/images/plantowatch-images/plantowatch/villainess.webp",
     title: "Though I Am an Inept Villainess",
     info: "11 episódios",
     studio: "Doga Kobo",
@@ -3034,7 +3034,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "exiled-heavy-knight",
-    img: "plantowatch-images/plantowatch/exiled-heavy-knight.webp",
+    img: "assets/images/plantowatch-images/plantowatch/exiled-heavy-knight.webp",
     title: "The Exiled Heavy Knight Knows How to Game the System",
     info: "26 episódios",
     studio: "GoHands",
@@ -3046,7 +3046,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "tomb-raider-king",
-    img: "plantowatch-images/plantowatch/tomb-raider-king.webp",
+    img: "assets/images/plantowatch-images/plantowatch/tomb-raider-king.webp",
     title: "Tomb Raider King",
     info: "12 episódios",
     studio: "Studio Eek",
@@ -3058,7 +3058,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "sparks-of-tomorrow",
-    img: "plantowatch-images/plantowatch/sparks-of-tomorrow.webp",
+    img: "assets/images/plantowatch-images/plantowatch/sparks-of-tomorrow.webp",
     title: "Sparks of Tomorrow",
     info: "13 episódios",
     studio: "Kyoto Animation",
@@ -3070,7 +3070,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "ghost-in-the-shell",
-    img: "plantowatch-images/plantowatch/ghost-in-the-shell.webp",
+    img: "assets/images/plantowatch-images/plantowatch/ghost-in-the-shell.webp",
     title: "The Ghost in the Shell",
     info: "10 episódios",
     studio: "Science SARU",
@@ -3082,7 +3082,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "overshadowed-to-overpowered",
-    img: "plantowatch-images/plantowatch/overshadowed-to-overpowered.webp",
+    img: "assets/images/plantowatch-images/plantowatch/overshadowed-to-overpowered.webp",
     title: "From Overshadowed to Overpowered: Second Reincarnation of a Talentless Sage",
     info: "12 episódios",
     studio: "EMT Squared",
@@ -3094,7 +3094,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "golden-kamuy",
-    img: "plantowatch-images/plantowatch/golden-kamuy.webp",
+    img: "assets/images/plantowatch-images/plantowatch/golden-kamuy.webp",
     title: "Golden Kamuy",
     info: "5 temporadas: 62 episódios",
     studios: [
@@ -3108,7 +3108,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "grimgar",
-    img: "plantowatch-images/plantowatch/grimgar.webp",
+    img: "assets/images/plantowatch-images/plantowatch/grimgar.webp",
     title: "Grimgar of Fantasy and Ash",
     info: "12 episódios",
     studio: "A-1 Pictures",
@@ -3119,7 +3119,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "i-parry-everything",
-    img: "plantowatch-images/plantowatch/i-parry-everything.webp",
+    img: "assets/images/plantowatch-images/plantowatch/i-parry-everything.webp",
     title: "I Parry Everything: What Do You Mean I’m the Strongest? I’m Not Even an Adventurer Yet!",
     info: "12 episódios",
     studio: "OLM",
@@ -3130,7 +3130,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "killing-slimes",
-    img: "plantowatch-images/plantowatch/killing-slimes.webp",
+    img: "assets/images/plantowatch-images/plantowatch/killing-slimes.webp",
     title: "I’ve Been Killing Slimes for 300 Years and Maxed Out My Level",
     info: "2 temporadas: 24 episódios",
     studios: [
@@ -3144,7 +3144,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "kiznaiver",
-    img: "plantowatch-images/plantowatch/kiznaiver.webp",
+    img: "assets/images/plantowatch-images/plantowatch/kiznaiver.webp",
     title: "Kiznaiver",
     info: "12 episódios",
     studio: "Trigger",
@@ -3155,7 +3155,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "log-horizon",
-    img: "plantowatch-images/plantowatch/log-horizon.webp",
+    img: "assets/images/plantowatch-images/plantowatch/log-horizon.webp",
     title: "Log Horizon",
     info: "3 temporadas: 62 episódios",
     studios: [
@@ -3169,7 +3169,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "love-chunibyo",
-    img: "plantowatch-images/plantowatch/love-chunibyo.webp",
+    img: "assets/images/plantowatch-images/plantowatch/love-chunibyo.webp",
     title: "Love, Chunibyo & Other Delusions!",
     info: "2 temporadas: 24 episódios <br>Movie: 1h34m",
     studio: "Kyoto Animation",
@@ -3180,7 +3180,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "love-and-lies",
-    img: "plantowatch-images/plantowatch/love-and-lies.webp",
+    img: "assets/images/plantowatch-images/plantowatch/love-and-lies.webp",
     title: "Love and Lies",
     info: "12 episódios",
     studio: "LIDENFILMS",
@@ -3191,7 +3191,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "may-i-ask-for-one-final-thing",
-    img: "plantowatch-images/plantowatch/may-i-ask-for-one-final-thing.webp",
+    img: "assets/images/plantowatch-images/plantowatch/may-i-ask-for-one-final-thing.webp",
     title: "May I Ask for One Final Thing?",
     info: "13 episódios",
     studio: "LIDENFILMS Kyoto Studio",
@@ -3202,7 +3202,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "ninja-kamui",
-    img: "plantowatch-images/plantowatch/ninja-kamui.webp",
+    img: "assets/images/plantowatch-images/plantowatch/ninja-kamui.webp",
     title: "Ninja Kamui",
     info: "13 episódios",
     studio: "E&H Production",
@@ -3213,7 +3213,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "no-longer-allowed",
-    img: "plantowatch-images/plantowatch/no-longer-allowed.webp",
+    img: "assets/images/plantowatch-images/plantowatch/no-longer-allowed.webp",
     title: "No Longer Allowed in Another World",
     info: "12 episódios",
     studio: "AtelierPontdarc",
@@ -3224,7 +3224,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "panty-stocking-with-garterbelt",
-    img: "plantowatch-images/plantowatch/panty-stocking-with-garterbelt.webp",
+    img: "assets/images/plantowatch-images/plantowatch/panty-stocking-with-garterbelt.webp",
     title: "Panty & Stocking with Garterbelt",
     info: "2 temporadas: 26 episódios",
     studios: [
@@ -3239,7 +3239,7 @@ const rawPlanToWatchData = [
 
   {
     id: "scissor-seven",
-    img: "plantowatch-images/plantowatch/scissor-seven.webp",
+    img: "assets/images/plantowatch-images/plantowatch/scissor-seven.webp",
     title: "Scissor Seven",
     info: "5 temporadas: 50 episódios",
     studio: "Sharefun Studio",
@@ -3250,7 +3250,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "sound-euphonium",
-    img: "plantowatch-images/plantowatch/sound-euphonium.webp",
+    img: "assets/images/plantowatch-images/plantowatch/sound-euphonium.webp",
     title: "Sound! Euphonium",
     info: "3 temporadas: 39 episódios",
     studio: "Kyoto Animation",
@@ -3261,7 +3261,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "tatsuki-fujimoto",
-    img: "plantowatch-images/plantowatch/tatsuki-fujimoto.webp",
+    img: "assets/images/plantowatch-images/plantowatch/tatsuki-fujimoto.webp",
     title: "Tatsuki Fujimoto 17-26",
     info: "8 episódios",
     studios: [
@@ -3280,7 +3280,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "kamen-rider",
-    img: "plantowatch-images/plantowatch/kamen-rider.webp",
+    img: "assets/images/plantowatch-images/plantowatch/kamen-rider.webp",
     title: "Tojima Wants to Be a Kamen Rider",
     info: "1 temporada: 24 episódios",
     studio: "LIDENFILMS",
@@ -3291,7 +3291,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "trigun-stampede",
-    img: "plantowatch-images/plantowatch/trigun-stampede.webp",
+    img: "assets/images/plantowatch-images/plantowatch/trigun-stampede.webp",
     title: "Trigun Stampede",
     info: "2 temporadas: 24 episódios",
     studio: "Orange",
@@ -3302,7 +3302,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "undead-unluck",
-    img: "plantowatch-images/plantowatch/undead-unluck.webp",
+    img: "assets/images/plantowatch-images/plantowatch/undead-unluck.webp",
     title: "Undead Unluck",
     info: "24 episódios",
     studio: "David Production",
@@ -3313,7 +3313,7 @@ const rawPlanToWatchData = [
   },
   {
     id: "ms-servant",
-    img: "plantowatch-images/plantowatch/ms-servant.webp",
+    img: "assets/images/plantowatch-images/plantowatch/ms-servant.webp",
     title: "You Are Ms. Servant.",
     info: "12 episódios",
     studio: "Felix Film",
@@ -3336,7 +3336,7 @@ const rawPlanToWatchData = [
 const rawUpcomingAnimeData = [
   {
     id: "now-that-we-draw",
-    img: "other-images/upcoming/now-that-we-draw.webp",
+    img: "assets/images/extras/upcoming-animes/now-that-we-draw.webp",
     title: "Now That We Draw",
     info: "Airing in January 2027",
     source: "Manga",
@@ -3347,7 +3347,7 @@ const rawUpcomingAnimeData = [
   },
   {
     id: "wasnt-a-guy-at-all",
-    img: "other-images/upcoming/wasnt-a-guy-at-all.webp",
+    img: "assets/images/extras/upcoming-animes/wasnt-a-guy-at-all.webp",
     title: "The Guy She Was Interested in Wasn't a Guy at All",
     info: "Airing in January 2027",
     source: "Web Manga",
@@ -3358,7 +3358,7 @@ const rawUpcomingAnimeData = [
   },
   {
     id: "sss-class",
-    img: "other-images/upcoming/sss-class.webp",
+    img: "assets/images/extras/upcoming-animes/sss-class.webp",
     title: "SSS-Class Revival Hunter",
     info: "Airing in January 2027",
     source: "Web Manga",
@@ -3369,7 +3369,7 @@ const rawUpcomingAnimeData = [
   },
   {
     id: "are-you-a-jirai-girl",
-    img: "other-images/upcoming/are-you-a-jirai-girl.webp",
+    img: "assets/images/extras/upcoming-animes/are-you-a-jirai-girl.webp",
     title: "Are you a Jirai Girl, Chihara-san",
     info: "Airing in January 2027",
     source: "Web Manga",
@@ -3380,7 +3380,7 @@ const rawUpcomingAnimeData = [
   },
   {
     id: "magical-buffs",
-    img: "other-images/upcoming/magical-buffs.webp",
+    img: "assets/images/extras/upcoming-animes/magical-buffs.webp",
     title: "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
     info: "Airing in January 2027",
     source: "Web Manga",
@@ -3391,7 +3391,7 @@ const rawUpcomingAnimeData = [
   },
   {
     id: "bless",
-    img: "other-images/upcoming/bless.webp",
+    img: "assets/images/extras/upcoming-animes/bless.webp",
     title: "Bless",
     info: "Airing in January 2027",
     source: "Manga",
@@ -3402,7 +3402,7 @@ const rawUpcomingAnimeData = [
   },
   {
     id: "kagurabachi",
-    img: "other-images/upcoming/kagurabachi.webp",
+    img: "assets/images/extras/upcoming-animes/kagurabachi.webp",
     title: "Kagurabachi",
     info: "Airing in April 2027",
     source: "Manga",
@@ -3413,7 +3413,7 @@ const rawUpcomingAnimeData = [
   },
   {
     id: "the-boxer",
-    img: "other-images/upcoming/the-boxer.webp",
+    img: "assets/images/extras/upcoming-animes/the-boxer.webp",
     title: "The Boxer",
     info: "TBA",
     source: "Manhwa",
@@ -3430,403 +3430,403 @@ const rawUpcomingAnimeData = [
 const trueCharactersData = [
   {
     id: "lelouch",
-    img: "other-images/truecharacters/lelouch.webp",
+    img: "assets/images/extras/characters/lelouch.webp",
     title: "Lelouch vi Britannia",
     info: "Code Geass: Lelouch of the Rebellion",
   },
   {
     id: "yuta",
-    img: "other-images/truecharacters/yuta.webp",
+    img: "assets/images/extras/characters/yuta.webp",
     title: "Yuta Okkotsu",
     info: "Jujutsu Kaisen",
   },
   {
     id: "subaru",
-    img: "other-images/truecharacters/subaru.webp",
+    img: "assets/images/extras/characters/subaru.webp",
     title: "Subaru Natsuki",
     info: "Re:ZERO - Starting Life in Another World",
   },
   {
     id: "eris",
-    img: "other-images/truecharacters/eris.webp",
+    img: "assets/images/extras/characters/eris.webp",
     title: "Eris Greyrat",
     info: "Mushoku Tensei: Jobless Reincarnation",
   },
   {
     id: "rimuru",
-    img: "other-images/truecharacters/rimuru.webp",
+    img: "assets/images/extras/characters/rimuru.webp",
     title: "Rimuru Tempest",
     info: "That Time I Got Reincarnated as a Slime",
   },
   {
     id: "echidna",
-    img: "other-images/truecharacters/echidna.webp",
+    img: "assets/images/extras/characters/echidna.webp",
     title: "Echidna",
     info: "Re:ZERO - Starting Life in Another World",
   },
   {
     id: "diablo",
-    img: "other-images/truecharacters/diablo.webp",
+    img: "assets/images/extras/characters/diablo.webp",
     title: "Diablo",
     info: "That Time I Got Reincarnated as a Slime",
   },
   {
     id: "kallen",
-    img: "other-images/truecharacters/kallen.webp",
+    img: "assets/images/extras/characters/kallen.webp",
     title: "Kallen Stadtfeld",
     info: "Code Geass: Lelouch of the Rebellion",
   },
   {
     id: "eren",
-    img: "other-images/truecharacters/eren.webp",
+    img: "assets/images/extras/characters/eren.webp",
     title: "Eren Yeager",
     info: "Attack on Titan",
   },
   {
     id: "veldora",
-    img: "other-images/truecharacters/veldora.webp",
+    img: "assets/images/extras/characters/veldora.webp",
     title: "Veldora Tempest",
     info: "That Time I Got Reincarnated as a Slime",
   },
   {
     id: "shaula",
-    img: "other-images/truecharacters/shaula.webp",
+    img: "assets/images/extras/characters/shaula.webp",
     title: "Shaula",
     info: "Re:ZERO - Starting Life in Another World",
   },
   {
     id: "xin",
-    img: "other-images/truecharacters/xin.webp",
+    img: "assets/images/extras/characters/xin.webp",
     title: "Xin (Li Xin)",
     info: "Kingdom",
   },
   {
     id: "rudeus",
-    img: "other-images/truecharacters/rudeus.webp",
+    img: "assets/images/extras/characters/rudeus.webp",
     title: "Rudeus Greyrat",
     info: "Mushoku Tensei: Jobless Reincarnation",
   },
   {
     id: "ayanokoji",
-    img: "other-images/truecharacters/ayanokoji.webp",
+    img: "assets/images/extras/characters/ayanokoji.webp",
     title: "Kiyotaka Ayanokoji",
     info: "Classroom of the Elite",
   },
   {
     id: "senku",
-    img: "other-images/truecharacters/senku.webp",
+    img: "assets/images/extras/characters/senku.webp",
     title: "Senku Ishigami",
     info: "Dr. Stone",
   },
   {
     id: "stark",
-    img: "other-images/truecharacters/stark.webp",
+    img: "assets/images/extras/characters/stark.webp",
     title: "Stark",
     info: "Frieren: Beyond Journey's End",
   },
   {
     id: "luffy",
-    img: "other-images/truecharacters/luffy.webp",
+    img: "assets/images/extras/characters/luffy.webp",
     title: "Monkey D. Luffy",
     info: "One Piece",
   },
   {
     id: "priscilla",
-    img: "other-images/truecharacters/priscilla.webp",
+    img: "assets/images/extras/characters/priscilla.webp",
     title: "Priscilla Barielle",
     info: "Re:ZERO - Starting Life in Another World",
   },
   {
     id: "lucy",
-    img: "other-images/truecharacters/lucy.webp",
+    img: "assets/images/extras/characters/lucy.webp",
     title: "Lucyna Kushinada",
     info: "Cyberpunk: Edgerunners",
   },
   {
     id: "zoro",
-    img: "other-images/truecharacters/zoro.webp",
+    img: "assets/images/extras/characters/zoro.webp",
     title: "Roronoa Zoro",
     info: "One Piece",
   },
   {
     id: "cc",
-    img: "other-images/truecharacters/cc.webp",
+    img: "assets/images/extras/characters/cc.webp",
     title: "C.C.",
     info: "Code Geass: Lelouch of the Rebellion",
   },
   {
     id: "esdeath",
-    img: "other-images/truecharacters/esdeath.webp",
+    img: "assets/images/extras/characters/esdeath.webp",
     title: "Esdeath",
     info: "Akame ga Kill",
   },
   {
     id: "taira",
-    img: "other-images/truecharacters/taira.webp",
+    img: "assets/images/extras/characters/taira.webp",
     title: "Shuuji Taira",
     info: "You and I are Polar Opposites",
   },
   {
     id: "gojo",
-    img: "other-images/truecharacters/gojo.webp",
+    img: "assets/images/extras/characters/gojo.webp",
     title: "Satoru Gojo",
     info: "Jujutsu Kaisen",
   },
   {
     id: "merlin",
-    img: "other-images/truecharacters/merlin.webp",
+    img: "assets/images/extras/characters/merlin.webp",
     title: "Merlin",
     info: "The Seven Deadly Sins: Nanatsu no Taizai",
   },
   {
     id: "law",
-    img: "other-images/truecharacters/law.webp",
+    img: "assets/images/extras/characters/law.webp",
     title: "Trafalgar D. Water Law",
     info: "One Piece",
   },
   {
     id: "tatsumaki",
-    img: "other-images/truecharacters/tatsumaki.webp",
+    img: "assets/images/extras/characters/tatsumaki.webp",
     title: "Tatsumaki",
     info: "One-Punch Man",
   },
   {
     id: "elfaria",
-    img: "other-images/truecharacters/elfaria.webp",
+    img: "assets/images/extras/characters/elfaria.webp",
     title: "Elfaria Albis Serfort",
     info: "Wistoria: Wand and Sword",
   },
   {
     id: "mikasa",
-    img: "other-images/truecharacters/mikasa.webp",
+    img: "assets/images/extras/characters/mikasa.webp",
     title: "Mikasa Ackerman",
     info: "Attack on Titan",
   },
   {
     id: "denji",
-    img: "other-images/truecharacters/denji.webp",
+    img: "assets/images/extras/characters/denji.webp",
     title: "Denji",
     info: "Chainsaw Man",
   },
   {
     id: "killua",
-    img: "other-images/truecharacters/killua.webp",
+    img: "assets/images/extras/characters/killua.webp",
     title: "Killua Zoldyck",
     info: "Hunter x Hunter",
   },
   {
     id: "hancock",
-    img: "other-images/truecharacters/hancock.webp",
+    img: "assets/images/extras/characters/hancock.webp",
     title: "Boa Hancock",
     info: "One Piece",
   },
   {
     id: "robin",
-    img: "other-images/truecharacters/robin.webp",
+    img: "assets/images/extras/characters/robin.webp",
     title: "Nico Robin",
     info: "One Piece",
   },
   {
     id: "masachika",
-    img: "other-images/truecharacters/masachika.webp",
+    img: "assets/images/extras/characters/masachika.webp",
     title: "Masachika Kuze",
     info: "Alya Sometimes Hides Her Feelings in Russian",
   },
   {
     id: "escanor",
-    img: "other-images/truecharacters/escanor.webp",
+    img: "assets/images/extras/characters/escanor.webp",
     title: "Escanor",
     info: "The Seven Deadly Sins: Nanatsu no Taizai",
   },
   {
     id: "will",
-    img: "other-images/truecharacters/will.webp",
+    img: "assets/images/extras/characters/will.webp",
     title: "Will Serfort",
     info: "Wistoria: Wand and Sword",
   },
   {
     id: "toji",
-    img: "other-images/truecharacters/toji.webp",
+    img: "assets/images/extras/characters/toji.webp",
     title: "Toji Fushiguro",
     info: "Jujutsu Kaisen",
   },
   {
     id: "gabimaru",
-    img: "other-images/truecharacters/gabimaru.webp",
+    img: "assets/images/extras/characters/gabimaru.webp",
     title: "Gabimaru",
     info: "Hell's Paradise: Jigokuraku",
   },
   {
     id: "hinata",
-    img: "other-images/truecharacters/hinata.webp",
+    img: "assets/images/extras/characters/hinata.webp",
     title: "Shoyo Hinata",
     info: "Haikyuu!!",
   },
   {
     id: "chrome",
-    img: "other-images/truecharacters/chrome.webp",
+    img: "assets/images/extras/characters/chrome.webp",
     title: "Chrome",
     info: "Dr. Stone",
   },
   {
     id: "qiang-lei",
-    img: "other-images/truecharacters/qiang-lei.webp",
+    img: "assets/images/extras/characters/qiang-lei.webp",
     title: "Qiang Lei (Kyou Kai)",
     info: "Kingdom",
   },
   {
     id: "orsted",
-    img: "other-images/truecharacters/orsted.webp",
+    img: "assets/images/extras/characters/orsted.webp",
     title: "Orsted",
     info: "Mushoku Tensei: Jobless Reincarnation",
   },
   {
     id: "cid",
-    img: "other-images/truecharacters/shadow.webp",
+    img: "assets/images/extras/characters/shadow.webp",
     title: "Cid Kagenou",
     info: "The Eminence in Shadow",
   },
   {
     id: "bakugo",
-    img: "other-images/truecharacters/bakugo.webp",
+    img: "assets/images/extras/characters/bakugo.webp",
     title: "Katsuki Bakugou",
     info: "My Hero Academia",
   },
   {
     id: "capella",
-    img: "other-images/truecharacters/capella.webp",
+    img: "assets/images/extras/characters/capella.webp",
     title: "Capella Emerada Lugunicai",
     info: "Re:ZERO - Starting Life in Another World",
   },
   {
     id: "alya",
-    img: "other-images/truecharacters/alya.webp",
+    img: "assets/images/extras/characters/alya.webp",
     title: "Alya",
     info: "Alya Sometimes Hides Her Feelings in Russian",
   },
   {
     id: "frieren-frieren",
-    img: "other-images/truecharacters/frieren.webp",
+    img: "assets/images/extras/characters/frieren.webp",
     title: "Frieren",
     info: "Frieren: Beyond Journey's End",
   },
   {
     id: "julius",
-    img: "other-images/truecharacters/julius.webp",
+    img: "assets/images/extras/characters/julius.webp",
     title: "Julius Reinberg",
     info: "Wistoria: Wand and Sword",
   },
   {
     id: "kusuri",
-    img: "other-images/truecharacters/kusuri.webp",
+    img: "assets/images/extras/characters/kusuri.webp",
     title: "Kusuri Yakuzen",
     info: "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You",
   },
   {
     id: "reiko",
-    img: "other-images/truecharacters/reiko.webp",
+    img: "assets/images/extras/characters/reiko.webp",
     title: "Reiko Terayama",
     info: "Golden Boy",
   },
   {
     id: "rebecca",
-    img: "other-images/truecharacters/rebecca.webp",
+    img: "assets/images/extras/characters/rebecca.webp",
     title: "Rebecca",
     info: "Cyberpunk: Edgerunners",
   },
   {
     id: "xylo",
-    img: "other-images/truecharacters/xylo.webp",
+    img: "assets/images/extras/characters/xylo.webp",
     title: "Xylo Forbartz",
     info: "Sentenced to be a Hero",
   },
   {
     id: "mei-mei",
-    img: "other-images/truecharacters/mei-mei.webp",
+    img: "assets/images/extras/characters/mei-mei.webp",
     title: "Mei Mei",
     info: "Jujutsu Kaisen",
   },
   {
     id: "maki",
-    img: "other-images/truecharacters/maki.webp",
+    img: "assets/images/extras/characters/maki.webp",
     title: "Maki Zenin",
     info: "Jujutsu Kaisen",
   },
   {
     id: "ryuusui",
-    img: "other-images/truecharacters/ryuusui.webp",
+    img: "assets/images/extras/characters/ryuusui.webp",
     title: "Ryuusui Nanami",
     info: "Dr. Stone",
   },
   {
     id: "mai",
-    img: "other-images/truecharacters/mai.webp",
+    img: "assets/images/extras/characters/mai.webp",
     title: "Mai Sakurajima",
     info: "Rascal Does Not Dream of Bunny Girl Senpai",
   },
   {
     id: "hana",
     info: "Prison School",
-    img: "other-images/truecharacters/hana.webp",
+    img: "assets/images/extras/characters/hana.webp",
     title: "Hana Midorikawa",
   },
   {
     id: "okarun",
-    img: "other-images/truecharacters/okarun.webp",
+    img: "assets/images/extras/characters/okarun.webp",
     title: "Okarun",
     info: "Dan da Dan",
   },
   {
     id: "oikawa",
-    img: "other-images/truecharacters/oikawa.webp",
+    img: "assets/images/extras/characters/oikawa.webp",
     title: "Oikawa",
     info: "Haikyuu!!",
   },
   {
     id: "futaba",
-    img: "other-images/truecharacters/futaba.webp",
+    img: "assets/images/extras/characters/futaba.webp",
     title: "Rio Futuba",
     info: "Rascal Does Not Dream of Bunny Girl Senpai",
   },
   {
     id: "delta",
-    img: "other-images/truecharacters/delta.webp",
+    img: "assets/images/extras/characters/delta.webp",
     title: "Delta",
     info: "The Eminence in Shadow",
   },
   {
     id: "tsukasa",
-    img: "other-images/truecharacters/tsukasa.webp",
+    img: "assets/images/extras/characters/tsukasa.webp",
     title: "Tsukasa Shishio",
     info: "Dr. Stone",
   },
   {
     id: "ai",
-    img: "other-images/truecharacters/ai.webp",
+    img: "assets/images/extras/characters/ai.webp",
     title: "Ai Hoshino",
     info: "[Oshi no Ko]",
   },
   {
     id: "shizuku",
-    img: "other-images/truecharacters/shizuku.webp",
+    img: "assets/images/extras/characters/shizuku.webp",
     title: "Shizuku Murasaki",
     info: "Hunter x Hunter",
   },
   {
     id: "reze",
-    img: "other-images/truecharacters/reze.webp",
+    img: "assets/images/extras/characters/reze.webp",
     title: "Reze",
     info: "Chainsaw Man",
   },
   {
     id: "wajima",
-    img: "other-images/truecharacters/wajima.webp",
+    img: "assets/images/extras/characters/wajima.webp",
     title: "Ouga Wajima",
     info: "NIPPON SANGOKU: The Three Nations of the Crimson Sun",
   },
   {
     id: "sakuta",
-    img: "other-images/truecharacters/sakuta.webp",
+    img: "assets/images/extras/characters/sakuta.webp",
     title: "Sakuta Azusagawa",
     info: "Rascal Does Not Dream of Bunny Girl Senpai",
   },
@@ -3838,7 +3838,7 @@ const trueCharactersData = [
 // Cada objeto representa UMA temporada/filme e pode ter pôster, título e nota próprios.
 // Para adicionar um item, copie um objeto e altere seus campos:
 //   id: identificador exclusivo deste card (não é o ID do anime original).
-//   img: caminho do pôster em other-images/seasonranks/.
+//   img: caminho do pôster em assets/images/extras/individual-seasons/.
 //   title: título exibido no card.
 //   note: sua nota pessoal de 0 a 10 (ex.: 9.5).
 //   sourceAnime: id do anime original em rawAnimeData (serve para abrir o poster-lightbox).
@@ -3847,7 +3847,7 @@ const trueCharactersData = [
 const seasonRanksData = [
   {
     id: "code-geass-2",
-    img: "other-images/seasonranks/code-geass-2.webp",
+    img: "assets/images/extras/individual-seasons/code-geass-2.webp",
     title: "Code Geass: Lelouch of the Rebellion R2",
     note: 10,
     sourceAnime: "code-geass",
@@ -3855,7 +3855,7 @@ const seasonRanksData = [
   },
   {
     id: "hxh",
-    img: "other-images/seasonranks/hxh.webp",
+    img: "assets/images/extras/individual-seasons/hxh.webp",
     title: "Hunter X Hunter",
     note: 10,
     sourceAnime: "hxh",
@@ -3863,7 +3863,7 @@ const seasonRanksData = [
   },
   {
     id: "one-piece",
-    img: "other-images/seasonranks/one-piece.webp",
+    img: "assets/images/extras/individual-seasons/one-piece.webp",
     title: "One Piece",
     note: 10,
     sourceAnime: "one-piece",
@@ -3871,7 +3871,7 @@ const seasonRanksData = [
   },
   {
     id: "frieren",
-    img: "other-images/seasonranks/frieren.webp",
+    img: "assets/images/extras/individual-seasons/frieren.webp",
     title: "Frieren: Beyond Journey's End",
     note: 10,
     sourceAnime: "frieren",
@@ -3879,7 +3879,7 @@ const seasonRanksData = [
   },
   {
     id: "haikyuu-3",
-    img: "other-images/seasonranks/haikyuu-3.webp",
+    img: "assets/images/extras/individual-seasons/haikyuu-3.webp",
     title: "Haikyuu!! 3rd Season",
     note: 10,
     sourceAnime: "haikyuu",
@@ -3887,7 +3887,7 @@ const seasonRanksData = [
   },
   {
     id: "kingdom-3",
-    img: "other-images/seasonranks/kingdom-3.webp",
+    img: "assets/images/extras/individual-seasons/kingdom-3.webp",
     title: "Kingdom 3rd Season",
     note: 9.9,
     sourceAnime: "kingdom",
@@ -3895,7 +3895,7 @@ const seasonRanksData = [
   },
   {
     id: "jjk-3",
-    img: "other-images/seasonranks/jjk-3.webp",
+    img: "assets/images/extras/individual-seasons/jjk-3.webp",
     title: "Jujutsu Kaisen: The Culling Game Part 1",
     // note: ,
     sourceAnime: "jjk",
@@ -3903,7 +3903,7 @@ const seasonRanksData = [
   },
   {
     id: "code-geass",
-    img: "other-images/seasonranks/code-geass.webp",
+    img: "assets/images/extras/individual-seasons/code-geass.webp",
     title: "Code Geass: Lelouch of the Rebellion",
     // note: ,
     sourceAnime: "code-geass",
@@ -3911,7 +3911,7 @@ const seasonRanksData = [
   },
   {
     id: "one-piece-red",
-    img: "other-images/seasonranks/one-piece-red.webp",
+    img: "assets/images/extras/individual-seasons/one-piece-red.webp",
     title: "One Piece Film: Red",
     // note: ,
     sourceAnime: "one-piece",
@@ -3919,7 +3919,7 @@ const seasonRanksData = [
   },
   {
     id: "jjk-2",
-    img: "other-images/seasonranks/jjk-2.webp",
+    img: "assets/images/extras/individual-seasons/jjk-2.webp",
     title: "Jujutsu Kaisen 2nd Season",
     // note: ,
     sourceAnime: "jjk",
@@ -3927,7 +3927,7 @@ const seasonRanksData = [
   },
   {
     id: "frieren-2",
-    img: "other-images/seasonranks/frieren-2.webp",
+    img: "assets/images/extras/individual-seasons/frieren-2.webp",
     title: "Frieren: Beyond Journey's End Season 2",
     // note: ,
     sourceAnime: "frieren",
@@ -3935,7 +3935,7 @@ const seasonRanksData = [
   },
   {
     id: "oshi-no-ko-3",
-    img: "other-images/seasonranks/oshi-no-ko-3.webp",
+    img: "assets/images/extras/individual-seasons/oshi-no-ko-3.webp",
     title: "[Oshi no Ko] 3rd Season",
     // note: ,
     sourceAnime: "oshi-no-ko",
@@ -3943,7 +3943,7 @@ const seasonRanksData = [
   },
   {
     id: "haikyuu-4-2",
-    img: "other-images/seasonranks/haikyuu-4-2.webp",
+    img: "assets/images/extras/individual-seasons/haikyuu-4-2.webp",
     title: "Haikyuu!! To the Top Part 2",
     // note: ,
     sourceAnime: "haikyuu",
@@ -3951,7 +3951,7 @@ const seasonRanksData = [
   },
   {
     id: "mushoku-1-2",
-    img: "other-images/seasonranks/mushoku-1-2.webp",
+    img: "assets/images/extras/individual-seasons/mushoku-1-2.webp",
     title: "Mushoku Tensei: Jobless Reincarnation Part 2",
     // note: ,
     sourceAnime: "mushoku",
@@ -3959,7 +3959,7 @@ const seasonRanksData = [
   },
   {
     id: "mushoku-3",
-    img: "other-images/seasonranks/mushoku-3.webp",
+    img: "assets/images/extras/individual-seasons/mushoku-3.webp",
     title: "Mushoku Tensei: Jobless Reincarnation Season 3",
     // note: ,
     sourceAnime: "mushoku",
@@ -3967,7 +3967,7 @@ const seasonRanksData = [
   },
   {
     id: "re-zero",
-    img: "other-images/seasonranks/re-zero.webp",
+    img: "assets/images/extras/individual-seasons/re-zero.webp",
     title: "Re:ZERO - Starting Life in Another World",
     // note: ,
     sourceAnime: "re-zero",
@@ -3975,7 +3975,7 @@ const seasonRanksData = [
   },
   {
     id: "re-zero-4",
-    img: "other-images/seasonranks/re-zero-4.webp",
+    img: "assets/images/extras/individual-seasons/re-zero-4.webp",
     title: "Re:ZERO - Starting Life in Another World Season 4",
     // note: ,
     sourceAnime: "re-zero",
@@ -3983,7 +3983,7 @@ const seasonRanksData = [
   },
   {
     id: "cyberpunk",
-    img: "other-images/seasonranks/cyberpunk.webp",
+    img: "assets/images/extras/individual-seasons/cyberpunk.webp",
     title: "Cyberpunk: Edgerunners",
     // note: ,
     sourceAnime: "cyberpunk",
@@ -3991,7 +3991,7 @@ const seasonRanksData = [
   },
   {
     id: "dr-stone-4-2",
-    img: "other-images/seasonranks/dr-stone-4-2.webp",
+    img: "assets/images/extras/individual-seasons/dr-stone-4-2.webp",
     title: "Dr. Stone: Science Future Part 2",
     // note: ,
     sourceAnime: "dr-stone",
@@ -3999,7 +3999,7 @@ const seasonRanksData = [
   },
   {
     id: "solo-leveling-2",
-    img: "other-images/seasonranks/solo-leveling-2.webp",
+    img: "assets/images/extras/individual-seasons/solo-leveling-2.webp",
     title: "Solo Leveling Season 2: Arise from the Shadow",
     // note: ,
     sourceAnime: "solo-leveling",
@@ -4007,7 +4007,7 @@ const seasonRanksData = [
   },
   {
     id: "aot",
-    img: "other-images/seasonranks/aot.webp",
+    img: "assets/images/extras/individual-seasons/aot.webp",
     title: "Attack on Titan",
     // note: ,
     sourceAnime: "aot",
@@ -4015,7 +4015,7 @@ const seasonRanksData = [
   },
   {
     id: "aot-4-2",
-    img: "other-images/seasonranks/aot-4-2.webp",
+    img: "assets/images/extras/individual-seasons/aot-4-2.webp",
     title: "Attack on Titan: The Final Season Part 2",
     // note: ,
     sourceAnime: "aot",
@@ -4023,7 +4023,7 @@ const seasonRanksData = [
   },
   {
     id: "aot-4-3",
-    img: "other-images/seasonranks/aot-4-3.webp",
+    img: "assets/images/extras/individual-seasons/aot-4-3.webp",
     title: "Attack on Titan: The Final Season - The Final Chapters",
     // note: ,
     sourceAnime: "aot",
@@ -4031,7 +4031,7 @@ const seasonRanksData = [
   },
   {
     id: "mha-8",
-    img: "other-images/seasonranks/mha-8.webp",
+    img: "assets/images/extras/individual-seasons/mha-8.webp",
     title: "My Hero Academia: Final Season",
     // note: ,
     sourceAnime: "mha",
@@ -4039,7 +4039,7 @@ const seasonRanksData = [
   },
   {
     id: "dan-da-dan-2",
-    img: "other-images/seasonranks/dan-da-dan-2.webp",
+    img: "assets/images/extras/individual-seasons/dan-da-dan-2.webp",
     title: "Dan da Dan 2nd Season",
     // note: ,
     sourceAnime: "dan-da-dan",
@@ -4047,7 +4047,7 @@ const seasonRanksData = [
   },
   {
     id: "chainsaw-man-reze",
-    img: "other-images/seasonranks/chainsaw-man-reze.webp",
+    img: "assets/images/extras/individual-seasons/chainsaw-man-reze.webp",
     title: "Chainsaw Man - The Movie: Reze Arc",
     // note: ,
     sourceAnime: "chainsaw-man",
@@ -4055,7 +4055,7 @@ const seasonRanksData = [
   },
   {
     id: "opm",
-    img: "other-images/seasonranks/opm.webp",
+    img: "assets/images/extras/individual-seasons/opm.webp",
     title: "One-Punch Man",
     // note: ,
     sourceAnime: "opm",
@@ -4063,7 +4063,7 @@ const seasonRanksData = [
   },
   {
     id: "hajime-no-ippo",
-    img: "other-images/seasonranks/hajime-no-ippo.webp",
+    img: "assets/images/extras/individual-seasons/hajime-no-ippo.webp",
     title: "Hajime no Ippo: The Fighting!",
     // note: ,
     sourceAnime: "hajime-no-ippo",

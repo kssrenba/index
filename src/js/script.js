@@ -755,53 +755,53 @@ if ('scrollRestoration' in history) {
       }
 
       // ── Som especial ao abrir o poster-lightbox do Re:ZERO ──
-      const rezeroSound = createPosterAudio('assets/sfx/sounds/rdb-rezero.mp3');
+      const rezeroSound = createPosterAudio('assets/sounds/audio/re-zero.mp3');
       rezeroSound.loop = true;
       const REZERO_IDS = ['re-zero', 're-zero-4'];
 
       // ── Som especial ao abrir o poster-lightbox do JJK (sem loop) ──
-      const jjkSound = createPosterAudio('assets/sfx/sounds/yuta-jjk.mp3');
+      const jjkSound = createPosterAudio('assets/sounds/audio/jjk.mp3');
       jjkSound.loop = false;
       const JJK_IDS = ['jjk'];
 
       // ── Som especial ao abrir o poster-lightbox do AOT (sem loop) ──
-      const aotSound = createPosterAudio('assets/sfx/sounds/aot-roar.mp3');
+      const aotSound = createPosterAudio('assets/sounds/audio/aot.mp3');
       aotSound.loop = false;
       const AOT_IDS = ['aot', 'rw-aot'];
 
       // ── Som especial ao abrir o poster-lightbox do One Piece (sem loop) ──
-      const onePieceSound = createPosterAudio('assets/sfx/sounds/haki-sfx.mp3');
+      const onePieceSound = createPosterAudio('assets/sounds/audio/one-piece.mp3');
       onePieceSound.loop = false;
       const ONE_PIECE_IDS = ['one-piece'];
 
       // ── Som especial ao abrir o poster-lightbox do Chainsaw Man (sem loop) ──
-      const csmSound = createPosterAudio('assets/sfx/sounds/csm-reze.mp3');
+      const csmSound = createPosterAudio('assets/sounds/audio/chainsaw-man.mp3');
       csmSound.loop = false;
       const CSM_IDS = ['chainsaw-man', 'csm'];
 
       // ── Som especial ao abrir o poster-lightbox de Code Geass (sem loop) ──
-      const codeGeassSound = createPosterAudio('assets/sfx/sounds/cg-lelouch.mp3');
+      const codeGeassSound = createPosterAudio('assets/sounds/audio/code-geass.mp3');
       codeGeassSound.loop = false;
       const CODE_GEASS_IDS = ['code-geass'];
 
       // ── Som especial ao abrir o poster-lightbox do Cyberpunk (sem loop) ──
-      const cyberSound = createPosterAudio('assets/sfx/sounds/cyber.mp3');
+      const cyberSound = createPosterAudio('assets/sounds/audio/cyberpunk.mp3');
       cyberSound.loop = false;
       const CYBER_IDS = ['cyberpunk', 'cyberpunk-edgerunners', 'edgerunners'];
 
       // ── Som especial ao abrir o poster-lightbox de Hunter x Hunter (sem loop) ──
-      const POSTER_SOUND_COVERS_DIR = 'assets/sfx/covers/';
-      const hxhSound = createPosterAudio('assets/sfx/sounds/hxh-sfx.mp3');
+      const POSTER_SOUND_COVERS_DIR = 'assets/sounds/covers/';
+      const hxhSound = createPosterAudio('assets/sounds/audio/hxh.mp3');
       hxhSound.loop = false;
       const HXH_IDS = ['hunter-x-hunter','hxh'];
 
       // ── Som especial ao abrir o poster-lightbox de Oshi no Ko (sem loop) ──
-      const oshiNoKoSound = createPosterAudio('assets/sfx/sounds/pop-in-2.mp3');
+      const oshiNoKoSound = createPosterAudio('assets/sounds/audio/oshi-no-ko.mp3');
       oshiNoKoSound.loop = false;
       const OSHI_NO_KO_IDS = ['oshi-no-ko'];
 
       // ── Som especial ao abrir o poster-lightbox de Mushoku Tensei (sem loop) ──
-      const mushokuTenseiSound = createPosterAudio('assets/sfx/sounds/mt-ending.mp3');
+      const mushokuTenseiSound = createPosterAudio('assets/sounds/audio/mushoku.mp3');
       mushokuTenseiSound.loop = false;
       const MUSHOKU_TENSEI_IDS = ['mushoku'];
 
@@ -1379,7 +1379,7 @@ if ('scrollRestoration' in history) {
         const title = (titleEl && titleEl.textContent.trim()) || item.id || 'Anime';
         if (titleNode) titleNode.textContent = title;
         if (art) {
-          // Cada anime com SFX tem a própria capa em assets/sfx/covers/<id>.webp.
+          // Cada anime com SFX tem a própria capa em assets/sounds/covers/<id>.webp.
           // Se o arquivo não existir, a capa fica sem imagem.
           art.loading = 'eager';
           art.decoding = 'async';
@@ -3166,9 +3166,9 @@ function getMetaFor(animeId) {
 
       // ── Banner automático ──
       // Basta colocar a imagem na pasta de banners, com o MESMO nome do pôster:
-      //   myranks-images/myranks-banner/<nome>.(jpg|png|webp...)
-      //   watchingnow-images/watchingnow-banner/<nome>.*
-      //   plantowatch-images/plantowatch-banner/<nome>.*
+      //   assets/images/myranks-images/myranks-banner/<nome>.(jpg|png|webp...)
+      //   assets/images/watchingnow-images/watchingnow-banner/<nome>.*
+      //   assets/images/plantowatch-images/plantowatch-banner/<nome>.*
       // Se o item tiver "banner" no info.js, esse caminho tem prioridade.
       const BANNER_EXTENSIONS = ['webp'];
       const bannerResolvedCache = new Map(); // chave -> url que carregou ('' = não existe)
@@ -3183,9 +3183,9 @@ function getMetaFor(animeId) {
         const path = String(source.img);
         const filename = path.split('/').pop().replace(/\.[^.]+$/, '');
         if (!filename) return [];
-        let folder = 'myranks-images/myranks-banner';
-        if (path.startsWith('watchingnow-images/')) folder = 'watchingnow-images/watchingnow-banner';
-        else if (path.startsWith('plantowatch-images/')) folder = 'plantowatch-images/plantowatch-banner';
+        let folder = 'assets/images/myranks-images/myranks-banner';
+        if (path.startsWith('assets/images/watchingnow-images/')) folder = 'assets/images/watchingnow-images/watchingnow-banner';
+        else if (path.startsWith('assets/images/plantowatch-images/')) folder = 'assets/images/plantowatch-images/plantowatch-banner';
         return BANNER_EXTENSIONS.map(ext => `${folder}/${filename}.${ext}`);
       }
 
@@ -3803,7 +3803,7 @@ function getMetaFor(animeId) {
         // (Source / MAL Score / Studio / Year) — ver renderUpcomingMeta.
         const isUpcoming = item.hasAttribute('data-upcoming');
         const isRichPanel = isWatchingNow || isPlanToWatch || isAnnouncedRichPanel || isUpcoming;
-        // Aceita tanto a pasta original (myranks-images/myranks/) quanto
+        // Aceita tanto a pasta original (assets/images/myranks-images/myranks/) quanto
         // a pasta "-sequels" usada pelos cards "watched" de Announced
         // Sequels (ver sequelsThumbSrc), senão esses itens caíam no
         // modo simples por engano (perdendo Studio/Ano/notas do MAL).
@@ -5033,7 +5033,7 @@ function getMetaFor(animeId) {
             // Importante: usa a mesma fonte canônica de showItem() (animeData
             // primeiro) em vez do <img> do card atual, porque quando o
             // lightbox é aberto a partir de Watching Now/Plan to Watch o card
-            // usa um caminho de pasta diferente (watchingnow-images/...),
+            // usa um caminho de pasta diferente (assets/images/watchingnow-images/...),
             // que sequelsThumbSrc mapearia para uma pasta -sequels sem a
             // imagem, fazendo o preload falhar e o pôster nunca trocar.
             const sequelAnimeSource = animeData.find(a => a.id === currentItem.id)
@@ -7189,10 +7189,10 @@ function getMetaFor(animeId) {
         const ext = filename.includes('.') ? filename.slice(filename.lastIndexOf('.')) : '';
         filename = encodeURIComponent(String(nsKey)) + ext;
       }
-      let baseFolder = 'myranks-images';
+      let baseFolder = 'assets/images/myranks-images';
       let folder = 'myranks-sequels';
-      if (path.startsWith('watchingnow-images/watchingnow/')) { baseFolder = 'watchingnow-images'; folder = 'watchingnow-sequels'; }
-      else if (path.startsWith('plantowatch-images/plantowatch/')) { baseFolder = 'plantowatch-images'; folder = 'plantowatch-sequels'; }
+      if (path.startsWith('assets/images/watchingnow-images/watchingnow/')) { baseFolder = 'assets/images/watchingnow-images'; folder = 'watchingnow-sequels'; }
+      else if (path.startsWith('assets/images/plantowatch-images/plantowatch/')) { baseFolder = 'assets/images/plantowatch-images'; folder = 'plantowatch-sequels'; }
       return `${baseFolder}/${folder}/${filename}`;
     }
 
@@ -7201,15 +7201,15 @@ function getMetaFor(animeId) {
     function mobileCardSearchThumbSrc(originalPath) {
       if (!originalPath) return originalPath;
       const path = String(originalPath);
-      if (path.startsWith('other-images/peakepisodes/') || path.startsWith('other-images/truecharacters/') || path.startsWith('other-images/seasonranks/') || path.startsWith('other-images/upcoming/') || path.startsWith('upcoming-images/')) return path;
+      if (path.startsWith('assets/images/extras/best-episodes/') || path.startsWith('assets/images/extras/characters/') || path.startsWith('assets/images/extras/individual-seasons/') || path.startsWith('assets/images/extras/upcoming-animes/') || path.startsWith('assets/images/extras/upcoming-animes/')) return path;
       const filename = path.split('/').pop();
-      let baseFolder = 'myranks-images';
+      let baseFolder = 'assets/images/myranks-images';
       let folder = 'myranks-search';
-      if (path.startsWith('watchingnow-images/watchingnow/')) {
-        baseFolder = 'watchingnow-images';
+      if (path.startsWith('assets/images/watchingnow-images/watchingnow/')) {
+        baseFolder = 'assets/images/watchingnow-images';
         folder = 'watchingnow-search';
-      } else if (path.startsWith('plantowatch-images/plantowatch/')) {
-        baseFolder = 'plantowatch-images';
+      } else if (path.startsWith('assets/images/plantowatch-images/plantowatch/')) {
+        baseFolder = 'assets/images/plantowatch-images';
         folder = 'plantowatch-search';
       }
       return baseFolder + '/' + folder + '/' + filename;
@@ -7222,7 +7222,7 @@ function getMetaFor(animeId) {
     function freshTrueCharacterImageSrc(originalPath) {
       if (!originalPath) return originalPath;
       const path = String(originalPath);
-      if (!path.startsWith('other-images/truecharacters/')) return path;
+      if (!path.startsWith('assets/images/extras/characters/')) return path;
       return path + (path.includes('?') ? '&' : '?') + 'v=' + trueCharacterImageRevision;
     }
 
@@ -7231,7 +7231,7 @@ function getMetaFor(animeId) {
     function freshSeasonRankImageSrc(originalPath) {
       if (!originalPath) return originalPath;
       const path = String(originalPath);
-      if (!path.startsWith('other-images/seasonranks/')) return path;
+      if (!path.startsWith('assets/images/extras/individual-seasons/')) return path;
       return path + (path.includes('?') ? '&' : '?') + 'v=' + seasonRankImageRevision;
     }
 
@@ -8871,7 +8871,7 @@ function getMetaFor(animeId) {
     // ".poster-wrap--placeholder" no style.css). ANNOUNCED_PLACEHOLDER_IMG
     // continua existindo só como imagem de fundo (ambient) de reserva,
     // quando o pool de pôsteres reais está vazio.
-    const ANNOUNCED_PLACEHOLDER_IMG = 'other-images/unknown.webp';
+    const ANNOUNCED_PLACEHOLDER_IMG = 'assets/images/extras/unknown.webp';
     const ANNOUNCED_PLACEHOLDER_TITLE = 'Undefined';
     // Nº de colunas do grid de 3 colunas (ol.ranking desktop: repeat(3,1fr)),
     // usado só pra completar a linha de cada temporada com placeholders.
@@ -10251,10 +10251,10 @@ function getMetaFor(animeId) {
         if (!originalPath) return originalPath;
         const path = String(originalPath);
         const filename = path.split('/').pop();
-        let baseFolder = 'myranks-images';
+        let baseFolder = 'assets/images/myranks-images';
         let folder = 'myranks-search';
-        if (path.startsWith('watchingnow-images/watchingnow/')) { baseFolder = 'watchingnow-images'; folder = 'watchingnow-search'; }
-        else if (path.startsWith('plantowatch-images/plantowatch/')) { baseFolder = 'plantowatch-images'; folder = 'plantowatch-search'; }
+        if (path.startsWith('assets/images/watchingnow-images/watchingnow/')) { baseFolder = 'assets/images/watchingnow-images'; folder = 'watchingnow-search'; }
+        else if (path.startsWith('assets/images/plantowatch-images/plantowatch/')) { baseFolder = 'assets/images/plantowatch-images'; folder = 'plantowatch-search'; }
         return `${baseFolder}/${folder}/${filename}`;
       }
 
@@ -10796,7 +10796,7 @@ function getMetaFor(animeId) {
       }
 
       // Os cards de busca usam uma pasta de assets própria, diferente da
-      // pasta original de cada imagem (myranks-images/myranks/, watchingnow-images/watchingnow/, plantowatch-images/plantowatch/).
+      // pasta original de cada imagem (assets/images/myranks-images/myranks/, assets/images/watchingnow-images/watchingnow/, assets/images/plantowatch-images/plantowatch/).
       // Mantém só o nome do arquivo e troca a pasta pra assets/<pasta>-search/.
       // Barrinha de progresso "só leitura" pro card de busca (Watching Now):
       // mesma lógica de cálculo do progresso usada no card grande, mas sem
@@ -10870,18 +10870,18 @@ function getMetaFor(animeId) {
       function searchThumbSrc(originalPath) {
         if (!originalPath) return originalPath;
         const path = String(originalPath);
-        // Peak Episodes (other-images/peakepisodes/) e True Characters
-        // (other-images/truecharacters/) não têm uma pasta "-search"
+        // Peak Episodes (assets/images/extras/best-episodes/) e True Characters
+        // (assets/images/extras/characters/) não têm uma pasta "-search"
         // otimizada dedicada — usa a imagem original direto. Sem esse
         // caso, True Characters caía no fallback "myranks-search" (pasta
         // que não existe pra essas imagens) e o thumb do resultado
         // simplesmente não carregava.
-        if (path.startsWith('other-images/peakepisodes/') || path.startsWith('other-images/truecharacters/') || path.startsWith('other-images/seasonranks/') || path.startsWith('other-images/upcoming/') || path.startsWith('upcoming-images/')) return path;
+        if (path.startsWith('assets/images/extras/best-episodes/') || path.startsWith('assets/images/extras/characters/') || path.startsWith('assets/images/extras/individual-seasons/') || path.startsWith('assets/images/extras/upcoming-animes/') || path.startsWith('assets/images/extras/upcoming-animes/')) return path;
         const filename = path.split('/').pop();
-        let baseFolder = 'myranks-images';
+        let baseFolder = 'assets/images/myranks-images';
         let folder = 'myranks-search';
-        if (path.startsWith('watchingnow-images/watchingnow/')) { baseFolder = 'watchingnow-images'; folder = 'watchingnow-search'; }
-        else if (path.startsWith('plantowatch-images/plantowatch/')) { baseFolder = 'plantowatch-images'; folder = 'plantowatch-search'; }
+        if (path.startsWith('assets/images/watchingnow-images/watchingnow/')) { baseFolder = 'assets/images/watchingnow-images'; folder = 'watchingnow-search'; }
+        else if (path.startsWith('assets/images/plantowatch-images/plantowatch/')) { baseFolder = 'assets/images/plantowatch-images'; folder = 'plantowatch-search'; }
         return `${baseFolder}/${folder}/${filename}`;
       }
 

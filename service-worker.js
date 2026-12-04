@@ -2,7 +2,7 @@
 // Versões e caches pertencem apenas ao diretório deste site no GitHub Pages.
 const SCOPE_URL = new URL(self.registration.scope);
 const CACHE_PREFIX = 'myhtml-' + encodeURIComponent(SCOPE_URL.pathname) + '-';
-const APP_CACHE = CACHE_PREFIX + 'app-v6';
+const APP_CACHE = CACHE_PREFIX + 'app-v7';
 const IMAGE_CACHE = CACHE_PREFIX + 'images-v5';
 const MAX_IMAGES = 400;
 // Capas podem ser trocadas mantendo o mesmo nome de arquivo. Revalida em até
@@ -127,7 +127,7 @@ function appShellResponse(event) {
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    await Promise.allSettled(['./', './index.html', './info.js', './manifest.json'].map(async path => {
+    await Promise.allSettled(['./', './index.html', './src/data/info.js', './src/js/script.js', './src/css/style.css', './manifest.json'].map(async path => {
       const request = new Request(new URL(path, SCOPE_URL));
       await refresh(request, APP_CACHE);
     }));
