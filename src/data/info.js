@@ -1480,10 +1480,26 @@ const rawAnimeData = [
 const rawWatchingData = [
   // Non-Seasonal Anime
   {
+    id: "more-than-married-couple",
+    img: "assets/images/watchingnow-images/watchingnow/more-than-married-couple.webp",
+    title: "More than a Married Couple, but Not Lovers",
+    info: "(rw) 12 episódios",
+    airedSeason: "2024",
+    rewatchs: [
+      { season: 'S1', name: '1 TIME' },
+    ],
+    seasons: [12],
+
+  },
+  {
     id: "roshidere",
     img: "assets/images/watchingnow-images/watchingnow/roshidere.webp",
     title: "Alya Sometimes Hides Her Feelings in Russian",
     info: "(rw) 1 temporada: 12 episódios",
+    airedSeason: "2024-2027",
+    rewatchs: [
+      { season: 'S1', name: '1 TIME' },
+    ],
     seasons: [12],
   },
   {
@@ -1523,7 +1539,30 @@ const rawWatchingData = [
       eps: ["1-2", "50", "57", "75", "106", "114", "124-125", "135", "137", "150", "155", "164", "166", "171", "173-174", "176", "185", "189", "209", "252"],
     },
   },
+  {
+    id: "log-horizon",
+    img: "assets/images/watchingnow-images/watchingnow/log-horizon.webp",
+    title: "Log Horizon",
+    info: "3 temporadas: 62 episódios",
+    studios: [
+      { season: "S1", name: "Satelight" },
+      { season: "S2-S3", name: "Studio Deen" },
+    ],
+    airedSeason: "2013-2021",
 
+    season: null,
+    seasons: [25,25,12],
+  
+    mal: [
+      { label: "1ª temporada", episodes: 25, malName: "Log Horizon", unwatched: true },
+      { label: "2ª temporada", episodes: 25, malName: "Log Horizon 2nd Season", unwatched: true },
+      { label: "3ª temporada", episodes: 12, malName: "Log Horizon: Entaku Houkai", unwatched: true },
+    ],
+    
+    url: "https://www.anime-planet.com/anime/log-horizon",
+    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GRVNMG93Y/log-horizon",
+    malUrl: "https://myanimelist.net/anime/17265/Log_Horizon",
+  },
   // Fall 2026
   {
     id: "blue-box",
@@ -3152,20 +3191,6 @@ const rawPlanToWatchData = [
     url: "https://www.anime-planet.com/anime/kiznaiver",
     crunchyroll: "https://www.crunchyroll.com/pt-br/series/GYQ4MKDZ6/kiznaiver",
     malUrl: "https://myanimelist.net/anime/31798/Kiznaiver",
-  },
-  {
-    id: "log-horizon",
-    img: "assets/images/plantowatch-images/plantowatch/log-horizon.webp",
-    title: "Log Horizon",
-    info: "3 temporadas: 62 episódios",
-    studios: [
-      { season: "S1", name: "Satelight" },
-      { season: "S2-S3", name: "Studio Deen" },
-    ],
-    airedSeason: "2013-2021",
-    url: "https://www.anime-planet.com/anime/log-horizon",
-    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GRVNMG93Y/log-horizon",
-    malUrl: "https://myanimelist.net/anime/17265/Log_Horizon",
   },
   {
     id: "love-chunibyo",
