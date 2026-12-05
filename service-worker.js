@@ -3,8 +3,12 @@
 const SCOPE_URL = new URL(self.registration.scope);
 const CACHE_PREFIX = 'myhtml-' + encodeURIComponent(SCOPE_URL.pathname) + '-';
 const APP_CACHE = CACHE_PREFIX + 'app-v7';
-const IMAGE_CACHE = CACHE_PREFIX + 'images-v5';
-const MAX_IMAGES = 400;
+// v6: o cache antigo (v5) tinha centenas de banners duplicados (um por visita,
+// por causa do ?banner-v=...) e era apagado no ciclo de 400 itens. Ele é
+// descartado na ativação deste worker.
+const IMAGE_CACHE = CACHE_PREFIX + 'images-v6';
+// O site tem ~720 imagens; o limite antigo (400) expulsava capas úteis.
+const MAX_IMAGES = 1200;
 // Capas podem ser trocadas mantendo o mesmo nome de arquivo. Revalida em até
 // cinco minutos, em vez de manter uma versão antiga por seis horas.
 const IMAGE_RECHECK_MS = 5 * 60 * 1000;
@@ -12,6 +16,17 @@ const checkedImages = new Map();
 const pendingFetches = new Map();
 let imageWrites = 0;
 let trimming = null;
+
+// O script.js acrescenta ?banner-v=<timestamp> nas imagens de banner, o que
+// criava uma entrada nova no cache a cada carregamento (e nunca reaproveitava
+// nada). Aqui o parâmetro é ignorado: o banner é guardado e buscado pela URL
+// limpa, e continua sendo revalidado em segundo plano como as demais capas.
+function cleanImageRequest(request) {
+  const url = new URL(request.url);
+  if (!url.searchParams.has('banner-v')) return request;
+  url.searchParams.delete('banner-v');
+  return new Request(url.href);
+}
 
 async function safePut(cacheName, request, response) {
   if (!response || !response.ok || response.status === 206 || response.type === 'opaque') return;
@@ -62,9 +77,9 @@ function cachedResponse(event, cacheName, image = false) {
   const maintenance = new Promise(resolve => { finishMaintenance = resolve; });
   event.waitUntil(maintenance);
   return (async () => {
-    const request = event.request;
+    const request = image ? cleanImageRequest(event.request) : event.request;
     const cached = await findCached(request, cacheName);
-    const forced = request.cache === 'reload' || request.cache === 'no-cache';
+    const forced = event.request.cache === 'reload' || event.request.cache === 'no-cache';
     const checkedAt = checkedImages.get(request.url) || 0;
     const shouldRefresh = !image || !cached || forced || Date.now() - checkedAt > IMAGE_RECHECK_MS;
     if (!shouldRefresh) { finishMaintenance(); return cached; }

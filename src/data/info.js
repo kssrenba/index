@@ -1480,24 +1480,6 @@ const rawAnimeData = [
 const rawWatchingData = [
   // Non-Seasonal Anime
   {
-    id: "sbr",
-    img: "assets/images/plantowatch-images/plantowatch/sbr.webp",
-    title: "Steel Ball Run: JoJo's Bizarre Adventure",
-    info: "Parte 7: NaN episódios",
-    prequel: "JoJo's Bizarre Adventure (2012)",
-    studio: "David Production",
-    airedSeason: "2026",
-
-    url: "https://www.anime-planet.com/anime/jojos-bizarre-adventure-steel-ball-run-1st-stage",
-    netflix: "https://www.netflix.com/title/82116553",
-    malUrl: "https://myanimelist.net/anime/61469/Steel_Ball_Run__JoJo_no_Kimyou_na_Bouken",
-
-    mal: [
-      { label: "~1 temporada", episodes: "~48 episódios", malName: "Steel Ball Run: JoJo no Kimyou na Bouken", unwatched: true},
-    ],
-  },
-
-  {
     id: "roshidere",
     img: "assets/images/watchingnow-images/watchingnow/roshidere.webp",
     title: "Alya Sometimes Hides Her Feelings in Russian",
@@ -1705,6 +1687,24 @@ const rawWatchingData = [
   },
 
   // Winter 2026
+  {
+    id: "sbr",
+    img: "assets/images/plantowatch-images/plantowatch/sbr.webp",
+    title: "Steel Ball Run: JoJo's Bizarre Adventure",
+    info: "Parte 7: NaN episódios",
+    prequel: "JoJo's Bizarre Adventure (2012)",
+    studio: "David Production",
+    airedSeason: "2026",
+    season: "winter-2026",
+
+    url: "https://www.anime-planet.com/anime/jojos-bizarre-adventure-steel-ball-run-1st-stage",
+    netflix: "https://www.netflix.com/title/82116553",
+    malUrl: "https://myanimelist.net/anime/61469/Steel_Ball_Run__JoJo_no_Kimyou_na_Bouken",
+
+    mal: [
+      { label: "~1 temporada", episodes: "~48 episódios", malName: "Steel Ball Run: JoJo no Kimyou na Bouken", unwatched: true},
+    ],
+  },
 
   // On Hold
   {
@@ -4230,4 +4230,7 @@ const nextSeasonMap = {
   // now
   "re-zero": { info: "5th Season in Production" },//oct 26
   "dr-stone": { info: "~TV Special: Terraforming in Production" },//oct 26
+
+  // sbr next episode
+  "sbr": { info: "Episode 13 in 25/jun/2027" },
 };

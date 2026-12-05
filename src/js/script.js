@@ -8658,16 +8658,16 @@ function getMetaFor(animeId) {
         const mechaSet = new Set(mechaIds);
         return animeData.filter(a => mechaSet.has(a.id) && !planIds.has(a.id));
       } else if (mode === 'announced') {
-        const watchedAnnounced = animeData.filter(a => nextSeasonMap[a.id] && !planIds.has(a.id));
+        const watchedAnnounced = animeData.filter(a => getComingSoonKeys(a.id).length && !planIds.has(a.id));
         // Quando o anime já existe no All Ranking, essa é a entrada
         // canônica para Announced Sequels. A temporada atual continua
         // normalmente em Watching Now, mas não duplica o card aqui
         // (casos como Kingdom e DanMachi).
         const watchedAnnouncedIds = new Set(watchedAnnounced.map(a => a.id));
         const watchingAnnounced = watchingData.filter(a =>
-          nextSeasonMap[a.id] && !watchedAnnouncedIds.has(a.id)
+          getComingSoonKeys(a.id).length && !watchedAnnouncedIds.has(a.id)
         );
-        const planAnnounced = planToWatchData.filter(a => nextSeasonMap[a.id]);
+        const planAnnounced = planToWatchData.filter(a => getComingSoonKeys(a.id).length);
         // Ordena pela mesma sequência das chaves em nextSeasonMap, em vez
         // da ordem original de animeData/watchingData/planToWatchData.
         const nextSeasonOrder = Object.keys(nextSeasonMap);
@@ -8725,7 +8725,7 @@ function getMetaFor(animeId) {
     // Coming Soon: conta um por card, incluindo as entradas extras
     // ("one-piece#2", "haikyuu#2"...), igual ao que a lista renderiza.
     function countAnnouncedCards(data) {
-      return data.reduce((total, anime) => total + getAnnouncedKeys(anime.id).length, 0);
+      return data.reduce((total, anime) => total + getComingSoonKeys(anime.id).length, 0);
     }
 
     function updateDrawerCounts() {
@@ -8859,6 +8859,18 @@ function getMetaFor(animeId) {
       return { key: 'TBA', label: 'TBA', color: '#94a3b8', sortKey: Infinity, periodKey: 'tba', periodLabel: 'TBA' };
     }
 
+    // Entradas do nextSeasonMap que só contam o próximo episódio
+    // (ex: "Episode 13 in 25/Jun/2027") não entram no Coming Soon.
+    // Também dá pra forçar com hideFromComingSoon: true na entrada.
+    function isComingSoonKey(key) {
+      const e = nextSeasonMap[key];
+      if (!e || e.hideFromComingSoon) return false;
+      return !/\bepisode\s+\d+\s+in\b/i.test(String(e.info || ''));
+    }
+    function getComingSoonKeys(id) {
+      return getAnnouncedKeys(id).filter(isComingSoonKey);
+    }
+
     const ANNOUNCED_LIST_URL = "https://www.anime-planet.com/users/ptbr/lists/announced-sequels-1484121";
 
     // Um anime pode ter mais de uma entrada em nextSeasonMap usando chaves
@@ -8933,7 +8945,7 @@ function getMetaFor(animeId) {
       const groups = new Map();
       data.forEach(anime => {
         const unwatched = watchingData.includes(anime) || planToWatchData.includes(anime);
-        getAnnouncedKeys(anime.id).forEach(key => {
+        getComingSoonKeys(anime.id).forEach(key => {
           const g = getAnnouncedDateGroup(key);
           if (!groups.has(g.key)) groups.set(g.key, { g, items: [] });
           groups.get(g.key).items.push({ card: key === anime.id ? anime : { ...anime, nsKey: key }, unwatched });
@@ -11662,7 +11674,7 @@ function getMetaFor(animeId) {
           && !planIds.has(entry.anime.id);
       }
       const ANNOUNCED_RANKED_IDS = new Set(
-        animeData.filter(a => nextSeasonMap[a.id] && !planIds.has(a.id)).map(a => a.id)
+        animeData.filter(a => getComingSoonKeys(a.id).length && !planIds.has(a.id)).map(a => a.id)
       );
       const SLASH_COMMANDS = {
         '/all':         { filter: () => true,                         rotateWatching: true  },
@@ -11679,7 +11691,7 @@ function getMetaFor(animeId) {
         // aparece de novo (casos como Kingdom e DanMachi).
         '/announced':   { filter: entry => {
             const id = entry.anime.id;
-            if (!nextSeasonMap[id]) return false;
+            if (!getComingSoonKeys(id).length) return false;
             if (entry.tag === null) return !planIds.has(id);
             if (entry.tag === 'watching') return !ANNOUNCED_RANKED_IDS.has(id);
             return entry.tag === 'plan';
