@@ -6113,8 +6113,15 @@ h1.title {
   /* A origem recebe o espaço que o nome do personagem não usar:
      nome em 1 linha → obra em até 2; nome em 2 → obra em 1. */
   ol.ranking.mode-true-characters.category-trueCharacters li.true-character-name-two-lines .info-row .info {
-    -webkit-line-clamp: 1;
-    line-clamp: 1;
+    /* -webkit-line-clamp: 1 não é confiável pra texto de 1 linha só — em
+       alguns navegadores ele só corta o texto sem desenhar o "...". Usa o
+       truncamento de 1 linha "de verdade" (nowrap + ellipsis) em vez disso. */
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   @media (max-width: 1100px) {
@@ -6577,7 +6584,7 @@ h1.title {
     z-index: 0;
     background-size: cover;
     background-position: center;
-    filter: blur(30px) saturate(1.5) brightness(0.55);
+    filter: blur(30px) saturate(1.9) brightness(0.55);
     opacity: 0;
     transform: scale(1.1);
     transition: opacity 0.4s ease, background-image 0.3s ease, transform 0.6s ease;
@@ -11282,6 +11289,14 @@ h1.title {
     transition: transform 0.3s ease;
   }
 
+  /* O blur já vem assado no bitmap (ver bakePosterInWorker), mas a
+     saturação não — reaplica só ela aqui, bem mais barata que o blur,
+     pra manter o azul/cores do Peak Episodes com a mesma força do
+     caminho sem bake. */
+  .fav-ep-ambient.ambient-baked {
+    filter: saturate(1.4) !important;
+  }
+
   /* Preview do anime de origem ao clicar em um True Character.
      Continua usando o card real do All Anime, mas recebe um visual
      próprio e compacto para não parecer uma segunda lista inteira. */
@@ -11467,21 +11482,10 @@ h1.title {
     }
 
     ol.ranking.mode-true-characters.category-trueCharacters li.anime-item > .anime-item-ambient {
-      position: absolute !important;
-      top: -24px;
-      right: -24px;
-      bottom: -24px;
-      left: calc(var(--true-character-poster-w) - 24px);
-      z-index: 1;
-      display: block !important;
-      width: auto;
-      height: auto;
-      background-size: cover;
-      background-position: center;
-      filter: blur(14px) brightness(0.78) saturate(1.12);
-      opacity: 1 !important;
-      transform: scale(1.08);
-      pointer-events: none;
+      /* Sem fundo borrado no mobile — igual ao resto do site, que já
+         dispensa esse efeito pesado em telas pequenas (ver __MOBILE_LITE).
+         O card cai no fundo escuro liso já definido acima. */
+      display: none !important;
     }
 
     ol.ranking.mode-true-characters.category-trueCharacters li.anime-item > .anime-item-ambient-shade {
@@ -11997,8 +12001,15 @@ ol.ranking.mode-true-characters.category-trueCharacters .info-row .info {
 }
 
 ol.ranking.mode-true-characters.category-trueCharacters li.true-character-name-two-lines .info-row .info {
-  -webkit-line-clamp: 1 !important;
-  line-clamp: 1 !important;
+  /* -webkit-line-clamp: 1 não é confiável pra texto de 1 linha só — em
+     alguns navegadores ele só corta o texto sem desenhar o "...". Usa o
+     truncamento de 1 linha "de verdade" (nowrap + ellipsis) em vez disso. */
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 /* A obra de origem fica limpa no repouso e ganha realce discreto no hover. */

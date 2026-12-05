@@ -127,14 +127,21 @@ if ('scrollRestoration' in history) {
     // Começa o download no pointerdown/touchstart, antes do evento click.
     // Mesmo quando ainda não der tempo de concluir, isso elimina uma parte
     // importante da latência de abertura em conexões móveis.
-    document.addEventListener('pointerdown', (event) => {
-      if (event.pointerType === 'touch') return;
+    function preloadLightboxPosterFromEvent(event) {
       const item = event.target.closest('.anime-item');
       if (!item) return;
       const img = item.querySelector('.poster-wrap img.thumb');
       const src = img && img.getAttribute('data-poster-src');
       if (src) preloadLightboxPoster(src, 'high');
+    }
+    document.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') return;
+      preloadLightboxPosterFromEvent(event);
     }, { capture: true, passive: true });
+    // No touch, 'pointerdown' acima é ignorado de propósito (senão todo
+    // toque de scroll dispararia downloads à toa); por isso o touchstart
+    // cobre o toque intencional, igual já é feito pro preload do banner.
+    document.addEventListener('touchstart', preloadLightboxPosterFromEvent, { capture: true, passive: true });
 
     // ── Lightbox: amplia a imagem do card ao clicar nela ──
     (function initPosterLightbox() {
@@ -3086,9 +3093,16 @@ function getMetaFor(animeId) {
           ? forcedTitle
           : (titleEl ? titleEl.textContent : (cardImg.alt || ''));
         const cached = __lightboxPosterCache.get(posterSrc);
-        const instantSrc = (cached && cached.loaded) || !previewSrc
+        // No mobile o card mostra a thumb horizontal "-search", diferente do
+        // pôster vertical do lightbox. Usar essa thumb como prévia instantânea
+        // fazia o pôster errado aparecer por um instante antes de trocar pro
+        // certo. Só usa a thumb como prévia quando ela É o mesmo arquivo do
+        // pôster; caso contrário espera o pôster (que já começou a baixar
+        // via preload) em vez de mostrar a imagem errada.
+        const previewMatchesPoster = previewSrc === posterSrc;
+        const instantSrc = (cached && cached.loaded)
           ? posterSrc
-          : previewSrc;
+          : (previewMatchesPoster ? previewSrc : '');
 
         if (instantSrc) lightboxImg.src = instantSrc;
         lightboxImg.alt = title;
@@ -3106,8 +3120,9 @@ function getMetaFor(animeId) {
           if (lightboxTitle) lightboxTitle.textContent = title || '';
         } else {
           // Se o original já estiver pronto, usa-o direto. Caso contrário,
-          // mostra imediatamente a thumb que já está na tela e troca pelo
-          // pôster vertical assim que ele terminar, sem quadro vazio.
+          // só usa a thumb do card como prévia quando ela bate com o pôster
+          // (ver primeLightboxVisual); senão espera o pôster real terminar
+          // de baixar, em vez de mostrar uma imagem errada no meio do caminho.
           primed = primeLightboxVisual(item, posterSrc, title);
           if (!primed) return;
           updateAmbientFromPoster(primed.instantSrc || posterSrc);
