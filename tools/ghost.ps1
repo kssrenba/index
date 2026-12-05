@@ -1,7 +1,8 @@
 param(
     [string]$Candidates,
     [string]$Result,
-    [string]$Prompt = ''
+    [string]$Prompt = '',
+    [string]$Hints
 )
 
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -11,6 +12,19 @@ $list = @()
 if ($Candidates -and (Test-Path -LiteralPath $Candidates)) {
     $list = @(Get-Content -LiteralPath $Candidates -Encoding UTF8 | Where-Object { $_ } | Sort-Object -Unique)
 }
+
+# Dicas opcionais: arquivo com linhas no formato  chave=descricao
+# Quando o texto digitado for exatamente uma chave, a descricao aparece em
+# cinza na linha de baixo e some assim que o texto mudar.
+$hintMap = @{}
+if ($Hints -and (Test-Path -LiteralPath $Hints)) {
+    foreach ($line in (Get-Content -LiteralPath $Hints -Encoding UTF8)) {
+        $i = $line.IndexOf('=')
+        if ($i -gt 0) { $hintMap[$line.Substring(0, $i).Trim()] = $line.Substring($i + 1).Trim() }
+    }
+}
+$hasHints = $hintMap.Count -gt 0
+$lastHint = 0
 
 function Get-Ghost([string]$t) {
     if (-not $t) { return '' }
@@ -38,6 +52,18 @@ function Draw([bool]$showGhost) {
     $len = $Prompt.Length + $buf.Length + $g.Length
     if ($last -gt $len) { [Console]::Write(' ' * ($last - $len)) }
     $script:last = $len
+    if ($hasHints) {
+        $h = ''
+        if ($showGhost -and $hintMap.ContainsKey($buf)) { $h = $hintMap[$buf] }
+        $maxw = [Console]::WindowWidth - 2
+        if ($h.Length -gt $maxw) { $h = $h.Substring(0, $maxw) }
+        [Console]::SetCursorPosition(0, $top + 1)
+        [Console]::ForegroundColor = 'DarkGray'
+        [Console]::Write($h)
+        [Console]::ResetColor()
+        if ($script:lastHint -gt $h.Length) { [Console]::Write(' ' * ($script:lastHint - $h.Length)) }
+        $script:lastHint = $h.Length
+    }
     [Console]::SetCursorPosition($x, $y)
 }
 

@@ -9,6 +9,15 @@ for %%I in ("%~dp0..") do set "base=%%~fI"
 set "res=%temp%\anime_res.txt"
 set "esc=0"
 
+rem Descrições mostradas (em cinza) quando o número da opção é digitado no menu.
+set "hints=%temp%\anime_hints.txt"
+> "%hints%" echo 1=Move as imagens de um anime de uma lista para outra
+>> "%hints%" echo 2=Copia as imagens de um anime de uma lista para outra
+>> "%hints%" echo 3=Apaga de vez as imagens de um anime
+>> "%hints%" echo 4=Mostra as imagens que existem só na Pasta Principal ou só na Pasta Search
+>> "%hints%" echo 5=Procura imagens que não estão no formato .webp
+>> "%hints%" echo 6=Fecha o Anime Manager
+
 :MENU
 cls
 echo.
@@ -17,15 +26,21 @@ echo.
 echo 1 - Move Images
 echo 2 - Copy Images
 echo 3 - Del Images
-echo 4 - Exit
 echo.
-call :ASK "Escolha uma opção:" op
+echo 4 - Compare Folders
+echo 5 - Check WebP
+echo.
+echo 6 - Exit
+echo.
+call :ASK "Escolha uma opção:" op "" "%hints%"
 if "%esc%"=="1" goto MENU
 
 if "%op%"=="1" goto MOVER
 if "%op%"=="2" goto COPIAR
 if "%op%"=="3" goto DELETAR
-if "%op%"=="4" goto SAIR
+if "%op%"=="4" goto COMPARAR
+if "%op%"=="5" goto CHECK_WEBP
+if "%op%"=="6" goto SAIR
 
 call :PAUSA "Opção inválida."
 goto MENU
@@ -350,6 +365,69 @@ if !deleted! EQU 0 (
 call :PAUSA_MENU_L
 goto MENU
 
+:COMPARAR
+cls
+echo.
+echo 1 - Plan to Watch
+echo 2 - Watching Now
+echo 3 - MyRanks
+echo.
+set "grupo="
+
+call :ASK "Grupo:" grupo
+if "%esc%"=="1" goto MENU
+if "%grupo%"=="1" goto COMPARE_GROUP_OK
+if "%grupo%"=="2" goto COMPARE_GROUP_OK
+if "%grupo%"=="3" goto COMPARE_GROUP_OK
+call :PAUSA "Grupo inválido."
+goto MENU
+
+:COMPARE_GROUP_OK
+call :SET_GROUP "%grupo%" cmp
+
+cls
+echo.
+echo Comparar: !cmpName!
+echo.
+
+call :COUNT_FILES "!cmp1!" cntA
+call :COUNT_FILES "!cmp2!" cntB
+echo Pasta Principal : !cntA! imagens
+echo Pasta Search    : !cntB! imagens
+echo.
+
+echo Só na Pasta Search (não existem na Pasta Principal):
+call :LIST_ONLY "!cmp2!" "!cmp1!" onlyB
+if !onlyB! EQU 0 echo   nenhum
+echo.
+
+echo Só na Pasta Principal (sem versão na Pasta Search):
+call :LIST_ONLY "!cmp1!" "!cmp2!" onlyA
+if !onlyA! EQU 0 echo   nenhum
+echo.
+call :PAUSA_MENU_L
+goto MENU
+
+:CHECK_WEBP
+cls
+echo.
+echo Verificando se todas as imagens são .webp...
+echo.
+set /a total=0
+set /a bad=0
+call :CHECK_DIR "%base%\assets\images"
+call :CHECK_DIR "%base%\assets\logos"
+echo.
+echo Arquivos verificados : !total!
+if !bad! EQU 0 (
+    echo Todos os arquivos estão em .webp.
+) else (
+    echo Fora do formato .webp : !bad!
+)
+echo.
+call :PAUSA_MENU_L
+goto MENU
+
 :SAIR
 cls
 echo.
@@ -472,6 +550,39 @@ for /f "delims=" %%F in ('dir /b /a-d "%p%\*" 2^>nul') do (
 )
 exit /b
 
+:COUNT_FILES
+set "p=%~1"
+set "%~2=0"
+if not exist "%p%\" exit /b
+for /f "delims=" %%F in ('dir /b /a-d "%p%\*" 2^>nul') do set /a %~2+=1
+exit /b
+
+:LIST_ONLY
+set "from=%~1"
+set "other=%~2"
+set "%~3=0"
+if not exist "%from%\" exit /b
+for /f "delims=" %%F in ('dir /b /a-d "%from%\*" 2^>nul') do (
+    if not exist "%other%\%%F" (
+        echo   %%F
+        set /a %~3+=1
+    )
+)
+exit /b
+
+:CHECK_DIR
+set "d=%~1"
+if not exist "%d%\" exit /b
+for /f "delims=" %%F in ('dir /s /b /a-d "%d%" 2^>nul') do (
+    set /a total+=1
+    if /i not "%%~xF"==".webp" (
+        set "f=%%F"
+        echo [X] !f:%base%\=!
+        set /a bad+=1
+    )
+)
+exit /b
+
 :PAUSA
 set "msg=%~1"
 echo.
@@ -494,7 +605,7 @@ exit /b
 set "esc=0"
 set "%~2="
 del "%res%" >nul 2>&1
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ghost.ps1" -Prompt "%~1" -Candidates "%~3" -Result "%res%"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ghost.ps1" -Prompt "%~1" -Candidates "%~3" -Hints "%~4" -Result "%res%"
 if errorlevel 1 set "esc=1"
 if "%esc%"=="0" if exist "%res%" set /p "%~2=" <"%res%"
 exit /b
