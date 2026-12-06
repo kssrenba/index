@@ -5806,6 +5806,8 @@ function getMetaFor(animeId) {
       : [];
 
     let currentCategory = 'watching';
+    // Alterna info / Next Season (cards que têm os dois) a cada troca de lista.
+    const __nsPhaseByCategory = {};
 
     // ── Filtro por ano (desktop) ──
     // Barra com os anos logo abaixo do header: ao clicar num ano, a lista
@@ -7295,7 +7297,9 @@ function getMetaFor(animeId) {
         ).slice(0, 1).join('');
         // No card só aparece a 1ª linha (o que vem antes do <br>), sem reticências.
       }
-      const topRankClass = rankIndex === 0 ? ' rank-gold'
+      // Plan to Watch e Incomplete: top 3 sem cor de pódio.
+      const topRankClass = (mode === 'plan' || mode === 'incomplete') ? ''
+        : rankIndex === 0 ? ' rank-gold'
         : rankIndex === 1 ? ' rank-silver'
         : rankIndex === 2 ? ' rank-bronze'
         : '';
@@ -7554,8 +7558,11 @@ function getMetaFor(animeId) {
         }
       }
 
+      // Qualquer card com Next Season Map + info alterna entre os dois textos
+      // a cada troca de lista (ver render()).
+      const altInfoNs = !!(ns && remainingInfo);
       return `
-        <li class="anime-item${subClass}${topRankClass}${mode === 'seasonRanks' ? ' season-card' : ''}${ns ? ' has-next-season' : ''}" id="${anime.id}"${hoverStyle}${urlAttr}${watchNowUrlAttr}${watchNowMalUrlAttr}${crAttr}${nfAttr}${navAllAttr}${characterOriginAttr}${mode === 'watching' ? ' data-watching-now="1"' : ''}${mode === 'plan' ? ' data-plan-to-watch="1"' : ''}${mode === 'upcoming' ? ' data-upcoming="1"' : ''}${mode === 'announced-unwatched' ? ' data-rich-panel="1"' : ''}${anime.nsKey ? ` data-ns-key="${anime.nsKey}"` : ''}>
+        <li class="anime-item${subClass}${topRankClass}${altInfoNs ? ' info-ns-alt' : ''}${mode === 'seasonRanks' ? ' season-card' : ''}${ns ? ' has-next-season' : ''}" id="${anime.id}"${hoverStyle}${urlAttr}${watchNowUrlAttr}${watchNowMalUrlAttr}${crAttr}${nfAttr}${navAllAttr}${characterOriginAttr}${mode === 'watching' ? ' data-watching-now="1"' : ''}${mode === 'plan' ? ' data-plan-to-watch="1"' : ''}${mode === 'upcoming' ? ' data-upcoming="1"' : ''}${mode === 'announced-unwatched' ? ' data-rich-panel="1"' : ''}${anime.nsKey ? ` data-ns-key="${anime.nsKey}"` : ''}>
           ${mode !== 'seasonRanks' ? `<div class="anime-item-ambient" aria-hidden="true"${ambientInlineStyle}></div>
           <div class="anime-item-ambient-shade" aria-hidden="true"></div>` : ''}
           <div class="rank-wrap">
@@ -7572,6 +7579,7 @@ function getMetaFor(animeId) {
             ${mode === 'seasonRanks' ? seasonRankRatingHtml : ''}
             <div class="title-row">
               <h3 class="title-anime">${anime.title}</h3>
+              ${(ns && mode !== 'seasonRanks' && mode !== 'announced' && mode !== 'announced-unwatched' && mode !== 'upcoming') ? '<span class="ns-badge" title="Tem Next Season" aria-label="Tem Next Season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>' : ''}
               ${mode !== 'seasonRanks' ? seasonRankRatingHtml : ''}
             </div>
             ${mode === 'seasonRanks' ? `<div class="season-card-line">${seasonRankTypeHtml}${seasonRankEpisodesHtml}</div>` : ''}
@@ -8887,6 +8895,14 @@ function getMetaFor(animeId) {
     }
 
     const ANNOUNCED_LIST_URL = "https://www.anime-planet.com/users/ptbr/lists/announced-sequels-1484121";
+    // Temporadas que já têm página própria no MyAnimeList: o cabeçalho
+    // dessas temporadas abre lá em vez de abrir na lista do Anime-Planet.
+    // Pra adicionar uma nova temporada quando ela aparecer no MAL, é só
+    // incluir a periodKey (ex: "summer-2027") aqui.
+    const ANNOUNCED_SEASON_MAL_URLS = {
+      'winter-2027': 'https://myanimelist.net/anime/season/2027/winter',
+      'spring-2027': 'https://myanimelist.net/anime/season/2027/spring',
+    };
 
     // Um anime pode ter mais de uma entrada em nextSeasonMap usando chaves
     // "id", "id#2", "id#3"... (ex: "one-piece" e "one-piece#2"). Cada chave
@@ -9022,9 +9038,10 @@ function getMetaFor(animeId) {
 
       let html = '';
       ordered.forEach(({ g, items, upcoming }, groupIdx) => {
+        const headerUrl = ANNOUNCED_SEASON_MAL_URLS[g.periodKey] || ANNOUNCED_LIST_URL;
         const headerText = upcoming
           ? `<span class="season-text">${g.headerLabel}</span>`
-          : `<a class="season-text season-text-link" href="${ANNOUNCED_LIST_URL}" target="_blank" rel="noopener">${g.headerLabel || g.label}</a>`;
+          : `<a class="season-text season-text-link" href="${headerUrl}" target="_blank" rel="noopener">${g.headerLabel || g.label}</a>`;
         const fillCount = (!upcoming && !isPeriodFilterActive() && g.sortKey !== Infinity && items.length < 6)
           ? (items.length % ANNOUNCED_GRID_COLUMNS === 0 ? 0 : ANNOUNCED_GRID_COLUMNS - (items.length % ANNOUNCED_GRID_COLUMNS))
           : 0;
@@ -9160,7 +9177,7 @@ function getMetaFor(animeId) {
           </div>
           <div class="fav-ep-content">
             <div class="fav-ep-heading">
-              <h3 class="fav-ep-anime"><span class="fav-ep-rank" aria-label="Posição ${rank != null ? rank : ''}">${rank != null ? `#${rank}` : ''}</span>${ep.anime || ''}</h3>
+              <h3 class="fav-ep-anime"><span class="fav-ep-rank" aria-label="Posição ${rank != null ? rank : ''}">${rank != null ? `#${String(rank).padStart(2, '0')}` : ''}</span>${ep.anime || ''}</h3>
               <span class="fav-ep-episode fav-ep-anime-name">${ep.episodeLabel || ''}</span>
             </div>
             ${ratingRowHtml}
@@ -9398,6 +9415,12 @@ function getMetaFor(animeId) {
       });
     }
 
+    // A fonte (Outfit) carrega depois do render e muda a quebra de linha do nome
+    // do personagem; remede quando ela termina de carregar.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => balanceTrueCharacterCardLines(document)).catch(() => {});
+    }
+
     let __trueCharacterBalanceResizeTO = null;
     window.addEventListener('resize', () => {
       clearTimeout(__trueCharacterBalanceResizeTO);
@@ -9594,6 +9617,11 @@ function getMetaFor(animeId) {
       if (__workspaceAnimCleanup && __slideDir === 0) __workspaceAnimCleanup();
       if (container.firstElementChild !== list) container.replaceChildren(list);
       if (__slideDir && __prevList && __prevList !== list) playWorkspaceSwitch(__prevList, list, __slideDir, __slideAxis);
+      // Cada lista alterna a cada vez que é aberta (fase guardada por lista).
+      if (__lastRenderedCategory !== currentCategory) {
+        __nsPhaseByCategory[currentCategory] = !__nsPhaseByCategory[currentCategory];
+      }
+      list.classList.toggle('show-next-season', !!__nsPhaseByCategory[currentCategory]);
       __lastRenderedCategory = currentCategory;
       updatePageTexts();
       updateYearBar();

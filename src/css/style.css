@@ -1194,6 +1194,13 @@ h1.title {
     transition: opacity 0.25s ease;
   }
 
+  /* Carrossel de prévia borrado do search: imagens e seus wrappers sem
+     border-radius (o resto do carrossel — overflow/mask — fica igual). */
+  .search-preview-blur,
+  .search-preview-blur * {
+    border-radius: 0 !important;
+  }
+
   /* Com 4+ caracteres digitados, o carrossel some e dá lugar aos cards
     de resultado de verdade (ver .search-drawer-results.is-visible). */
   .search-panel-live.has-min-query .search-preview-blur {
@@ -19086,4 +19093,332 @@ ol.ranking.mode-season-ranks li.anime-item.season-card .meta > .season-card-scor
     box-shadow: none !important;
     pointer-events: none !important;
   }
+}
+/* =======================================================================
+   Posição inline: "#01 Nome do anime"
+   O número gigante à direita (.meta::before) sai de cena e a posição passa
+   a vir ANTES do nome, na mesma linha. Sem a marca-d'água, o título (e a
+   barra de episódios do Watching Now) pode ocupar o card até o final.
+   ======================================================================= */
+ol.ranking.mode-true-characters:is(
+  .category-all,
+  .category-romance,
+  .category-isekai,
+  .category-comedy,
+  .category-mecha,
+  .category-sports,
+  .category-watching,
+  .category-plan,
+  .category-upcoming,
+  .category-incomplete,
+  .category-announced
+) li.anime-item .meta::before,
+ol.ranking.mode-true-characters:is(
+  .category-all,
+  .category-romance,
+  .category-isekai,
+  .category-comedy,
+  .category-mecha,
+  .category-sports,
+  .category-watching,
+  .category-plan,
+  .category-upcoming,
+  .category-incomplete,
+  .category-announced
+) li.anime-item:hover .meta::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* o nome ocupa toda a largura (onde antes ficava a posição) */
+ol.ranking.mode-true-characters:is(
+  .category-all,
+  .category-romance,
+  .category-isekai,
+  .category-comedy,
+  .category-mecha,
+  .category-sports,
+  .category-watching,
+  .category-plan,
+  .category-upcoming,
+  .category-incomplete,
+  .category-announced
+) li.anime-item .meta {
+  padding-right: 22px !important;
+}
+ol.ranking.mode-true-characters:is(
+  .category-all,
+  .category-romance,
+  .category-isekai,
+  .category-comedy,
+  .category-mecha,
+  .category-sports,
+  .category-watching,
+  .category-plan,
+  .category-upcoming,
+  .category-incomplete,
+  .category-announced
+) li.anime-item .title-row {
+  padding-right: 0 !important;
+}
+ol.ranking.mode-true-characters.category-watching li.anime-item .watch-progress {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Título em bloco normal para o #NN ficar na MESMA linha do nome
+   (em -webkit-box o ::before viraria um item separado, em outra linha). */
+ol.ranking.mode-true-characters:is(
+  .category-all,
+  .category-romance,
+  .category-isekai,
+  .category-comedy,
+  .category-mecha,
+  .category-sports,
+  .category-watching,
+  .category-plan,
+  .category-upcoming,
+  .category-incomplete,
+  .category-announced
+) li.anime-item .title-anime {
+  display: block !important;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  text-wrap: pretty;
+}
+
+ol.ranking.mode-true-characters:is(
+  .category-all,
+  .category-romance,
+  .category-isekai,
+  .category-comedy,
+  .category-mecha,
+  .category-sports,
+  .category-watching,
+  .category-plan,
+  .category-upcoming,
+  .category-incomplete,
+  .category-announced
+) li.anime-item .title-anime::before {
+  content: "#" counter(item, decimal-leading-zero) !important;
+  display: inline;
+  margin-right: .4em;
+  color: var(--item-hover-color, rgba(255,255,255,0.40));
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  transition: color .28s ease;
+}
+ol.ranking.mode-true-characters li.anime-item.rank-gold   .title-anime::before { color: #e0c15a; }
+ol.ranking.mode-true-characters li.anime-item.rank-silver .title-anime::before { color: #d0d6df; }
+ol.ranking.mode-true-characters li.anime-item.rank-bronze .title-anime::before { color: #c98a54; }
+
+/* Posição inline (mobile): libera a largura que o #NN gigante reservava
+   (width: calc(100% - 82px/67px) e padding-right nos blocos antigos). */
+ol.ranking.mode-true-characters:is(.category-all,.category-romance,.category-isekai,.category-comedy,.category-mecha,.category-sports,.category-watching,.category-plan,.category-upcoming,.category-incomplete,.category-announced) li.anime-item .title-row,
+ol.ranking.mode-true-characters:is(.category-all,.category-romance,.category-isekai,.category-comedy,.category-mecha,.category-sports,.category-watching,.category-plan,.category-upcoming,.category-incomplete,.category-announced) li.anime-item .info-row {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-right: 0 !important;
+}
+ol.ranking.mode-true-characters:is(.category-all,.category-romance,.category-isekai,.category-comedy,.category-mecha,.category-sports,.category-watching,.category-plan,.category-upcoming,.category-incomplete,.category-announced) li.anime-item .title-anime,
+ol.ranking.mode-true-characters:is(.category-all,.category-romance,.category-isekai,.category-comedy,.category-mecha,.category-sports,.category-watching,.category-plan,.category-upcoming,.category-incomplete,.category-announced) li.anime-item .info-row .info {
+  max-width: 100% !important;
+}
+ol.ranking.mode-true-characters.category-watching li.anime-item .watch-progress {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Do 4º em diante, a posição usa a cor da lista (a mesma do hover do card). */
+
+/* Watching Now, Upcoming e Announced (coming soon): sem posição. */
+ol.ranking.mode-true-characters:is(.category-watching, .category-upcoming, .category-announced) li.anime-item .title-anime::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Plan to Watch e Incomplete: "01" em vez de "#01". */
+ol.ranking.mode-true-characters:is(.category-plan, .category-incomplete) li.anime-item .title-anime::before {
+  content: counter(item, decimal-leading-zero) !important;
+}
+
+/* Peak Episodes: "#01" no mesmo tamanho do nome do anime. */
+li.fav-ep-card .fav-ep-rank {
+  font-size: 1em;
+  line-height: inherit;
+  vertical-align: baseline;
+  letter-spacing: -0.02em;
+  margin-right: .4em;
+}
+
+/* Cards com info E Next Season Map mostram só um dos dois por vez; alterna a
+   cada troca de lista (classe .show-next-season na <ol>, controlada em render()).
+   Com o mouse em cima, o card mostra o OUTRO texto; ao tirar o mouse, volta. */
+ol.ranking:not(.category-announced):not(.show-next-season) li.anime-item.info-ns-alt:not(:hover) .meta > .announce-strip,
+ol.ranking:not(.category-announced).show-next-season li.anime-item.info-ns-alt:hover .meta > .announce-strip,
+ol.ranking:not(.category-announced).show-next-season li.anime-item.info-ns-alt:not(:hover) .meta > .info-row,
+ol.ranking:not(.category-announced):not(.show-next-season) li.anime-item.info-ns-alt:hover .meta > .info-row {
+  display: none !important;
+}
+
+/* Plan to Watch e Incomplete (listas com 01, 02, 03): sem posição, no PC e no mobile. */
+ol.ranking.mode-true-characters:is(.category-plan, .category-incomplete) li.anime-item .title-anime::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Next Season com o mesmo tamanho de fonte do info (PC 11.5px, mobile 10.5px). */
+ol.ranking.mode-true-characters li.anime-item .meta > .announce-strip.announce-strip--meta .announce-line,
+ol.ranking.mode-true-characters li.anime-item .meta > .announce-strip.announce-strip--meta:not([data-lines]) .announce-line {
+  font-size: 11.5px !important;
+}
+@media (max-width: 600px) {
+  ol.ranking.mode-true-characters li.anime-item .meta > .announce-strip.announce-strip--meta .announce-line,
+  ol.ranking.mode-true-characters li.anime-item .meta > .announce-strip.announce-strip--meta:not([data-lines]) .announce-line {
+    font-size: 10.5px !important;
+  }
+  ol.ranking.mode-true-characters.category-announced li.anime-item .meta > .announce-strip.announce-strip--meta .announce-line,
+  ol.ranking.mode-true-characters.category-announced li.anime-item .meta > .announce-strip.announce-strip--meta:not([data-lines]) .announce-line {
+    font-size: 11px !important;
+  }
+}
+
+/* Next Season com a MESMA fonte do info: família (Outfit), peso e espaçamento. */
+ol.ranking.mode-true-characters li.anime-item .meta > .announce-strip.announce-strip--meta .announce-line,
+ol.ranking.mode-true-characters li.anime-item .meta > .announce-strip.announce-strip--meta:not([data-lines]) .announce-line {
+  font-family: var(--font-title) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.025em !important;
+}
+@media (max-width: 600px) {
+  ol.ranking.mode-true-characters li.anime-item .meta > .announce-strip.announce-strip--meta .announce-line,
+  ol.ranking.mode-true-characters li.anime-item .meta > .announce-strip.announce-strip--meta:not([data-lines]) .announce-line {
+    letter-spacing: 0.015em !important;
+  }
+}
+
+/* Transição rápida na troca info <-> Next Season (toca toda vez que um deles
+   volta a aparecer: ao passar o mouse, tirar o mouse ou trocar de lista). */
+@keyframes infoNsSwap {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ol.ranking li.anime-item.info-ns-alt .meta > .info-row,
+ol.ranking li.anime-item.info-ns-alt .meta > .announce-strip {
+  animation: infoNsSwap .2s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  ol.ranking li.anime-item.info-ns-alt .meta > .info-row,
+  ol.ranking li.anime-item.info-ns-alt .meta > .announce-strip { animation: none; }
+}
+
+/* Marcação minimalista nos cards que têm Next Season Map: o mesmo ícone de
+   calendário do drawer "Coming Soon", no mesmo tamanho (22px, traço 2.2). */
+.ns-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 3;
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  color: var(--item-hover-color, #ffffff);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.ns-badge svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.2;
+}
+/* Ícone de Next Season Map: agora fica dentro do .title-row.
+   Desktop: continua ancorado no canto do card (.meta). */
+@media (min-width: 601px) {
+  ol.ranking li.anime-item .title-row:has(> .ns-badge) { position: static; }
+}
+/* Mobile: alinhado verticalmente com a 1ª linha do nome do anime. */
+@media (max-width: 600px) {
+  ol.ranking li.anime-item .title-row:has(> .ns-badge) {
+    position: relative;
+    padding-right: 30px !important;
+  }
+  ol.ranking li.anime-item .title-row > .ns-badge {
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: calc(17px * 1.17); /* mesma altura da 1ª linha do título */
+    align-items: center;
+  }
+  ol.ranking li.anime-item .title-row > .ns-badge svg { width: 20px; height: 20px; }
+}
+@media (max-width: 380px) {
+  ol.ranking li.anime-item .title-row > .ns-badge { height: calc(16.5px * 1.17); }
+}
+
+/* Coming Soon (Announced/Upcoming) no mobile: sem número de posição (01, 02, 03...),
+   qualquer que seja o pseudo-elemento que o gere. */
+@media (max-width: 600px) {
+  ol.ranking:is(.category-announced, .category-upcoming) li.anime-item .meta::before,
+  ol.ranking:is(.category-announced, .category-upcoming) li.anime-item .title-row::before,
+  ol.ranking:is(.category-announced, .category-upcoming) li.anime-item .title-anime::before,
+  ol.ranking:is(.category-announced, .category-upcoming) li.anime-item > .rank-wrap,
+  ol.ranking:is(.category-announced, .category-upcoming) li.anime-item .rank-wrap .rank,
+  ol.ranking:is(.category-announced, .category-upcoming) li.anime-item .rank-secondary {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+/* Coming Soon (announced): cards com info E Next Season mostram SEMPRE só o
+   Next Season, sem alternar com o info (nem ao passar o mouse). */
+ol.ranking.category-announced li.anime-item.info-ns-alt .meta > .info-row {
+  display: none !important;
+}
+ol.ranking.category-announced li.anime-item.info-ns-alt .meta > .announce-strip,
+ol.ranking.category-announced li.anime-item.info-ns-alt:hover .meta > .announce-strip {
+  display: flex !important;
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* ── True Characters: a caixa do nome do anime nunca passa da largura do card ──
+   O .info-row tinha width/max-width fixos em 220px (!important). Em card mais
+   estreito (mobile, janela pequena) a caixa vazava pra fora do card, o texto
+   quebrava em 220px e o card cortava o resto sem mostrar "...". Agora ela usa
+   no máximo 220px, mas encolhe junto com o card. Regras do nome:
+   personagem em 1 linha → anime em até 2 (com "..."); personagem em 2 → anime
+   em 1 (com "..."). */
+ol.ranking.mode-true-characters.category-trueCharacters li.anime-item .meta {
+  min-width: 0 !important;
+}
+ol.ranking.mode-true-characters.category-trueCharacters li.anime-item .meta > .info-row {
+  /* O .meta reserva 48px de padding à direita; o nome do anime pode usar quase
+     todo esse espaço (deixa 4px de folga) em vez de cortar cedo com "...". */
+  width: calc(100% + 44px) !important;
+  max-width: min(260px, calc(100% + 44px)) !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+ol.ranking.mode-true-characters.category-trueCharacters li.anime-item .info-row .info {
+  max-width: calc(100% + 3px) !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+ol.ranking.mode-true-characters.category-trueCharacters li.anime-item:not(.true-character-name-two-lines) .info-row .info {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+ol.ranking.mode-true-characters.category-trueCharacters li.anime-item.true-character-name-two-lines .info-row .info {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  white-space: nowrap !important;
 }

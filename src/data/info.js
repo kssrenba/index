@@ -4254,7 +4254,7 @@ const nextSeasonMap = {
 
   // now
   "re-zero": { info: "5th Season in Production" },//oct 26
-  "dr-stone": { info: "~TV Special: Terraforming in Production" },//oct 26
+  "dr-stone": { info: "Sequel Terraforming in Production" },//oct 26
 
   // sbr next episode
   "sbr": { info: "Episode 13 in 25/jun/2027" },
