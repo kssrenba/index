@@ -19422,3 +19422,929 @@ ol.ranking.mode-true-characters.category-trueCharacters li.anime-item.true-chara
   line-clamp: unset !important;
   white-space: nowrap !important;
 }
+
+/* ── Poster lightbox alternativo (desktop): background + logo ──
+   O botão só é ativado pelo JS quando os dois arquivos do anime existem. */
+.poster-lightbox-new-style-toggle {
+  position: fixed;
+  top: 24px;
+  /* Slot immediately to the left of Search; JS refines this when controls vary. */
+  right: 194px;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: rgba(255,255,255,0.58);
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: color .16s ease, background .16s ease, transform .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.poster-lightbox-new-style-toggle.visible { display: inline-flex; }
+.poster-lightbox-new-style-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.poster-lightbox-new-style-toggle:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.075);
+}
+/* O ícone representa a ação de voltar ao pôster original, não um estado ativo. */
+.poster-lightbox-new-style-toggle.is-active {
+  color: rgba(255,255,255,0.58);
+  background: transparent;
+}
+.poster-lightbox-new-style-toggle:focus,
+.poster-lightbox-new-style-toggle:focus-visible { outline: none; box-shadow: none; }
+
+.new-posterlightbox-view { display: none; }
+
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active {
+    padding: 0 !important;
+    overflow: hidden;
+    background: #050608 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .poster-lightbox-figure {
+    display: none !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .poster-lightbox-banner {
+    display: none !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-view {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.22) transparent;
+    color: #fff;
+    background: #050608;
+    cursor: default;
+    isolation: isolate;
+  }
+
+  .new-posterlightbox-background,
+  .new-posterlightbox-shade {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .new-posterlightbox-background { z-index: 0; overflow: hidden; }
+  .poster-lightbox .new-posterlightbox-background-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    border-radius: 0 !important;
+    object-fit: cover;
+    object-position: center;
+    box-shadow: none !important;
+    filter: saturate(.96) brightness(.83);
+  }
+
+  .new-posterlightbox-shade {
+    z-index: 1;
+    background:
+      linear-gradient(90deg,
+        rgba(0,0,0,.99) 0%,
+        rgba(0,0,0,.96) 28%,
+        rgba(0,0,0,.82) 39%,
+        rgba(0,0,0,.28) 58%,
+        rgba(0,0,0,.06) 100%),
+      linear-gradient(0deg, rgba(0,0,0,.55) 0%, transparent 20%, transparent 80%, rgba(0,0,0,.18) 100%);
+  }
+
+  .new-posterlightbox-main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100vh;
+    pointer-events: none;
+  }
+
+  .new-posterlightbox-intro {
+    position: absolute;
+    left: clamp(42px, 5.7vw, 92px);
+    top: 31%;
+    width: min(43vw, 570px);
+    max-height: 53%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+  }
+
+  .poster-lightbox .new-posterlightbox-logo {
+    display: block;
+    width: min(100%, 470px) !important;
+    height: 112px !important;
+    max-width: 100%;
+    max-height: 112px;
+    margin: 0 0 16px;
+    border: 0;
+    border-radius: 0 !important;
+    object-fit: contain;
+    object-position: left center;
+    box-shadow: none !important;
+    filter: none;
+  }
+
+  .new-posterlightbox-info {
+    max-width: 100%;
+    margin: 0;
+    color: rgba(255,255,255,.58);
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .005em;
+    text-shadow: 0 2px 10px rgba(0,0,0,.45);
+  }
+  .new-posterlightbox-info:empty { display: none; }
+  .new-posterlightbox-info .info-related { display: none; }
+
+  .new-posterlightbox-ranks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    margin-top: 22px;
+    pointer-events: auto;
+  }
+  .new-posterlightbox-ranks .poster-lightbox-rank-panel {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .new-posterlightbox-ranks .poster-lightbox-list {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .new-posterlightbox-ranks .poster-lightbox-list-group {
+    display: contents !important;
+  }
+  .new-posterlightbox-ranks .list-sep,
+  .new-posterlightbox-ranks .list-division { display: none !important; }
+  .new-posterlightbox-ranks .list-tag {
+    min-height: 38px;
+    max-width: 100%;
+    padding: 5px 13px 5px 5px;
+    border-radius: 10px;
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+  }
+
+  .new-posterlightbox-tab-panel {
+    position: relative;
+    z-index: 2;
+    width: min(44vw, 590px);
+    max-width: calc(100vw - 2 * clamp(24px, 5.7vw, 92px));
+    min-height: 160px;
+    margin: 0 0 0 clamp(42px, 5.7vw, 92px);
+    padding: 26px 0 72px;
+    overflow: visible;
+    pointer-events: auto;
+    scroll-margin-top: 24px;
+  }
+  .new-posterlightbox-tab-panel:empty { display: none; }
+  .new-posterlightbox-tab-panel > * { max-width: 100%; }
+  .new-posterlightbox-tab-panel .rank-mal-myranks-header { margin-bottom: 12px; }
+  .new-posterlightbox-tab-panel .rank-meta,
+  .new-posterlightbox-tab-panel .rank-mal,
+  .new-posterlightbox-tab-panel .poster-lightbox-more-info,
+  .new-posterlightbox-tab-panel .poster-lightbox-fillers,
+  .new-posterlightbox-tab-panel .poster-lightbox-characters {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 8px;
+  }
+  .new-posterlightbox-tab-panel .poster-lightbox-characters-grid {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  /* Algumas dessas áreas ficam ocultas no layout original (ou só aparecem
+     quando o lightbox não está em simple-mode). Dentro das abas novas,
+     devem respeitar o conteúdo clonado independentemente do modo original. */
+  .new-posterlightbox-tab-panel .poster-lightbox-more-info:not(:empty) {
+    display: flex !important;
+  }
+  .new-posterlightbox-tab-panel .poster-lightbox-characters:not(:empty),
+  .new-posterlightbox-tab-panel .poster-lightbox-fillers:not(:empty) {
+    display: block !important;
+  }
+  .new-posterlightbox-empty {
+    padding: 14px 0;
+    color: rgba(255,255,255,.5);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .new-posterlightbox-tabs {
+    position: absolute;
+    z-index: 3;
+    left: clamp(42px, 5.7vw, 92px);
+    bottom: 26px;
+    display: flex;
+    align-items: stretch;
+    gap: 30px;
+    width: min(47vw, 640px);
+    min-height: 44px;
+    border-top: 0;
+    pointer-events: auto;
+  }
+  .new-posterlightbox-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+    color: rgba(255,255,255,.52);
+    font-family: var(--font-title, sans-serif);
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: .015em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .18s ease;
+  }
+  .new-posterlightbox-tab--mal {
+    min-width: 112px;
+    padding: 0 10px;
+  }
+  .new-posterlightbox-tab--mal img {
+    display: block;
+    width: 104px;
+    max-width: 100%;
+    height: 25px;
+    object-fit: contain;
+    object-position: center;
+    opacity: .88;
+    filter: none;
+    position: relative;
+    top: 3px; /* alinha o logo com o texto de TRUE CHARACTERS */
+    transition: opacity .18s ease;
+  }
+  .new-posterlightbox-tab--mal:hover img,
+  .new-posterlightbox-tab--mal.is-active img {
+    opacity: 1;
+  }
+  .new-posterlightbox-tab::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 0;
+    height: 2px;
+    background: currentColor;
+    opacity: 0;
+    transform: scaleX(.7);
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .new-posterlightbox-tab:hover,
+  .new-posterlightbox-tab.is-active { color: #70a9ff; }
+  .new-posterlightbox-tab.is-active::after { opacity: 0; transform: scaleX(.7); }
+  .new-posterlightbox-tab:focus,
+  .new-posterlightbox-tab:focus-visible { outline: none; }
+
+  .poster-lightbox.new-posterlightbox-active .poster-lightbox-sound {
+    position: fixed !important;
+    top: auto !important;
+    right: clamp(24px, 3vw, 52px) !important;
+    bottom: 24px !important;
+    left: auto !important;
+    z-index: 30 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .poster-lightbox-new-style-toggle,
+  .new-posterlightbox-view { display: none !important; }
+}
+
+/* ── Novo posterlightbox: tags de ranking empilhadas ──
+   Cada categoria ocupa sua própria linha, mantendo a aparência e a cor
+   definidas individualmente pelos atributos --tag-color de cada tag. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks .poster-lightbox-list {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks .poster-lightbox-list .list-tag,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks .poster-lightbox-list .list-tag-combined,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks .poster-lightbox-list .list-division {
+    flex: 0 0 auto !important;
+    align-self: flex-start !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks .poster-lightbox-list .list-sep {
+    display: none !important;
+  }
+}
+
+/* ── Novo posterlightbox: ranks em 100% da largura + info com a fonte do normal ──
+   O painel dos ranks é clonado com a classe .poster-lightbox-panel (largura
+   de 44vw, padding e gutter do layout normal), o que recuava as tags.
+   Aqui ele ocupa 100% do espaço da intro e cada tag estica até as bordas,
+   todas com o mesmo tamanho. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks {
+    display: block;
+    width: 100%;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks .new-posterlightbox-rank-panel {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    scrollbar-gutter: auto !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks .new-posterlightbox-rank-panel .poster-lightbox-list {
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks .new-posterlightbox-rank-panel .poster-lightbox-list .list-tag,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks .new-posterlightbox-rank-panel .poster-lightbox-list .list-tag-combined,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks .new-posterlightbox-rank-panel .poster-lightbox-list .list-division {
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 38px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mesma fonte/tamanho do "X temporadas: Y episódios" do posterlightbox normal */
+  .new-posterlightbox-info {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.025em;
+    color: rgba(255,255,255,0.58);
+  }
+}
+
+/* ── Novo posterlightbox: Studio / Year / Rewatch acima das tags de ranking ──
+   O .rank-meta é clonado do posterlightbox normal (mesmo CSS e mesmas
+   funções de expandir/retrair), agora entre o "X temporadas: Y episódios"
+   e as tags de ranking. */
+@media (min-width: 761px) {
+  .new-posterlightbox-intro {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .new-posterlightbox-meta {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 18px;
+    pointer-events: auto;
+  }
+  .new-posterlightbox-meta:empty { display: none; }
+  .new-posterlightbox-meta .rank-meta {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0;
+  }
+
+  .new-posterlightbox-meta:not(:empty) + .new-posterlightbox-ranks {
+    margin-top: 12px;
+  }
+}
+/* ── Novo posterlightbox: Studio / Year / Rewatch idêntico ao normal ──
+   O clone agora vive dentro de um .poster-lightbox-panel (como no normal),
+   então todas as regras ".poster-lightbox-panel .rank-meta" valem aqui.
+   O painel em si é neutralizado igual ao painel dos ranks. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-meta .new-posterlightbox-meta-panel {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    scrollbar-gutter: auto !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Faixa translúcida horizontal removida do layout alternativo. */
+
+/* ── Novo posterlightbox: background rola junto; embaixo vira a mesma imagem desfocada ──
+   A imagem nítida ocupa só a primeira tela e sobe com a rolagem. Atrás dela
+   fica uma cópia fixa, desfocada e escurecida (igual ao posterlightbox
+   normal), que aparece conforme a imagem nítida sai de cena. */
+@media (min-width: 761px) {
+  .new-posterlightbox-blur {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .poster-lightbox .new-posterlightbox-blur-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    border-radius: 0 !important;
+    object-fit: cover;
+    object-position: center;
+    box-shadow: none !important;
+    filter: blur(76px) brightness(.18) saturate(.68);
+    transform: scale(1.34);
+  }
+
+  .new-posterlightbox-background,
+  .new-posterlightbox-shade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: 100%;
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,.98) 65%, rgba(0,0,0,.90) 74%, rgba(0,0,0,.72) 83%, rgba(0,0,0,.46) 91%, rgba(0,0,0,.20) 97%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,.98) 65%, rgba(0,0,0,.90) 74%, rgba(0,0,0,.72) 83%, rgba(0,0,0,.46) 91%, rgba(0,0,0,.20) 97%, transparent 100%);
+  }
+}
+
+/* ── Novo posterlightbox: aba "Detalhes" (MAL à esquerda, True Characters à direita) ── */
+@media (min-width: 761px) {
+  .new-posterlightbox-tab-panel {
+    width: auto;
+    max-width: calc(100vw - 2 * clamp(42px, 5.7vw, 92px));
+  }
+  .new-posterlightbox-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 590px));
+    column-gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+  .new-posterlightbox-details-col { min-width: 0; }
+  .new-posterlightbox-details-col > * { margin-top: 0 !important; }
+}
+/* ── Novo posterlightbox: acabamento da navegação "Detalhes" ──
+   A aba ganha uma superfície discreta de vidro e uma linha de continuidade,
+   para não parecer um rótulo solto sobre o fundo. Sem sublinhado ativo. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-tabs {
+    align-items: center;
+    gap: 0;
+    min-height: 52px;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-tab {
+    min-height: 38px;
+    padding: 0 16px 0 14px;
+    gap: 9px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 8px;
+    color: rgba(235,242,255,.82);
+    background: linear-gradient(135deg,
+      rgba(112,169,255,.15) 0%,
+      rgba(255,255,255,.055) 58%,
+      rgba(255,255,255,.025) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.08),
+      0 7px 22px rgba(0,0,0,.16);
+    transition:
+      color .2s ease,
+      border-color .2s ease,
+      background .2s ease,
+      box-shadow .2s ease,
+      transform .2s ease;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-tab::before {
+    content: "";
+    display: block;
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: #83b7ff;
+    box-shadow: 0 0 10px rgba(112,169,255,.58);
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-tab::after {
+    display: none !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-tab:hover,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-tab.is-active {
+    color: #f2f7ff;
+    border-color: rgba(112,169,255,.34);
+    background: linear-gradient(135deg,
+      rgba(112,169,255,.20) 0%,
+      rgba(255,255,255,.07) 62%,
+      rgba(255,255,255,.035) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.11),
+      0 8px 26px rgba(0,0,0,.2),
+      0 0 18px rgba(81,145,235,.07);
+    transform: translateY(-1px);
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-tabs::after {
+    content: "";
+    display: block;
+    flex: 1 1 auto;
+    height: 1px;
+    min-width: 36px;
+    margin-left: 18px;
+    background: linear-gradient(90deg,
+      rgba(255,255,255,.19) 0%,
+      rgba(255,255,255,.09) 58%,
+      transparent 100%);
+    pointer-events: none;
+  }
+}
+
+
+/* Novo posterlightbox: remove a navegação "DETALHES" e sua linha decorativa.
+   O painel de informações continua aparecendo normalmente abaixo do topo. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-tabs {
+    display: none !important;
+  }
+}
+
+/* O layout alternativo não usa faixa nem linha decorativa na área inferior. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-main::before,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-tabs::after {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+/* ── Novo posterlightbox: True Characters integrado ao layout do MAL ──
+   Remove o cartão externo, empilha os personagens e posiciona o SFX abaixo. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-width: 0 !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters > .poster-lightbox-characters:not(:empty) {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    overflow: visible !important;
+    transition: none !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters > .poster-lightbox-characters:not(:empty):hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters .poster-lightbox-characters:not(:empty)::before,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters .poster-lightbox-characters:not(:empty)::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters .poster-lightbox-characters-label {
+    display: inline-flex !important;
+    align-self: flex-start !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: rgba(255,255,255,.72) !important;
+    font: 800 15px/1.3 var(--font-title, sans-serif) !important;
+    letter-spacing: .055em !important;
+    cursor: pointer;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters .poster-lightbox-characters-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    scroll-snap-type: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters .poster-lightbox-characters-grid > .poster-lightbox-character-link {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 96px !important;
+    min-height: 96px !important;
+    max-height: none !important;
+    scroll-snap-align: none !important;
+  }
+
+  /* O player permanece no fluxo da coluna, imediatamente após os personagens. */
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters > .poster-lightbox-sound {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 13px 0 0 !important;
+    grid-column: auto !important;
+    align-self: stretch !important;
+    z-index: auto !important;
+  }
+}
+
+
+/* ── Novo posterlightbox: alinhamento e ritmo da coluna True Characters ──
+   Mantém o estilo limpo do MyAnimeList, reduz o peso dos cards e padroniza
+   imagem, nome, ranking e player SFX na mesma coluna. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details {
+    column-gap: clamp(40px, 4.2vw, 68px);
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters {
+    gap: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters
+  .poster-lightbox-characters-label {
+    display: block !important;
+    margin: 0 0 14px !important;
+    color: rgba(255,255,255,.78) !important;
+    font: 850 14px/1.25 var(--font-title, sans-serif) !important;
+    letter-spacing: .065em !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters
+  .poster-lightbox-characters-grid {
+    gap: 10px !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters
+  .poster-lightbox-characters-grid > .poster-lightbox-character-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    height: 96px !important;
+    min-height: 96px !important;
+    max-height: 96px !important;
+    padding: 6px 68px 6px 6px !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: rgba(255,255,255,.018) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background .18s ease !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters
+  .poster-lightbox-characters-grid > .poster-lightbox-character-link:hover,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters
+  .poster-lightbox-characters-grid > .poster-lightbox-character-link:focus-visible {
+    background: rgba(255,255,255,.065) !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters
+  .poster-lightbox-character-img {
+    display: block !important;
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+    flex: 0 0 80px !important;
+    border-radius: 5px !important;
+    object-fit: cover !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters
+  .poster-lightbox-character-text {
+    display: flex !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters
+  .poster-lightbox-character-name {
+    color: rgba(255,255,255,.94) !important;
+    font: 750 14px/1.3 var(--font-title, sans-serif) !important;
+    letter-spacing: -.01em !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters
+  .poster-lightbox-character-rank {
+    right: 13px !important;
+    font-size: 29px !important;
+    transform: translateY(-50%) scaleY(1.65) !important;
+  }
+
+  /* Player como rodapé do bloco: mesma largura e alinhamento dos personagens. */
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active
+  .new-posterlightbox-details-col--characters > .poster-lightbox-sound {
+    box-sizing: border-box !important;
+    min-height: 64px !important;
+    height: 64px !important;
+    margin: 15px 0 0 !important;
+    padding: 7px 10px !important;
+    border: 1px solid rgba(255,255,255,.065) !important;
+    border-radius: 7px !important;
+    background: rgba(255,255,255,.035) !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ── Alternative posterlightbox: escala original do logo + sinopse opcional ──
+   O logo volta a ter espaço para usar sua largura de 470px; a sinopse só existe
+   quando o respectivo anime declara `synopsis` em info.js. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-intro {
+    width: min(55vw, 570px) !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-logo {
+    width: min(100%, 470px) !important;
+    max-width: 470px !important;
+    height: 112px !important;
+    max-height: 112px !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-synopsis {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 9px 0 0;
+    color: rgba(255,255,255,.72);
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: .005em;
+    text-shadow: 0 1px 8px rgba(0,0,0,.35);
+    white-space: pre-line;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-synopsis:empty {
+    display: none !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-ranks {
+    margin-top: 18px;
+  }
+}
+
+
+/* ── Alternative posterlightbox: ajustes finais de leitura e controles ── */
+@media (min-width: 761px) {
+  /* Sinopse com alinhamento justificado, preservando as quebras manuais. */
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-synopsis {
+    text-align: justify !important;
+    text-justify: inter-word;
+  }
+
+  /* Player SFX sem cantos arredondados neste layout. */
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active
+  .new-posterlightbox-details-col--characters > .poster-lightbox-sound {
+    border-radius: 0 !important;
+  }
+
+  /* Esconde os controles exclusivos do posterlightbox tradicional. */
+  .poster-lightbox.new-posterlightbox-active .poster-lightbox-hide-poster,
+  .poster-lightbox.new-posterlightbox-active .poster-lightbox-jpname {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Alternative posterlightbox: remove completamente a borda do player SFX.
+   O acabamento fica sem contorno, mantendo o fundo e os controles atuais. */
+@media (min-width: 761px) {
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active
+  .new-posterlightbox-details-col--characters > .poster-lightbox-sound {
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+
+/* ── Novo posterlightbox: troca entre dois layouts alternativos ──
+   Enquanto as imagens do próximo anime carregam, o conteúdo fica escondido
+   sobre o fundo escuro do lightbox (#050608). Assim o pôster original nunca
+   aparece de relance. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-view.is-switching > * {
+    visibility: hidden;
+  }
+}
+
+
+/* ── Novo posterlightbox: bloco de informações mais alto ──
+   Antes ficava em 31% da altura da tela. Para subir/descer, mude só este valor. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active {
+    --new-poster-intro-top: 19%;
+  }
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-intro {
+    top: var(--new-poster-intro-top) !important;
+  }
+}

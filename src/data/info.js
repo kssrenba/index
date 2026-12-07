@@ -22,6 +22,7 @@ const rawAnimeData = [
     studio: "Sunrise",
     airedSeason: "2006-2008",
     rewatch: "Not Yet",
+    synopsis: "No ano de 2017 do Calendário Imperial, partes do mundo estão sob o jugo do Sacro Império Britânnico. Lelouch Lamperouge, um príncipe exilado de Britannia, encontra uma estranha garota chamada C.C. que lhe presenteia com um incrível e terrível poder - o Geass. Com esta potente habilidade, Lelouch é capaz de dobrar qualquer um aos seus desejos...",
     mal: [
       {
         label: "1ª temporada",
@@ -58,6 +59,7 @@ const rawAnimeData = [
     studio: "MADHOUSE",
     airedSeason: "2011-2014",
     rewatch: "2 TIMES",
+    synopsis: "Monstros amedrontadores, criaturas exóticas, riquezas vastas, tesouros misteriosos, terras vis e terras inexploradas... Gon parte em uma aventura para se tornar um caçador profissional que arrisca a própria vida em busca do desconhecido. Pelo caminho, ele conhece outros participantes da Prova dos Caçadores: Kurapika, Leorio e Killua...",
     mal: [
       { label: "Hunter x Hunter (2011)", episodes: 148, note: 10, malName: "Hunter x Hunter (2011)" },
       { spacer: true, text: "~70% Filler ( XP )" },
@@ -74,6 +76,7 @@ const rawAnimeData = [
     studio: "Toei Animation",
     airedSeason: "1999-2029",
     rewatch: "The One Piece",
+    synopsis: "Houve um homem que conquistou tudo aquilo que o mundo tinha a oferecer, o lendário Rei dos Piratas, Gold Roger. Capturado e condenado à execução pelo Governo Mundial, suas últimas palavras lançaram legiões aos mares. 'Meu tesouro? Se quiserem, podem pegá-lo. Procurem-no! Ele contém tudo que este mundo pode oferecer!'. Foi a revelação do maior tesouro, o One Piece, cobiçado por homens de todo o mundo...",
     mal: [
       { label: "1 temporada", episodes: 1180, note: 10, malName: "One Piece" },
 
@@ -103,6 +106,7 @@ const rawAnimeData = [
     rewatchs: [
       { season: 'S1-S2', name: '1 TIME' },
     ],
+    synopsis: "Em um mundo onde emoções negativas dão origem a criaturas aterrorizantes conhecidas como Maldições, existe uma batalha oculta entre a humanidade e forças sobrenaturais. Yuji Itadori, um estudante com habilidades físicas extraordinárias, tem sua vida transformada ao ingerir um objeto amaldiçoado de imenso poder: um dos dedos de Ryomen Sukuna, o lendário Rei das Maldições...",
     mal: [
       { label: "1ª temporada", episodes: 24, note: 8, malName: "Jujutsu Kaisen" },
       { label: "Movie: Jujutsu Kaisen 0", episodes: "1h44m", note: 8, malName: "Jujutsu Kaisen 0 Movie" },
@@ -123,6 +127,7 @@ const rawAnimeData = [
     studio: "MADHOUSE",
     airedSeason: "2023-2027",
     rewatch: "Not Yet",
+    synopsis: "Após derrotar o Rei Demônio ao lado de seus companheiros e trazer paz ao mundo, a elfa maga Frieren inicia uma jornada por terras desconhecidas. Diferente de seus antigos aliados, cuja vida é breve, Frieren possui uma existência de milhares de anos. Décadas após a grande vitória, a morte de alguém querido a faz perceber o quanto pouco compreendia os sentimentos e as memórias daqueles que caminharam ao seu lado",
     mal: [
       { label: "1ª temporada", episodes: 28, note: 10, malName: "Sousou no Frieren" },
       {
@@ -143,6 +148,7 @@ const rawAnimeData = [
     rewatchs: [
       { season: 'S1-S2', name: '1 TIME' },
     ],
+    synopsis: "Dr. Gorou Amamiya tem sua vida virada de cabeça para baixo quando ajuda a idol Ai Hoshino a dar à luz em segredo. Após ser assassinado por um stalker, ele renasce como Aquamarine, filho de Ai. Agora, enquanto ela busca o sucesso, ele descobre os segredos sombrios por trás da indústria do entretenimento.",
     mal: [
       { label: "1ª temporada", episodes: 11, note: 8, malName: "[Oshi No Ko]" },
       { label: "2ª temporada", episodes: 13, note: 7, malName: "[Oshi No Ko] 2nd Season" },
