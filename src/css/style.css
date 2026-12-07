@@ -19488,6 +19488,16 @@ ol.ranking.mode-true-characters.category-trueCharacters li.anime-item.true-chara
     display: none !important;
   }
 
+  /* Enquanto os assets do layout alternativo ainda carregam/decodificam
+     (mas já sabemos que é o layout desejado), esconde o normal também —
+     evita ver o normal piscando antes do alternativo aparecer. */
+  .poster-lightbox.new-posterlightbox-pending .poster-lightbox-figure,
+  .poster-lightbox.new-posterlightbox-pending .poster-lightbox-banner {
+    display: none !important;
+  }
+  /* Sem forçar fundo preto sólido aqui: o backdrop padrão do lightbox
+     (rgba(0,0,0,.75) + blur leve) já cobre a espera, sem "piscar" pra preto. */
+
   .poster-lightbox.new-posterlightbox-active .new-posterlightbox-view {
     position: fixed;
     inset: 0;
@@ -19531,14 +19541,24 @@ ol.ranking.mode-true-characters.category-trueCharacters li.anime-item.true-chara
 
   .new-posterlightbox-shade {
     z-index: 1;
+    /* Em vez de um preto quase opaco (bloqueia a arte), um preto mais fraco
+       + backdrop-filter: o que estiver atrás (a imagem nítida) aparece
+       borrado e escurecido, como o restante do lightbox, em vez de "chapado". */
+    backdrop-filter: blur(60px) saturate(1.1);
+    -webkit-backdrop-filter: blur(60px) saturate(1.1);
+    /* backdrop-filter borra tudo atrás do elemento, mesmo onde o gradiente
+       abaixo já está transparente — então limita o efeito (preto E blur)
+       só ao canto esquerdo com uma máscara, deixando o resto da imagem nítido. */
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 39%, transparent 65%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 39%, transparent 65%);
     background:
       linear-gradient(90deg,
-        rgba(0,0,0,.99) 0%,
-        rgba(0,0,0,.96) 28%,
-        rgba(0,0,0,.82) 39%,
-        rgba(0,0,0,.28) 58%,
-        rgba(0,0,0,.06) 100%),
-      linear-gradient(0deg, rgba(0,0,0,.55) 0%, transparent 20%, transparent 80%, rgba(0,0,0,.18) 100%);
+        rgba(0,0,0,.72) 0%,
+        rgba(0,0,0,.62) 28%,
+        rgba(0,0,0,.46) 39%,
+        rgba(0,0,0,.18) 58%,
+        rgba(0,0,0,.04) 100%),
+      linear-gradient(0deg, rgba(0,0,0,.4) 0%, transparent 20%, transparent 80%, rgba(0,0,0,.12) 100%);
   }
 
   .new-posterlightbox-main {
@@ -19926,8 +19946,7 @@ ol.ranking.mode-true-characters.category-trueCharacters li.anime-item.true-chara
     transform: scale(1.34);
   }
 
-  .new-posterlightbox-background,
-  .new-posterlightbox-shade {
+  .new-posterlightbox-background {
     position: absolute;
     top: 0;
     left: 0;
@@ -19937,6 +19956,16 @@ ol.ranking.mode-true-characters.category-trueCharacters li.anime-item.true-chara
     z-index: 1;
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,.98) 65%, rgba(0,0,0,.90) 74%, rgba(0,0,0,.72) 83%, rgba(0,0,0,.46) 91%, rgba(0,0,0,.20) 97%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,.98) 65%, rgba(0,0,0,.90) 74%, rgba(0,0,0,.72) 83%, rgba(0,0,0,.46) 91%, rgba(0,0,0,.20) 97%, transparent 100%);
+  }
+
+  /* Diferente do background (nítido), o shade (degradê preto da esquerda,
+     legibilidade do texto) não deve desaparecer conforme desce — por isso
+     fica fora da máscara acima e volta a ser fixed/inset:0 (cobre a tela
+     inteira, sempre), em vez de herdar o fade do background. */
+  .new-posterlightbox-shade {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
   }
 }
 
@@ -20346,5 +20375,238 @@ ol.ranking.mode-true-characters.category-trueCharacters li.anime-item.true-chara
   }
   .poster-lightbox.new-posterlightbox-active .new-posterlightbox-intro {
     top: var(--new-poster-intro-top) !important;
+  }
+}
+/* ── Layout alternativo: notas do MAL iguais às do posterlightbox normal ──
+   No normal, a coluna do MAL fica dentro de .poster-lightbox-panel e as notas
+   perdem a borda; a cópia da aba "Detalhes" fica fora do painel, então
+   repete aqui o mesmo acabamento. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal-note,
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal-note.tier-05,
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal-note.tier-6,
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal-note.tier-7,
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal-note.tier-8,
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal-note.tier-9,
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal-note.tier-10 {
+    border: 0;
+    border-radius: 9px;
+    background: color-mix(in srgb, currentColor 10%, rgba(255,255,255,0.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.055), 0 8px 20px rgba(0,0,0,0.16);
+    text-shadow: none;
+    cursor: default;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform;
+  }
+
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal-note:not(.empty):not(.unwatched):hover {
+    background: color-mix(in srgb, currentColor 16%, rgba(255,255,255,0.035));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.075), 0 10px 24px rgba(0,0,0,0.2);
+    transform: translateY(-2px);
+    filter: none;
+  }
+}
+
+/* ── Layout alternativo: fade curto só quando as artes precisaram carregar ──
+   Durante o fade o lightbox mantém o fundo padrão (escurecido + blur), então
+   o layout alternativo surge por cima dele em vez de "estourar" pra preto. */
+@media (min-width: 761px) {
+  @keyframes newPosterlightboxReveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .poster-lightbox.new-posterlightbox-active.new-posterlightbox-revealing {
+    background: rgba(0,0,0,0.75) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+  }
+  .poster-lightbox.new-posterlightbox-active.new-posterlightbox-revealing .new-posterlightbox-view {
+    animation: newPosterlightboxReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-view.is-revealing > * {
+    animation: newPosterlightboxReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
+  .poster-lightbox.new-posterlightbox-active.new-posterlightbox-revealing .new-posterlightbox-view,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-view.is-revealing > * {
+    animation: none;
+  }
+}
+
+/* ── Layout alternativo: parte de baixo com o mesmo blur da esquerda ──
+   O shade da esquerda (blur 60px + saturate + degradê preto) continua fixo e
+   cobrindo a tela toda, como antes. A cópia desfocada de baixo agora usa a
+   mesma base da arte (brightness .83, blur 60px) e recebe um degradê preto que
+   completa o do shade: forte à direita e zero na esquerda, onde o shade já
+   escurece. Somando os dois, a parte de baixo fica com o mesmo tom do blur da
+   esquerda em toda a largura, sem escurecer a esquerda duas vezes. */
+@media (min-width: 761px) {
+  .poster-lightbox .new-posterlightbox-blur-img {
+    filter: blur(60px) saturate(1.05) brightness(.83);
+    transform: scale(1.2);
+  }
+
+  .new-posterlightbox-blur::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      rgba(0,0,0,0) 0%,
+      rgba(0,0,0,.26) 28%,
+      rgba(0,0,0,.48) 39%,
+      rgba(0,0,0,.66) 52%,
+      rgba(0,0,0,.72) 65%,
+      rgba(0,0,0,.72) 100%);
+  }
+}
+
+/* ── Layout alternativo: transição imperceptível entre a arte e o blur ──
+   Antes a arte nítida (clara) só ficava transparente no fim da primeira tela,
+   revelando o blur de baixo (bem mais escuro): dava pra ver a "linha".
+   Agora, antes de sumir, a própria arte já vai ficando desfocada e escurecida
+   com o MESMO degradê da camada de baixo. Quando a máscara termina de
+   apagá-la, ela já está idêntica ao blur, então a troca não aparece. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    backdrop-filter: blur(60px) saturate(1.05);
+    -webkit-backdrop-filter: blur(60px) saturate(1.05);
+    background: linear-gradient(90deg,
+      rgba(0,0,0,0) 0%,
+      rgba(0,0,0,.26) 28%,
+      rgba(0,0,0,.48) 39%,
+      rgba(0,0,0,.66) 52%,
+      rgba(0,0,0,.72) 65%,
+      rgba(0,0,0,.72) 100%);
+    -webkit-mask-image: linear-gradient(to bottom,
+      transparent 0%, transparent 72%,
+      rgba(0,0,0,.10) 77%, rgba(0,0,0,.30) 82%, rgba(0,0,0,.55) 86%,
+      rgba(0,0,0,.78) 90%, rgba(0,0,0,.93) 94%, #000 97%);
+    mask-image: linear-gradient(to bottom,
+      transparent 0%, transparent 72%,
+      rgba(0,0,0,.10) 77%, rgba(0,0,0,.30) 82%, rgba(0,0,0,.55) 86%,
+      rgba(0,0,0,.78) 90%, rgba(0,0,0,.93) 94%, #000 97%);
+  }
+
+  /* Saída da arte mais longa e suave (curva em "S"), sem degrau no final. */
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-background {
+    -webkit-mask-image: linear-gradient(to bottom,
+      #000 0%, #000 84%, rgba(0,0,0,.92) 88%, rgba(0,0,0,.74) 91%,
+      rgba(0,0,0,.50) 94%, rgba(0,0,0,.26) 97%, rgba(0,0,0,.10) 99%,
+      transparent 100%);
+    mask-image: linear-gradient(to bottom,
+      #000 0%, #000 84%, rgba(0,0,0,.92) 88%, rgba(0,0,0,.74) 91%,
+      rgba(0,0,0,.50) 94%, rgba(0,0,0,.26) 97%, rgba(0,0,0,.10) 99%,
+      transparent 100%);
+  }
+}
+
+/* ── Studio: primeiro estúdio maior que a célula ──
+   Fora do layout alternativo (onde o Studio vira linha inteira), o nome é
+   cortado com reticências no espaço que sobra, sem vazar da célula. */
+.poster-lightbox:not(.simple-mode) .rank-meta-item--studios:not(.is-meta-expanded) .rank-meta-studio-list:has(.studio-row-truncated) {
+  justify-content: flex-start !important;
+}
+.poster-lightbox:not(.simple-mode) .rank-meta-item--studios:not(.is-meta-expanded) .rank-meta-studio-row.studio-row-truncated {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden;
+}
+.poster-lightbox:not(.simple-mode) .rank-meta-item--studios:not(.is-meta-expanded) .rank-meta-studio-row.studio-row-truncated .rank-meta-studio-season {
+  flex: 0 0 auto !important;
+}
+.poster-lightbox:not(.simple-mode) .rank-meta-item--studios:not(.is-meta-expanded) .rank-meta-studio-row.studio-row-truncated .rank-meta-studio-name {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+}
+
+/* ── Layout alternativo: Studio / Rewatch com nome grande ocupa a linha inteira ──
+   O JS marca cada item: -wide (linha inteira), -span (sozinho na linha, também
+   largura total), -left (lado esquerdo de um par) e -below (fora da 1ª linha).
+   As linhas da grade são definidas no próprio elemento (grid-template-rows). */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-meta .rank-meta.new-meta-studio-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    height: auto !important;
+  }
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-meta .rank-meta.new-meta-studio-wide > .rank-meta-item {
+    border-right: 0 !important;
+  }
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-meta .rank-meta.new-meta-studio-wide > .rank-meta-item.new-meta-item-wide,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-meta .rank-meta.new-meta-studio-wide > .rank-meta-item.new-meta-item-span {
+    grid-column: 1 / -1;
+  }
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-meta .rank-meta.new-meta-studio-wide > .rank-meta-item.new-meta-item-left {
+    border-right: 1px solid rgba(255,255,255,0.09) !important;
+  }
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-meta .rank-meta.new-meta-studio-wide > .rank-meta-item.new-meta-item-below {
+    border-top: 1px solid rgba(255,255,255,0.09);
+  }
+  /* O "+N" fica preso à linha do próprio item, não ao bloco inteiro. */
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-meta .rank-meta.new-meta-studio-wide > .rank-meta-item--studios.new-meta-item-wide:not(.is-meta-expanded) {
+    position: relative !important;
+  }
+}
+
+/* ── Layout alternativo: botões do canto mais visíveis ──
+   Sobre artes claras (céu, roupas brancas) o ícone a 50% de branco sumia.
+   Aqui o ícone fica quase branco e ganha uma sombra escura em volta, e o canto
+   superior direito recebe um leve escurecimento atrás dos botões. */
+@media (min-width: 761px) {
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-close,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-search,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-calendar,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-randomizer,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-new-style-toggle {
+    color: rgba(255,255,255,0.9) !important;
+  }
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-close svg,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-search svg,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-calendar svg,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-randomizer svg,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-new-style-toggle svg {
+    filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.75)) drop-shadow(0 0 7px rgba(0,0,0,0.5));
+  }
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-close:hover,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-search:hover,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-calendar:hover,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-randomizer:hover,
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .poster-lightbox-new-style-toggle:hover {
+    color: #fff !important;
+    background: rgba(0,0,0,0.28) !important;
+  }
+}
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-view::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1; /* acima da arte, abaixo do conteúdo (z-index 2) */
+    width: 420px;
+    height: 170px;
+    pointer-events: none;
+    background: radial-gradient(ellipse 100% 100% at 100% 0%, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.2) 45%, transparent 75%);
+  }
+}
+
+/* ── Layout alternativo: player SFX só para animes com som ──
+   A regra que coloca o player na coluna de True Characters força
+   display:flex; sem a classe .visible (anime sem SFX), ele some. */
+@media (min-width: 761px) {
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters > .poster-lightbox-sound:not(.visible) {
+    display: none !important;
   }
 }

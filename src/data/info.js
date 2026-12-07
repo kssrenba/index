@@ -239,6 +239,7 @@ const rawAnimeData = [
     rewatchs: [
       { season: 'S1', name: '1 TIME' },
     ],
+    synopsis: "Após ser transportado para um mundo fantástico, Subaru Natsuki se vê envolvido em situações perigosas ao descobrir que possui a habilidade de retornar no tempo sempre que morre. Determinado a proteger aqueles que ama, ele enfrenta desafios cada vez mais difíceis, enquanto desvenda os mistérios de um mundo repleto de magia, intrigas e destinos cruéis.",
     mal: [
       { label: "1ª temporada", episodes: 25, note: 9, malName: "Re:Zero kara Hajimeru Isekai Seikatsu" },
       { label: "2ª temporada I", episodes: 13, note: 8, malName: "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season" },
@@ -276,6 +277,7 @@ const rawAnimeData = [
       { season: 'S1-S2', name: '2 TIMES' },
       { season: 'S3-S4 II', name: '1 TIME' },
     ],
+    synopsis: "Após um misterioso fenômeno transformar toda a humanidade em pedra, milhares de anos se passam até que Senku Ishigami desperte em um mundo completamente dominado pela natureza. Determinado a reconstruir a civilização, ele usa seus conhecimentos científicos para desenvolver novas tecnologias e reunir aliados, enfrentando desafios em uma jornada para devolver a humanidade ao seu antigo esplendor.",
     mal: [
       { label: "1ª temporada", episodes: 24, note: 8, malName: "Dr. Stone" },
       { label: "2ª temporada", episodes: 11, note: 7, malName: "Dr. Stone: Stone Wars" },
@@ -298,6 +300,7 @@ const rawAnimeData = [
     ],
     airedSeason: "2012-2025",
     rewatch: "No",
+    synopsis: "Após perder sua família durante uma guerra, o jovem Xin sonha em se tornar o maior general sob os céus. Em meio ao período dos Estados Combatentes da China, ele se envolve na luta pela unificação do reino de Qin ao lado do jovem rei Ying Zheng. Juntos, enfrentam guerras, conspirações e poderosos inimigos em uma jornada para construir um império.",
     mal: [
       { label: "1ª temporada", episodes: 38, note: 8, malName: "Kingdom" },
       { label: "2ª temporada", episodes: 39, note: 7, malName: "Kingdom 2nd Season" },
@@ -317,6 +320,7 @@ const rawAnimeData = [
     rewatchs: [
       { season: 'S1-S2', name: '1 TIME' },
     ],
+		synopsis: "Em um mundo onde portais conectam a Terra a dimensões repletas de monstros, caçadores com habilidades especiais arriscam suas vidas para combatê-los. Considerado o mais fraco entre eles, Sung Jin-Woo enfrenta uma experiência misteriosa que lhe concede a habilidade de evoluir sem limites. Agora, ele embarca em uma jornada para se tornar cada vez mais poderoso e desvendar os segredos por trás dos portais.",
     mal: [
       { label: "1ª temporada", episodes: 12, note: 8, malName: "Ore dake Level Up na Ken" },
       { label: "2ª temporada", episodes: 13, note: 9, malName: "Ore dake Level Up na Ken Season 2: Arise from the Shadow" },
@@ -335,6 +339,7 @@ const rawAnimeData = [
     rewatchs: [
       { season: 'S1-S3', name: '1 TIME' },
     ],
+		synopsis: "Em um mundo onde a humanidade vive cercada por enormes muralhas para se proteger de criaturas gigantes conhecidas como Titãs, Eren Yeager presencia a destruição de sua cidade e a perda de sua família. Movido pelo desejo de exterminar todos os Titãs, ele se junta à Tropa de Exploração, mas logo descobre que a verdade por trás dessas criaturas é muito mais complexa do que imaginava.",
     mal: [
       { label: "1ª temporada", episodes: 25, note: 9, malName: "Shingeki no Kyojin" },
       { label: "2ª temporada", episodes: 12, note: 8, malName: "Shingeki no Kyojin Season 2" },
@@ -359,6 +364,7 @@ const rawAnimeData = [
     rewatchs: [
       { season: 'S1-S2', name: '1 TIME' },
     ],
+		synopsis: "Após ingressar na Universidade de Izu, Iori Kitahara se muda para a loja de mergulho de seu tio, esperando começar uma nova vida repleta de aventuras. No entanto, ele acaba se envolvendo com um excêntrico grupo de universitários que transforma seu cotidiano em uma sequência de festas, competições absurdas e situações hilárias. Entre amizades e descobertas, Iori tenta aproveitar ao máximo sua vida universitária.",
     mal: [
       { label: "1ª temporada", episodes: 12, note: 8, malName: "Grand Blue" },
       { label: "2ª temporada", episodes: 12, note: 8, malName: "Grand Blue Season 2" },
@@ -376,6 +382,7 @@ const rawAnimeData = [
       { season: 'S1-S3', name: '2 TIMES' },
       { season: 'S4', name: '1 TIME' },
     ],
+		synopsis: "Kiyotaka Ayanokoji ingressa na prestigiada Escola Metropolitana de Ensino Avançado, uma instituição onde os alunos são divididos em classes de acordo com seu desempenho e competem por privilégios e reconhecimento. Ao lado de seus colegas, ele precisa enfrentar desafios acadêmicos e sociais em um sistema repleto de estratégias, manipulações e disputas psicológicas.",
     mal: [
       { label: "1ª temporada", episodes: 12, note: 8, malName: "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e" },
       { label: "2ª temporada", episodes: 13, note: 8, malName: "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 2nd Season" },
@@ -393,6 +400,7 @@ const rawAnimeData = [
     rewatchs: [
       { season: 'S1-S5', name: '1 TIME' },
     ],
+		synopsis: "Em um mundo onde a maioria da população nasce com habilidades especiais conhecidas como Individualidades, Izuku Midoriya sonha em se tornar um herói, apesar de ter nascido sem nenhum poder. Sua vida muda ao conhecer All Might, o maior herói do mundo, que lhe oferece a chance de herdar sua habilidade. Agora, Izuku ingressa na renomada Academia U.A., onde precisará superar seus limites e enfrentar ameaças que colocam toda a sociedade em risco.",
     mal: [
       { label: "1ª temporada", episodes: 13, note: 7, malName: "Boku no Hero Academia" },
       { label: "2ª temporada", episodes: 25, note: 8, malName: "Boku no Hero Academia 2nd Season" },
@@ -419,6 +427,7 @@ const rawAnimeData = [
     studio: "Science SARU",
     airedSeason: "2024-2027",
     rewatch: "Not Yet",
+		synopsis: "Momo Ayase acredita em fantasmas, mas não em alienígenas, enquanto seu colega Ken Takakura acredita em extraterrestres, mas duvida da existência de espíritos. Para provar quem está certo, os dois acabam se envolvendo em encontros sobrenaturais que despertam habilidades inesperadas. Agora, juntos, precisam enfrentar criaturas bizarras, alienígenas e fenômenos inexplicáveis, enquanto desenvolvem uma amizade cheia de confusões.",
     mal: [
       { label: "1ª temporada", episodes: 12, note: 8, malName: "Dandadan" },
       { label: "2ª temporada", episodes: 12, note: 9, malName: "Dandadan 2nd Season" },
@@ -432,6 +441,7 @@ const rawAnimeData = [
     studio: "8-Bit",
     airedSeason: "2018-2027",
     rewatch: "No",
+		synopsis: "Após ser assassinado em seu mundo, Satoru Mikami renasce em uma realidade de fantasia como um slime chamado Rimuru Tempest. Dotado de habilidades especiais, ele começa a explorar esse novo mundo e acaba formando alianças com diversas criaturas. Determinado a construir uma nação onde diferentes raças possam viver em harmonia, Rimuru embarca em uma jornada repleta de aventuras, batalhas e desafios políticos.",
     mal: [
       { label: "1ª temporada", episodes: 24, note: 7, malName: "Tensei Shitara Slime Datta Ken" },
       { label: "2ª temporada I", episodes: 12, note: 7, malName: "Tensei Shitara Slime Datta Ken 2nd Season" },
@@ -454,6 +464,7 @@ const rawAnimeData = [
     rewatchs: [
       { season: 'S1', name: '1 TIME' },
     ],
+		synopsis: "Gabimaru, um habilidoso ninja condenado à morte, recebe a chance de conquistar sua liberdade ao participar de uma perigosa expedição em busca do elixir da imortalidade. Ao lado de outros condenados e seus executores, ele parte para uma ilha misteriosa repleta de criaturas sobrenaturais e perigos desconhecidos. Em meio a uma luta pela sobrevivência, Gabimaru precisa enfrentar seus próprios limites para reencontrar a pessoa que ama.",
     mal: [
       { label: "1ª temporada", episodes: 13, note: 8, malName: "Jigokuraku" },
       { label: "2ª temporada", episodes: 12, note: 8, malName: "Jigokuraku 2nd Season" },

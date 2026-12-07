@@ -210,7 +210,10 @@ if ('scrollRestoration' in history) {
 
         // Recomeça do zero: mostra tudo antes de medir, senão a medição
         // herdaria o corte da rodada anterior.
-        allRows.forEach(row => row.classList.remove('studio-row-hidden'));
+        allRows.forEach(row => {
+          row.classList.remove('studio-row-hidden', 'studio-row-truncated');
+          row.style.removeProperty('max-width');
+        });
         // Mede o overflow natural sem o indicador "+N" ocupando espaço.
         studioItem?.classList.remove('has-hidden-studio-rows');
         delete list.dataset.moreLabel;
@@ -237,7 +240,19 @@ if ('scrollRestoration' in history) {
           allRows.forEach((row, idx) => {
             if (row.getBoundingClientRect().right <= availableRight) lastVisibleIndex = idx;
           });
-          if (lastVisibleIndex === -1) lastVisibleIndex = 0;
+          if (lastVisibleIndex === -1) {
+            lastVisibleIndex = 0;
+            // Nem o primeiro estúdio cabe inteiro (célula estreita, como no
+            // layout alternativo): ele fica visível, mas o nome é cortado com
+            // reticências no espaço que sobra antes do "+N", em vez de vazar
+            // pra fora da célula e passar por baixo do indicador.
+            const first = allRows[0];
+            if (first) {
+              const maxW = Math.max(24, Math.floor(availableRight - first.getBoundingClientRect().left));
+              first.classList.add('studio-row-truncated');
+              first.style.maxWidth = `${maxW}px`;
+            }
+          }
           allRows.forEach((row, idx) => {
             row.classList.toggle('studio-row-hidden', idx > lastVisibleIndex);
           });
@@ -365,7 +380,7 @@ if ('scrollRestoration' in history) {
       newPosterStyleBtn.setAttribute('aria-pressed', 'false');
       newPosterStyleBtn.setAttribute('aria-hidden', 'true');
       newPosterStyleBtn.tabIndex = -1;
-      newPosterStyleBtn.dataset.tooltip = 'Alternate Poster Layout';
+      newPosterStyleBtn.dataset.tooltip = 'Alternate Poster Layout  (A)';
       newPosterStyleBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.8"></rect><path d="M3 10h18M9 10v10"></path><path d="M13 14h5M13 17h5"></path></svg>';
       (searchBtn && searchBtn.parentNode ? searchBtn.parentNode : lightbox)
         .insertBefore(newPosterStyleBtn, searchBtn || null);
@@ -574,7 +589,7 @@ if ('scrollRestoration' in history) {
         newPosterStyleView.setAttribute('aria-hidden', newPosterStyleActive ? 'false' : 'true');
         newPosterStyleBtn.classList.remove('is-active');
         newPosterStyleBtn.setAttribute('aria-pressed', newPosterStyleActive ? 'true' : 'false');
-        newPosterStyleBtn.dataset.tooltip = newPosterStyleActive ? 'Original Poster Layout' : 'Alternate Poster Layout';
+        newPosterStyleBtn.dataset.tooltip = newPosterStyleActive ? 'Original Poster Layout  (A)' : 'Alternate Poster Layout  (A)';
         if (newPosterStyleActive) {
           renderNewPosterMeta();
           renderNewPosterTabContent(newPosterActiveTab);
@@ -675,10 +690,53 @@ if ('scrollRestoration' in history) {
         metaPanel.appendChild(clone);
         newPosterMeta.appendChild(metaPanel);
         bindMetaExpand(clone, refreshNewPosterMeta);
-        clone.querySelectorAll('.rank-meta-studio-list').forEach(list => {
-          newPosterMetaResizeObserver?.observe(list);
-          requestAnimationFrame(() => updateStudioSeparators(list));
-        });
+        const lists = Array.from(clone.querySelectorAll('.rank-meta-studio-list'));
+        lists.forEach(list => newPosterMetaResizeObserver?.observe(list));
+        // Studio ou Rewatch grande demais pra 1/3 da largura: esse item passa a
+        // ocupar a linha inteira e os outros dividem a linha que sobrar
+        // (metade cada). Ex.: Studio grande → Studio | Year+Rewatch;
+        // Rewatch grande → Studio+Year | Rewatch.
+        const metaItems = Array.from(clone.children).filter(el => el.classList.contains('rank-meta-item'));
+        const WIDE_ITEM_CLASSES = ['new-meta-item-wide', 'new-meta-item-span', 'new-meta-item-left', 'new-meta-item-below'];
+        const measureNewPosterMeta = () => {
+          if (!clone.isConnected) return;
+          clone.classList.remove('new-meta-studio-wide');
+          clone.style.removeProperty('grid-template-rows');
+          metaItems.forEach(el => el.classList.remove(...WIDE_ITEM_CLASSES));
+          lists.forEach(list => updateStudioSeparators(list));
+          const wideItems = metaItems.filter(el => el.querySelector('.studio-row-truncated'));
+          if (!wideItems.length) return;
+
+          clone.classList.add('new-meta-studio-wide');
+          let rows = 0;
+          let pending = null;
+          const closeRow = () => { rows++; };
+          metaItems.forEach(el => {
+            if (wideItems.includes(el)) {
+              if (pending) { pending.classList.add('new-meta-item-span'); closeRow(); pending = null; }
+              el.classList.add('new-meta-item-wide');
+              if (rows > 0) el.classList.add('new-meta-item-below');
+              closeRow();
+            } else if (pending) {
+              pending.classList.add('new-meta-item-left');
+              if (rows > 0) el.classList.add('new-meta-item-below');
+              closeRow();
+              pending = null;
+            } else {
+              pending = el;
+              if (rows > 0) el.classList.add('new-meta-item-below');
+            }
+          });
+          if (pending) { pending.classList.add('new-meta-item-span'); closeRow(); }
+          // Linhas explícitas: ao abrir um item (que sai do fluxo e cobre o
+          // bloco inteiro), o bloco mantém a altura de todas as linhas.
+          clone.style.gridTemplateRows = `repeat(${rows}, minmax(68px, auto))`;
+          lists.forEach(list => updateStudioSeparators(list));
+        };
+        // Com o layout alternativo visível, mede já (antes de pintar), pra não
+        // aparecer primeiro em 3 colunas e depois pular.
+        if (newPosterStyleActive && newPosterMeta.offsetParent) measureNewPosterMeta();
+        else requestAnimationFrame(measureNewPosterMeta);
       }
 
       // Notas do MAL e outros campos chegam depois (assíncrono) no meta
@@ -733,6 +791,88 @@ if ('scrollRestoration' in history) {
         if (newPosterStyleActive) renderNewPosterTabContent(newPosterActiveTab);
       }
 
+      // ── Assets do layout alternativo prontos de antemão ──
+      // Carrega, processa (upscale do fundo / recorte do logo) e decodifica as
+      // duas artes fora da tela. Quando o anime já está pronto, a troca/abertura
+      // acontece no mesmo frame, sem esconder o conteúdo (sem "piscar").
+      const newPosterReady = new Map();      // itemId -> { paths, bgSrc, logoSrc }
+      const newPosterPreparing = new Map();  // itemId -> Promise
+      const newPosterDecodedHold = new Map(); // mantém as imagens decodificadas vivas
+      const NEW_POSTER_DECODED_HOLD_MAX = 8;
+      function prepareNewPosterAssets(itemId) {
+        if (!itemId) return Promise.resolve(null);
+        if (newPosterReady.has(itemId)) return Promise.resolve(newPosterReady.get(itemId));
+        if (newPosterPreparing.has(itemId)) return newPosterPreparing.get(itemId);
+        const base = 'assets/images/myranks-images/new-posterlightbox';
+        const paths = {
+          background: `${base}/background/${itemId}.webp`,
+          logo: `${base}/anime-logo/${itemId}.webp`
+        };
+        const decodeSrc = src => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = src;
+          return (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => im);
+        };
+        const promise = Promise.all([
+          loadNewPosterStyleImage(paths.background),
+          loadNewPosterStyleImage(paths.logo)
+        ]).then(([backgroundLoaded, logoLoaded]) => {
+          if (!backgroundLoaded || !logoLoaded) return null;
+          return Promise.all([
+            getNewPosterBackgroundSrc(paths.background),
+            getNewPosterLogoSrc(paths.logo)
+          ]).then(([bgSrc, logoSrc]) => Promise.all([decodeSrc(bgSrc), decodeSrc(logoSrc)]).then(imgs => {
+            const ready = { paths, bgSrc, logoSrc };
+            newPosterReady.set(itemId, ready);
+            newPosterDecodedHold.delete(itemId);
+            newPosterDecodedHold.set(itemId, imgs);
+            while (newPosterDecodedHold.size > NEW_POSTER_DECODED_HOLD_MAX) {
+              newPosterDecodedHold.delete(newPosterDecodedHold.keys().next().value);
+            }
+            return ready;
+          }));
+        }).catch(() => null);
+        newPosterPreparing.set(itemId, promise);
+        promise.then(() => newPosterPreparing.delete(itemId));
+        return promise;
+      }
+
+      const scheduleIdle = fn => (typeof requestIdleCallback === 'function'
+        ? requestIdleCallback(fn, { timeout: 600 })
+        : setTimeout(fn, 60));
+
+      function prewarmNewPosterAssets(ids) {
+        if (!newPosterStyleWanted || !window.matchMedia('(min-width: 761px)').matches) return;
+        ids.forEach(id => {
+          const cleanId = id ? String(id).trim() : '';
+          if (!cleanId || newPosterReady.has(cleanId) || newPosterPreparing.has(cleanId)) return;
+          if (newPosterAssetsKnownMissing(cleanId)) return;
+          scheduleIdle(() => prepareNewPosterAssets(cleanId));
+        });
+      }
+
+      // Passar o mouse num card já prepara o layout alternativo dele.
+      document.addEventListener('pointerover', event => {
+        if (event.pointerType === 'touch') return;
+        const card = event.target.closest && event.target.closest('.anime-item');
+        if (card && card.id) prewarmNewPosterAssets([card.id]);
+      }, { passive: true });
+
+      // Com o lightbox aberto, prepara o anterior e o próximo da navegação.
+      function prewarmNewPosterNeighbors(item) {
+        scheduleIdle(() => {
+          try {
+            const items = typeof getVisibleItems === 'function' ? getVisibleItems() : [];
+            const idx = items.indexOf(item);
+            if (idx === -1 || !items.length) return;
+            const n = items.length;
+            prewarmNewPosterAssets([items[(idx + 1) % n], items[(idx - 1 + n) % n]]
+              .filter(Boolean).map(el => el.id));
+          } catch (_) {}
+        });
+      }
+
       function updateNewPosterStyleAvailability(item) {
         const token = ++newPosterAssetToken;
         const itemId = item && item.id ? String(item.id).trim() : '';
@@ -745,62 +885,87 @@ if ('scrollRestoration' in history) {
         };
         // Durante a troca de um alternativo para outro, o botão não pisca.
         if (!newPosterStyleView.classList.contains('is-switching')) hideStyleBtn();
+
+        if (isDesktop && itemId) prewarmNewPosterNeighbors(item);
+
+        const applyReadyAssets = ready => {
+          newPosterAssetPaths = ready.paths;
+          if (newPosterBackgroundImg.getAttribute('src') !== ready.bgSrc) newPosterBackgroundImg.src = ready.bgSrc;
+          if (newPosterBlurImg.getAttribute('src') !== ready.bgSrc) newPosterBlurImg.src = ready.bgSrc;
+          if (newPosterLogoImg.getAttribute('src') !== ready.logoSrc) newPosterLogoImg.src = ready.logoSrc;
+          newPosterLogoImg.alt = item.querySelector('.title-anime')?.textContent || itemId;
+        };
+        const revealReady = () => {
+          newPosterStyleBtn.classList.add('visible');
+          newPosterStyleBtn.setAttribute('aria-hidden', 'false');
+          newPosterStyleBtn.tabIndex = 0;
+          setNewPosterStyleActive(newPosterStyleWanted, true);
+          lightbox.classList.remove('new-posterlightbox-pending');
+          syncNewPosterStyleContent();
+          finishSwitch();
+          schedulePositionJpNameBtn();
+        };
+
+        // Caminho rápido: artes já processadas e decodificadas. Tudo acontece
+        // neste mesmo frame, então nem o estado "escondido" chega a ser pintado.
+        const readyNow = isDesktop && itemId ? newPosterReady.get(itemId) : null;
+        if (readyNow) {
+          applyReadyAssets(readyNow);
+          if (newPosterBackgroundImg.complete && newPosterLogoImg.complete) {
+            lightbox.classList.remove('new-posterlightbox-pending');
+            revealReady();
+            return;
+          }
+        }
+
+        // Se a preferência é o layout alternativo, esconde o normal já aqui, antes
+        // dos assets carregarem — evita ver o layout normal piscando enquanto espera
+        // decodificar (fica a tela escura do lightbox até o alternativo estar pronto).
+        lightbox.classList.toggle('new-posterlightbox-pending', !!(newPosterStyleWanted && isDesktop && itemId));
+
         if (!isDesktop || !itemId) {
           newPosterAssetPaths = null;
           finishSwitch();
           hideStyleBtn();
+          lightbox.classList.remove('new-posterlightbox-pending');
           // Não apaga a preferência: outro anime pode ter os assets do layout.
           setNewPosterStyleActive(false, true);
           return;
         }
 
-        const base = 'assets/images/myranks-images/new-posterlightbox';
-        const paths = {
-          background: `${base}/background/${itemId}.webp`,
-          logo: `${base}/anime-logo/${itemId}.webp`
-        };
-        Promise.all([
-          loadNewPosterStyleImage(paths.background),
-          loadNewPosterStyleImage(paths.logo)
-        ]).then(([backgroundLoaded, logoLoaded]) => {
+        prepareNewPosterAssets(itemId).then(ready => {
           if (token !== newPosterAssetToken) return;
           if (currentItem !== item) { finishSwitch(); return; }
-          if (!backgroundLoaded || !logoLoaded) {
+          if (!ready) {
             newPosterAssetPaths = null;
             finishSwitch();
             hideStyleBtn();
+            lightbox.classList.remove('new-posterlightbox-pending');
             // Mantém a escolha guardada para o próximo anime compatível.
             setNewPosterStyleActive(false, true);
             schedulePositionJpNameBtn();
             return;
           }
-          // Background em 1920x1080 (upscale só se a imagem for menor) e
-          // logo sem margem transparente (tamanho visual igual para todos).
-          Promise.all([
-            getNewPosterBackgroundSrc(paths.background),
-            getNewPosterLogoSrc(paths.logo)
-          ]).then(([bgSrc, logoSrc]) => {
+          applyReadyAssets(ready);
+          // Espera as imagens serem decodificadas antes de mostrar o layout,
+          // evitando ver o fundo/logo do anime anterior por um instante.
+          const decodeImg = el => (el && el.decode ? el.decode().catch(() => {}) : Promise.resolve());
+          Promise.all([decodeImg(newPosterBackgroundImg), decodeImg(newPosterLogoImg)]).then(() => {
             if (token !== newPosterAssetToken) return;
             if (currentItem !== item) { finishSwitch(); return; }
-            newPosterAssetPaths = paths;
-            newPosterBackgroundImg.src = bgSrc;
-            newPosterBlurImg.src = bgSrc;
-            newPosterLogoImg.src = logoSrc;
-            newPosterLogoImg.alt = item.querySelector('.title-anime')?.textContent || itemId;
-            // Espera as imagens serem decodificadas antes de mostrar o layout,
-            // evitando ver o fundo/logo do anime anterior por um instante.
-            const decodeImg = el => (el && el.decode ? el.decode().catch(() => {}) : Promise.resolve());
-            Promise.all([decodeImg(newPosterBackgroundImg), decodeImg(newPosterLogoImg)]).then(() => {
-              if (token !== newPosterAssetToken) return;
-              if (currentItem !== item) { finishSwitch(); return; }
-              newPosterStyleBtn.classList.add('visible');
-              newPosterStyleBtn.setAttribute('aria-hidden', 'false');
-              newPosterStyleBtn.tabIndex = 0;
-              setNewPosterStyleActive(newPosterStyleWanted, true);
-              syncNewPosterStyleContent();
-              finishSwitch();
-              schedulePositionJpNameBtn();
-            });
+            const wasSwitching = newPosterStyleView.classList.contains('is-switching');
+            revealReady();
+            // Só quando precisou esperar: entra com um fade curto em vez de
+            // aparecer de uma vez. Abrindo: surge sobre o fundo borrado do
+            // lightbox. Trocando de anime: o conteúdo novo surge sobre o escuro.
+            if (newPosterStyleActive) {
+              const host = wasSwitching ? newPosterStyleView : lightbox;
+              const cls = wasSwitching ? 'is-revealing' : 'new-posterlightbox-revealing';
+              host.classList.remove(cls);
+              void host.offsetWidth;
+              host.classList.add(cls);
+              setTimeout(() => host.classList.remove(cls), 260);
+            }
           });
         });
       }
@@ -819,6 +984,22 @@ if ('scrollRestoration' in history) {
         }
         setNewPosterStyleActive(activate);
       });
+
+      // Atalho "A": alterna entre o layout original e o alternativo (mesma
+      // ação do botão). Só age com o lightbox aberto e com o botão disponível
+      // (desktop, anime com background + logo carregados).
+      document.addEventListener('keydown', function(e) {
+        if (e.key !== 'a' && e.key !== 'A') return;
+        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+        if (!lightbox.classList.contains('open')) return;
+        const t = e.target;
+        const tag = (t && t.tagName) || '';
+        if (t && (t.isContentEditable || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) return;
+        if (!newPosterAssetPaths || !newPosterStyleBtn.classList.contains('visible')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        newPosterStyleBtn.click();
+      }, true);
 
       newPosterTabs.forEach(btn => btn.addEventListener('click', event => {
         event.preventDefault();
