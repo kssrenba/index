@@ -1480,18 +1480,6 @@ const rawAnimeData = [
 const rawWatchingData = [
   // Non-Seasonal Anime
   {
-    id: "more-than-married-couple",
-    img: "assets/images/watchingnow-images/watchingnow/more-than-married-couple.webp",
-    title: "More than a Married Couple, but Not Lovers",
-    info: "(rw) 12 episódios",
-    airedSeason: "2024",
-    rewatchs: [
-      { season: 'S1', name: '1 TIME' },
-    ],
-    seasons: [12],
-
-  },
-  {
     id: "roshidere",
     img: "assets/images/watchingnow-images/watchingnow/roshidere.webp",
     title: "Alya Sometimes Hides Her Feelings in Russian",
@@ -1539,30 +1527,7 @@ const rawWatchingData = [
       eps: ["1-2", "50", "57", "75", "106", "114", "124-125", "135", "137", "150", "155", "164", "166", "171", "173-174", "176", "185", "189", "209", "252"],
     },
   },
-  {
-    id: "log-horizon",
-    img: "assets/images/watchingnow-images/watchingnow/log-horizon.webp",
-    title: "Log Horizon",
-    info: "3 temporadas: 62 episódios",
-    studios: [
-      { season: "S1", name: "Satelight" },
-      { season: "S2-S3", name: "Studio Deen" },
-    ],
-    airedSeason: "2013-2021",
 
-    season: null,
-    seasons: [25,25,12],
-  
-    mal: [
-      { label: "1ª temporada", episodes: 25, malName: "Log Horizon", unwatched: true },
-      { label: "2ª temporada", episodes: 25, malName: "Log Horizon 2nd Season", unwatched: true },
-      { label: "3ª temporada", episodes: 12, malName: "Log Horizon: Entaku Houkai", unwatched: true },
-    ],
-    
-    url: "https://www.anime-planet.com/anime/log-horizon",
-    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GRVNMG93Y/log-horizon",
-    malUrl: "https://myanimelist.net/anime/17265/Log_Horizon",
-  },
   // Fall 2026
   {
     id: "blue-box",
@@ -1649,14 +1614,33 @@ const rawWatchingData = [
 
   // Summer 2026
   {
+    id: "exiled-heavy-knight",
+    img: "assets/images/watchingnow-images/watchingnow/exiled-heavy-knight.webp",
+    title: "The Exiled Heavy Knight Knows How to Game the System",
+    info: "26 episódios",
+    studio: "GoHands",
+    airedSeason: "2026",
+
+    season: "summer-2026",
+    seasons: [26],
+
+    url: "https://www.anime-planet.com/anime/the-exiled-heavy-knight-knows-how-to-game-the-system",
+    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GT00378018/the-exiled-heavy-knight-knows-how-to-game-the-system",
+    malUrl: "https://myanimelist.net/anime/59741/Tsuihou_sareta_Tensei_Juukishi_wa_Game_Chishiki_de_Musou_suru",
+    
+    mal: [{ label: "1 temporada", episodes: 26, malName: "Tsuihou sareta Tensei Juukishi wa Game Chishiki de Musou suru", unwatched: true }],
+  },
+  {
     id: "smoking",
     img: "assets/images/watchingnow-images/watchingnow/smoking.webp",
     title: "Smoking Behind the Supermarket with You",
     info: "12 episódios",
-    season: "summer-2026",
     studio: "Asahi Production",
     airedSeason: "2026",
+
+    season: "summer-2026",
     seasons: [12],
+
     url: "https://www.anime-planet.com/anime/smoking-behind-the-supermarket-with-you",
     crunchyroll: "https://www.crunchyroll.com/pt-br/series/GT00378116/smoking-behind-the-supermarket-with-you",
     malUrl: "https://myanimelist.net/anime/62076/Super_no_Ura_de_Yani_Suu_Futari",
@@ -1666,10 +1650,12 @@ const rawWatchingData = [
     img: "assets/images/watchingnow-images/watchingnow/love-unseen.webp",
     title: "Love Unseen Beneath the Clear Night Sky",
     info: "12 episódios",
-    season: "summer-2026",
     studio: "Makaria",
     airedSeason: "2026",
+
+    season: "summer-2026",
     seasons: [12],
+
     url: "https://www.anime-planet.com/anime/love-unseen-beneath-the-clear-night-sky",
     crunchyroll: "https://www.crunchyroll.com/pt-br/series/GT00378087/love-unseen-beneath-the-clear-night-sky",
     malUrl: "https://myanimelist.net/anime/62936/Toumei_na_Yoru_ni_Kakeru_Kimi_to_Me_ni_Mienai_Koi_wo_Shita",
@@ -1679,8 +1665,10 @@ const rawWatchingData = [
     img: "assets/images/watchingnow-images/watchingnow/the-100-girlfriends.webp",
     title: "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You",
     info: "3ª temporada: 12 episódios",
+
     season: "summer-2026",
     seasons: [12, 12, 12],
+    
     url: "https://www.anime-planet.com/anime/the-100-girlfriends-who-really-really-really-really-really-love-you-season-3",
     crunchyroll: "https://www.crunchyroll.com/pt-br/series/GNVHKN933/the-100-girlfriends-who-really-really-really-really-really-love-you",
     malUrl: "https://myanimelist.net/anime/62811/Kimi_no_Koto_ga_Daidaidaidaidaisuki_na_100-nin_no_Kanojo_3rd_Season",
@@ -2136,6 +2124,30 @@ const rawPlanToWatchData = [
       { label: "2ª temporada II: DBZ Kai", episodes: 61, malName: "Dragon Ball Kai (2014): The Final Chapters", unwatched: true },
       { label: "3ª temporada: DBS Beerus", episodes: "", malName: "Dragon Ball Super: Beerus", unwatched: true },
     ],
+  },
+  {
+    id: "log-horizon",
+    img: "assets/images/plantowatch-images/plantowatch/log-horizon.webp",
+    title: "Log Horizon",
+    info: "3 temporadas: 62 episódios",
+    studios: [
+      { season: "S1", name: "Satelight" },
+      { season: "S2-S3", name: "Studio Deen" },
+    ],
+    airedSeason: "2013-2021",
+
+    // season: null,
+    // seasons: [25,25,12],
+  
+    mal: [
+      { label: "1ª temporada", episodes: 25, malName: "Log Horizon", unwatched: true },
+      { label: "2ª temporada", episodes: 25, malName: "Log Horizon 2nd Season", unwatched: true },
+      { label: "3ª temporada", episodes: 12, malName: "Log Horizon: Entaku Houkai", unwatched: true },
+    ],
+    
+    url: "https://www.anime-planet.com/anime/log-horizon",
+    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GRVNMG93Y/log-horizon",
+    malUrl: "https://myanimelist.net/anime/17265/Log_Horizon",
   },
   {
     id: "jojo",
@@ -3070,18 +3082,6 @@ const rawPlanToWatchData = [
     crunchyroll: "https://www.crunchyroll.com/pt-br/series/GT00371881/though-i-am-an-inept-villainess",
     malUrl: "https://myanimelist.net/anime/61240/Futsutsuka_na_Akujo_dewa_Gozaimasu_ga__Suuguu_Chouso_Torikae_Den",
     mal: [{ label: "1 temporada", episodes: 11, malName: "Futsutsuka na Akujo dewa Gozaimasu ga: Suuguu Chouso Torikae Den", unwatched: true }],
-  },
-  {
-    id: "exiled-heavy-knight",
-    img: "assets/images/plantowatch-images/plantowatch/exiled-heavy-knight.webp",
-    title: "The Exiled Heavy Knight Knows How to Game the System",
-    info: "26 episódios",
-    studio: "GoHands",
-    airedSeason: "2026",
-    url: "https://www.anime-planet.com/anime/the-exiled-heavy-knight-knows-how-to-game-the-system",
-    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GT00378018/the-exiled-heavy-knight-knows-how-to-game-the-system",
-    malUrl: "https://myanimelist.net/anime/59741/Tsuihou_sareta_Tensei_Juukishi_wa_Game_Chishiki_de_Musou_suru",
-    mal: [{ label: "1 temporada", episodes: 26, malName: "Tsuihou sareta Tensei Juukishi wa Game Chishiki de Musou suru", unwatched: true }],
   },
   {
     id: "tomb-raider-king",
