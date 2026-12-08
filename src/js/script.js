@@ -394,8 +394,10 @@ if ('scrollRestoration' in history) {
         <div class="new-posterlightbox-shade"></div>
         <div class="new-posterlightbox-main">
           <div class="new-posterlightbox-intro">
+            <div class="new-posterlightbox-position" aria-label="Posição no ranking"></div>
             <img class="new-posterlightbox-logo" alt="" decoding="async">
             <div class="new-posterlightbox-info"></div>
+            <div class="new-posterlightbox-tags" aria-label="Formato, classificação e gêneros"></div>
             <div class="new-posterlightbox-synopsis"></div>
             <div class="new-posterlightbox-meta"></div>
             <div class="new-posterlightbox-ranks"></div>
@@ -411,7 +413,9 @@ if ('scrollRestoration' in history) {
       const newPosterBlurImg = newPosterStyleView.querySelector('.new-posterlightbox-blur-img');
       const newPosterLogoImg = newPosterStyleView.querySelector('.new-posterlightbox-logo');
       const newPosterInfo = newPosterStyleView.querySelector('.new-posterlightbox-info');
+      const newPosterPosition = newPosterStyleView.querySelector('.new-posterlightbox-position');
       const newPosterSynopsis = newPosterStyleView.querySelector('.new-posterlightbox-synopsis');
+      const newPosterTags = newPosterStyleView.querySelector('.new-posterlightbox-tags');
       const newPosterMeta = newPosterStyleView.querySelector('.new-posterlightbox-meta');
       const newPosterRanks = newPosterStyleView.querySelector('.new-posterlightbox-ranks');
       const newPosterTabPanel = newPosterStyleView.querySelector('.new-posterlightbox-tab-panel');
@@ -609,6 +613,39 @@ if ('scrollRestoration' in history) {
         return clone;
       }
 
+      // Modo largo do MyAnimeList: as linhas ficam em 2 colunas, divididas em
+      // "seções" (cada título de bloco, como "MHA MOVIES", abre uma seção e fica
+      // junto das linhas que vêm depois dele).
+      function enableNewPosterMalWide(details, malCol, malRows) {
+        details.classList.add('is-mal-wide');
+        const rowsEl = malCol.querySelector('.rank-mal-rows');
+        if (!rowsEl) return;
+        // Título de bloco que ficou no fim de um grupo alinhado sobe um nível,
+        // para abrir a seção seguinte em vez de ficar preso à anterior.
+        rowsEl.querySelectorAll(':scope > .rank-mal-align-group').forEach(group => {
+          const last = group.lastElementChild;
+          if (last && last.classList.contains('rank-mal-row-break') && last.querySelector('.rank-mal-spacer')) {
+            group.after(last);
+          }
+        });
+        const sections = [];
+        let current = null;
+        Array.from(rowsEl.children).forEach(child => {
+          const isHeader = child.classList.contains('rank-mal-row-break') && !!child.querySelector('.rank-mal-spacer');
+          if (!current || isHeader) {
+            current = document.createElement('div');
+            current.className = 'rank-mal-col-section';
+            sections.push(current);
+          }
+          current.appendChild(child);
+        });
+        rowsEl.replaceChildren(...sections);
+        // Quase tudo numa seção só (ex.: só temporadas): deixa quebrar entre as colunas.
+        const biggest = sections.reduce((max, section) => Math.max(max,
+          section.querySelectorAll('.rank-mal-row:not(.rank-mal-realname-row)').length), 0);
+        details.classList.toggle('is-mal-split-groups', biggest > malRows * 0.75);
+      }
+
       function renderNewPosterTabContent(tab = newPosterActiveTab, scrollToPanel = false) {
         if (!newPosterTabPanel) return;
         newPosterActiveTab = tab;
@@ -625,21 +662,106 @@ if ('scrollRestoration' in history) {
         // na da direita, lado a lado.
         const details = document.createElement('div');
         details.className = 'new-posterlightbox-details';
+
+        // O SFX ganha uma caixa própria, no mesmo padrão visual do MAL e de
+        // True Characters. O botão original é reaproveitado para preservar
+        // o áudio, o progresso e os controles entre as trocas de layout.
+        // Só cria a caixa quando o anime atual realmente possui um SFX.
+        // A checagem usa o item ativo, não apenas a existência do botão global.
+        const sfxPanel = soundBtn && itemHasPosterSound(currentItem)
+          ? document.createElement('section')
+          : null;
+        if (sfxPanel) {
+          sfxPanel.className = 'new-posterlightbox-sfx-panel';
+          sfxPanel.setAttribute('aria-label', 'Sound Effect');
+          const sfxLabel = document.createElement('div');
+          sfxLabel.className = 'new-posterlightbox-sfx-label';
+          sfxLabel.textContent = 'SOUND EFFECT';
+          sfxPanel.appendChild(sfxLabel);
+          sfxPanel.appendChild(soundBtn);
+        }
+
         [
           ['mal', lightboxMal],
           ['characters', lightboxCharacters]
         ].forEach(([key, source]) => {
           const clone = cloneForNewPosterPanel(source);
-          if (!clone) return;
+          // Mesmo sem personagens cadastrados, a coluna pode existir para
+          // exibir o painel SFX do anime.
+          if (!clone && !(key === 'characters' && sfxPanel)) return;
           const col = document.createElement('div');
           col.className = `new-posterlightbox-details-col new-posterlightbox-details-col--${key}`;
-          col.appendChild(clone);
-          // No layout alternativo, o player SFX acompanha a coluna de True Characters.
-          if (key === 'characters' && soundBtn) col.appendChild(soundBtn);
+          if (clone) col.appendChild(clone);
+          // O painel SFX fica abaixo da caixa de True Characters.
+          if (key === 'characters' && sfxPanel) col.appendChild(sfxPanel);
           details.appendChild(col);
         });
+        // Colunas do "Detalhes". O MyAnimeList entra primeiro no layout normal
+        // (1 coluna) e é medido: se ficar bem mais alto que a coluna da direita
+        // (True Characters + SFX) — o que deixaria um vazio grande ali —, passa
+        // para o modo largo (linhas em 2 colunas). Senão, fica como está, e a
+        // coluna da direita acompanha a rolagem (sticky) quando cabe na tela.
+        const malCol = details.querySelector('.new-posterlightbox-details-col--mal');
+        const charsCol = details.querySelector('.new-posterlightbox-details-col--characters');
+
         if (details.children.length) {
           newPosterTabPanel.appendChild(details);
+          if (malCol && details.isConnected) {
+            const charsBox = charsCol ? charsCol.querySelector('.poster-lightbox-characters') : null;
+            const threeCols = window.matchMedia('(min-width: 1680px)').matches;
+            const malH = malCol.offsetHeight; // força o layout para medir
+            const boxH = charsBox ? charsBox.offsetHeight : 0;
+            const sfxPanel = charsCol ? charsCol.querySelector('.new-posterlightbox-sfx-panel') : null;
+            const sfxPanelStyle = sfxPanel ? getComputedStyle(sfxPanel) : null;
+            const sfxPanelSpace = sfxPanel
+              ? sfxPanel.offsetHeight
+                + (parseFloat(sfxPanelStyle.marginTop) || 0)
+                + (parseFloat(sfxPanelStyle.marginBottom) || 0)
+              : 0;
+            // Com 2 colunas o painel SFX empilha abaixo de True Characters;
+            // com 3 colunas ele ocupa sua própria coluna.
+            const rightH = boxH + (!threeCols ? sfxPanelSpace : 0);
+            const malRows = malCol.querySelectorAll('.rank-mal-row:not(.rank-mal-realname-row)').length;
+            const malBox = malCol.querySelector('.rank-mal');
+            let wide = false;
+
+            // Mantém a mesma tolerância usada originalmente entre MAL e True
+            // Characters: até 80px de diferença ou até 20% da maior caixa.
+            const areBoxHeightsSimilar = (a, b) => {
+              const tall = Math.max(a, b);
+              const diff = Math.abs(a - b);
+              return tall > 0 && diff > 0 && (diff <= 80 || diff / tall <= 0.2);
+            };
+            const matchBoxHeights = boxes => {
+              const validBoxes = boxes.filter(Boolean);
+              if (validBoxes.length < 2) return;
+              const targetHeight = Math.max(...validBoxes.map(box => box.offsetHeight));
+              validBoxes.forEach(box => {
+                box.style.boxSizing = 'border-box';
+                box.style.minHeight = targetHeight + 'px';
+              });
+            };
+
+            if (malH > 0) {
+              wide = malRows >= 8 && malH > Math.max(rightH + 160, window.innerHeight * 0.5);
+              if (wide) {
+                enableNewPosterMalWide(details, malCol, malRows);
+              } else {
+                // MAL e True Characters continuam se adaptando entre si quando
+                // suas alturas são próximas, como já acontecia antes.
+                if (malBox && charsBox) {
+                  const malBoxH = malBox.offsetHeight;
+                  const charsBoxH = charsBox.offsetHeight;
+                  if (areBoxHeightsSimilar(malBoxH, charsBoxH)) {
+                    matchBoxHeights([malBox, charsBox]);
+                  }
+                }
+                const fits = rightH <= window.innerHeight - 48;
+                details.classList.toggle('is-sticky-cols', !!charsBox && fits && malH > rightH + 40);
+              }
+            }
+
+          }
         } else {
           const empty = document.createElement('div');
           empty.className = 'new-posterlightbox-empty';
@@ -761,6 +883,19 @@ if ('scrollRestoration' in history) {
         if (!newPosterStyleView || !currentItem) return;
         if (newPosterInfo) newPosterInfo.innerHTML = lightboxInfo ? lightboxInfo.innerHTML : '';
 
+        // Posição do anime (#01, #02... ou 01, 02... nas listas sem "#"), copiada
+        // do número do posterlightbox normal. Sem posição (só o rótulo da
+        // categoria), fica escondido.
+        if (newPosterPosition) {
+          const hasPosition = !!(lightboxHeroRank && lightboxHeroRank.textContent.trim()
+            && !lightboxHeroRank.querySelector('.poster-lightbox-hero-rank-label'));
+          newPosterPosition.innerHTML = hasPosition ? lightboxHeroRank.innerHTML : '';
+          newPosterPosition.className = 'new-posterlightbox-position'
+            + (hasPosition && lightboxHeroRank.classList.contains('rank-gold') ? ' rank-gold' : '')
+            + (hasPosition && lightboxHeroRank.classList.contains('rank-silver') ? ' rank-silver' : '')
+            + (hasPosition && lightboxHeroRank.classList.contains('rank-bronze') ? ' rank-bronze' : '');
+        }
+
         // A sinopse é um campo opcional do info.js (rawAnimeData). Ela existe
         // somente na interface alternativa e aparece logo abaixo da linha de info.
         const synopsisEntry = Array.isArray(rawAnimeData)
@@ -770,6 +905,36 @@ if ('scrollRestoration' in history) {
           ? synopsisEntry.synopsis.trim()
           : '';
         if (newPosterSynopsis) newPosterSynopsis.textContent = synopsisText;
+
+        // Formato (TV/Filme/ONA/OVA), classificação indicativa e gêneros: campos
+        // opcionais `format`, `age` e `genres` do mesmo objeto no info.js.
+        if (newPosterTags) {
+          newPosterTags.replaceChildren();
+          const fmt = typeof synopsisEntry?.format === 'string' ? synopsisEntry.format.trim() : '';
+          const age = synopsisEntry?.age != null ? String(synopsisEntry.age).trim().toUpperCase() : '';
+          const genres = Array.isArray(synopsisEntry?.genres)
+            ? synopsisEntry.genres.map(g => String(g || '').trim()).filter(Boolean)
+            : [];
+          if (age) {
+            const badge = document.createElement('span');
+            badge.className = 'new-posterlightbox-badge new-posterlightbox-badge--age';
+            badge.dataset.age = age;
+            badge.textContent = age;
+            newPosterTags.appendChild(badge);
+          }
+          if (fmt) {
+            const badge = document.createElement('span');
+            badge.className = 'new-posterlightbox-badge new-posterlightbox-badge--format';
+            badge.textContent = fmt;
+            newPosterTags.appendChild(badge);
+          }
+          genres.forEach(g => {
+            const chip = document.createElement('span');
+            chip.className = 'new-posterlightbox-chip';
+            chip.textContent = g;
+            newPosterTags.appendChild(chip);
+          });
+        }
 
         if (newPosterRanks) {
           newPosterRanks.replaceChildren();
@@ -903,6 +1068,7 @@ if ('scrollRestoration' in history) {
           lightbox.classList.remove('new-posterlightbox-pending');
           syncNewPosterStyleContent();
           finishSwitch();
+          restoreNewPosterStyleScroll();
           schedulePositionJpNameBtn();
         };
 
@@ -924,6 +1090,7 @@ if ('scrollRestoration' in history) {
         lightbox.classList.toggle('new-posterlightbox-pending', !!(newPosterStyleWanted && isDesktop && itemId));
 
         if (!isDesktop || !itemId) {
+          pendingNewPosterScrollRestore = null;
           newPosterAssetPaths = null;
           finishSwitch();
           hideStyleBtn();
@@ -937,6 +1104,7 @@ if ('scrollRestoration' in history) {
           if (token !== newPosterAssetToken) return;
           if (currentItem !== item) { finishSwitch(); return; }
           if (!ready) {
+            pendingNewPosterScrollRestore = null;
             newPosterAssetPaths = null;
             finishSwitch();
             hideStyleBtn();
@@ -970,11 +1138,74 @@ if ('scrollRestoration' in history) {
         });
       }
 
+      // ── Parallax do background (layout alternativo, desktop) ──
+      // O fundo acompanha o mouse com um movimento suave (lerp). Para ajustar
+      // a intensidade, mude PARALLAX_MAX_PX (deslocamento máximo, em px) e
+      // PARALLAX_EASE (0.04 = lento/suave, 0.2 = rápido). Para desligar, use 0.
+      const PARALLAX_MAX_PX = 22;
+      const PARALLAX_EASE = 0.07;
+      (function initNewPosterParallax() {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !PARALLAX_MAX_PX) return;
+        let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+        const apply = () => {
+          cx += (tx - cx) * PARALLAX_EASE;
+          cy += (ty - cy) * PARALLAX_EASE;
+          newPosterStyleView.style.setProperty('--parallax-x', cx.toFixed(2) + 'px');
+          newPosterStyleView.style.setProperty('--parallax-y', cy.toFixed(2) + 'px');
+          if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) raf = requestAnimationFrame(apply);
+          else raf = 0;
+        };
+        const kick = () => { if (!raf) raf = requestAnimationFrame(apply); };
+        lightbox.addEventListener('mousemove', e => {
+          if (!newPosterStyleActive) return;
+          const nx = (e.clientX / window.innerWidth - 0.5) * 2;   // -1 .. 1
+          const ny = (e.clientY / window.innerHeight - 0.5) * 2;  // -1 .. 1
+          tx = -nx * PARALLAX_MAX_PX;
+          ty = -ny * PARALLAX_MAX_PX;
+          kick();
+        }, { passive: true });
+        // Ao sair da janela, volta suavemente ao centro.
+        lightbox.addEventListener('mouseleave', () => { tx = 0; ty = 0; kick(); });
+      })();
+
+      // ── Animação ao trocar entre o layout original e o alternativo ──
+      // 1) o layout atual faz fade-out (classe layout-switch-out);
+      // 2) troca o layout;
+      // 3) o novo layout entra com fade-in (classe layout-switch-in).
+      // Ajuste as durações aqui E no CSS (--layout-switch-out / --layout-switch-in).
+      const LAYOUT_SWITCH_OUT_MS = 160;
+      const LAYOUT_SWITCH_IN_MS = 380;
+      let layoutSwitchBusy = false;
+      let layoutSwitchTimers = [];
+      function animateLayoutSwitch(activate) {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) { setNewPosterStyleActive(activate); return; }
+        layoutSwitchTimers.forEach(clearTimeout);
+        layoutSwitchTimers = [];
+        layoutSwitchBusy = true;
+        lightbox.classList.remove('layout-switch-in');
+        lightbox.classList.add('layout-switch-out');
+        layoutSwitchTimers.push(setTimeout(() => {
+          setNewPosterStyleActive(activate);
+          lightbox.classList.remove('layout-switch-out');
+          void lightbox.offsetWidth; // reinicia a animação de entrada
+          lightbox.classList.add('layout-switch-in');
+          layoutSwitchTimers.push(setTimeout(() => {
+            lightbox.classList.remove('layout-switch-in');
+            layoutSwitchBusy = false;
+          }, LAYOUT_SWITCH_IN_MS + 40));
+        }, LAYOUT_SWITCH_OUT_MS));
+      }
+
       newPosterStyleBtn.addEventListener('click', event => {
         event.preventDefault();
         event.stopPropagation();
+        if (altSuppressClick) { altSuppressClick = false; return; }
         if (!newPosterAssetPaths || !newPosterStyleBtn.classList.contains('visible')) return;
+        if (layoutSwitchBusy) return;
         const activate = !newPosterStyleActive;
+        if (!activate) setAlternativeOnlyNavigationMode(false, true);
         if (activate) newPosterStyleView.scrollTop = 0;
 
         // Ao alternar o visual, encerra o SFX atual com fade-out curto.
@@ -982,15 +1213,248 @@ if ('scrollRestoration' in history) {
         if (activeAudio && !activeAudio.paused && !activeAudio.ended) {
           fadeOutAudio(activeAudio, 650);
         }
-        setNewPosterStyleActive(activate);
+        animateLayoutSwitch(activate);
       });
 
       // Atalho "A": alterna entre o layout original e o alternativo (mesma
       // ação do botão). Só age com o lightbox aberto e com o botão disponível
       // (desktop, anime com background + logo carregados).
+      // Toque curto = alterna o layout. Fora do modo exclusivo, SEGURAR
+      // (tecla A ou botão do mouse) exibe a barra e ativa a navegação exclusiva.
+      // Depois de entrar no modo exclusivo, segurar fica desativado: um clique
+      // curto no botão/tecla A apenas sai do modo, sem barra de progresso.
+      const ALT_HOLD_MS = 450;
+      newPosterStyleBtn.style.setProperty('--alt-hold-ms', ALT_HOLD_MS + 'ms');
+      let altOnlyNavHeld = false;
+      let altHoldTimer = 0;
+      let altHoldSource = '';
+      let altNavBusy = false;
+      let altNavQueued = 0;
+      let altSuppressClick = false;
+      // Modo "só alternativos" que continua depois de soltar, tanto quando
+      // o usuário segura no pôster normal quanto quando já está no alternativo.
+      // Termina ao voltar pro layout original ou fechar; sobrevive a um reload.
+      let altOnlyNavSticky = false;
+
+      // Aviso visual discreto ao entrar/sair do modo exclusivo. Fica no body
+      // para continuar visível acima do lightbox e não alterar o layout das colunas.
+      if (!document.getElementById('alternativeOnlyModeNoticeStyle')) {
+        const noticeStyle = document.createElement('style');
+        noticeStyle.id = 'alternativeOnlyModeNoticeStyle';
+        noticeStyle.textContent = `
+          .alternative-only-mode-notice {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            z-index: 2147483000;
+            width: max-content;
+            max-width: min(360px, calc(100vw - 32px));
+            padding: 10px 16px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.09);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 7px 18px rgba(0,0,0,0.22);
+            color: rgba(255,255,255,0.72);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0.07em;
+            text-align: center;
+            white-space: nowrap;
+            text-transform: uppercase;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(-50%, -3px) scale(0.98);
+            transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+          }
+          .alternative-only-mode-notice.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0) scale(1);
+          }
+          @media (max-width: 760px) {
+            .alternative-only-mode-notice { top: 14px; }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .alternative-only-mode-notice { transition: none; }
+          }
+        `;
+        document.head.appendChild(noticeStyle);
+      }
+      let altOnlyModeNoticeTimer = 0;
+      let altOnlyModeNotice = null;
+      function showAlternativeOnlyModeNotice(enabled) {
+        if (!document.body) return;
+        if (!altOnlyModeNotice) {
+          altOnlyModeNotice = document.createElement('div');
+          altOnlyModeNotice.id = 'alternativeOnlyModeNotice';
+          altOnlyModeNotice.className = 'alternative-only-mode-notice';
+          altOnlyModeNotice.setAttribute('role', 'status');
+          altOnlyModeNotice.setAttribute('aria-live', 'polite');
+          document.body.appendChild(altOnlyModeNotice);
+        }
+        // O mesmo texto é usado ao entrar e sair; a animação sinaliza a mudança.
+        altOnlyModeNotice.textContent = 'alternative poster layout only';
+        altOnlyModeNotice.classList.remove('is-visible');
+        // Reinicia a transição mesmo quando o aviso anterior ainda está na tela.
+        void altOnlyModeNotice.offsetWidth;
+        altOnlyModeNotice.classList.add('is-visible');
+        clearTimeout(altOnlyModeNoticeTimer);
+        altOnlyModeNoticeTimer = setTimeout(() => {
+          altOnlyModeNotice?.classList.remove('is-visible');
+        }, 1900);
+      }
+
+      function setAlternativeOnlyNavigationMode(enabled, notify = false) {
+        const next = !!enabled;
+        const changed = next !== altOnlyNavSticky;
+        altOnlyNavSticky = next;
+        if (next) {
+          // O modo só alternativos sempre pressupõe o layout alternativo ativo.
+          newPosterStyleWanted = true;
+          try { localStorage.setItem(NEW_POSTER_STYLE_PREFERENCE_KEY, 'true'); } catch (_) {}
+        }
+        // Mostra o aviso somente ao entrar no modo; sair acontece silenciosamente.
+        if (changed && next && notify) showAlternativeOnlyModeNotice(true);
+        return changed;
+      }
+
+      // A restauração após F5 não exibe notificação: o aviso é reservado
+      // às mudanças feitas pelo usuário durante a navegação.
+      window.__setAlternativeOnlyNavigationMode = function(enabled) {
+        setAlternativeOnlyNavigationMode(enabled, false);
+      };
+
+      // Barra de carregando: elemento próprio dentro do botão, animado por JS
+      // (não depende de ::before nem de regras de animation do CSS).
+      const altHoldFill = document.createElement('span');
+      altHoldFill.setAttribute('aria-hidden', 'true');
+      altHoldFill.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;'
+        + 'background:rgba(255,255,255,0.34);transform-origin:left center;'
+        + 'transform:scaleX(0);opacity:0;pointer-events:none;';
+      newPosterStyleBtn.insertBefore(altHoldFill, newPosterStyleBtn.firstChild);
+      let altHoldFillAnim = null;
+      // Evita mostrar a barra em cliques/toques rápidos. O feedback visual só
+      // começa depois de 120 ms pressionado; a ativação continua aos 450 ms.
+      const ALT_HOLD_FEEDBACK_DELAY_MS = 120;
+      let altHoldFeedbackTimer = 0;
+
+      function startAltHoldFill(duration = ALT_HOLD_MS) {
+        if (altHoldFillAnim) altHoldFillAnim.cancel();
+        altHoldFill.style.opacity = '1';
+        altHoldFillAnim = altHoldFill.animate(
+          [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+          { duration: Math.max(1, duration), easing: 'linear', fill: 'forwards' }
+        );
+      }
+      function stopAltHoldFill() {
+        if (altHoldFillAnim) { altHoldFillAnim.cancel(); altHoldFillAnim = null; }
+        altHoldFill.style.opacity = '0';
+      }
+
+      function startAltHold(source) {
+        // Quando o modo exclusivo já está ativo, não existe uma segunda
+        // ação de segurar: o botão/atalho vira apenas um toggle para sair.
+        // No teclado, 'key-plain' faz o keyup executar o clique normal.
+        if (altOnlyNavSticky) {
+          if (source === 'key') altHoldSource = 'key-plain';
+          return;
+        }
+        if (altHoldTimer || altOnlyNavHeld) return;
+        altHoldSource = source;
+
+        // Só depois desse intervalo o usuário está realmente segurando:
+        // antes disso um clique rápido não exibe nem a barra nem o destaque.
+        altHoldFeedbackTimer = setTimeout(() => {
+          altHoldFeedbackTimer = 0;
+          if (!altHoldSource) return;
+          newPosterStyleBtn.classList.add('is-holding');
+          startAltHoldFill(ALT_HOLD_MS - ALT_HOLD_FEEDBACK_DELAY_MS);
+        }, ALT_HOLD_FEEDBACK_DELAY_MS);
+
+        altHoldTimer = setTimeout(() => {
+          altHoldTimer = 0;
+          altOnlyNavHeld = true;
+          newPosterStyleBtn.classList.add('is-hold-nav');
+        }, ALT_HOLD_MS);
+      }
+
+      // Retorna true se foi um toque curto (não chegou a virar "segurar").
+      function endAltHold() {
+        const shortPress = !!altHoldTimer;
+        clearTimeout(altHoldTimer);
+        clearTimeout(altHoldFeedbackTimer);
+        altHoldTimer = 0;
+        altHoldFeedbackTimer = 0;
+        altOnlyNavHeld = false;
+        altNavQueued = 0;
+        altHoldSource = '';
+        newPosterStyleBtn.classList.remove('is-hold-nav', 'is-holding');
+        stopAltHoldFill();
+        return shortPress;
+      }
+
+      // Vai para o próximo anime (na direção do passo) que tenha os assets do
+      // layout alternativo. Testa um por um, pulando os que não têm.
+      async function navigateAlternativeOnly(step) {
+        if (altNavBusy) { altNavQueued = step; return; }
+        const items = getVisibleItems();
+        const active = pendingItem || currentItem;
+        if (!items.length || !active) return;
+        const idx = items.indexOf(active);
+        if (idx === -1) return;
+        const n = items.length;
+        altNavBusy = true;
+        try {
+          for (let i = 1; i < n; i++) {
+            const cand = items[(((idx + step * i) % n) + n) % n];
+            const id = cand && cand.id ? String(cand.id).trim() : '';
+            if (!id || newPosterAssetsKnownMissing(id)) continue;
+            if (!newPosterReady.has(id)) {
+              const ready = await prepareNewPosterAssets(id);
+              if (!ready) continue;
+            }
+            if (!lightbox.classList.contains('open')) break;
+            if ((pendingItem || currentItem) !== active) break;
+            swapItem(cand);
+            break;
+          }
+        } finally {
+          altNavBusy = false;
+        }
+        if (altNavQueued) {
+          const queued = altNavQueued;
+          altNavQueued = 0;
+          if (altOnlyNavHeld || altOnlyNavSticky) navigate(queued);
+        }
+      }
+
+      // Ao soltar depois de segurar: mantém/ativa o layout alternativo e deixa
+      // a navegação exclusiva persistente. Se o layout já estiver ativo, não
+      // alterna de volta; apenas grava o modo para continuar após F5.
+      // Se os assets ainda estiverem carregando, a preferência fica marcada e
+      // o layout abre assim que o anime estiver pronto.
+      function enterAlternativeAfterHold() {
+        setAlternativeOnlyNavigationMode(true, true);
+
+        if (newPosterStyleActive) {
+          // Grava imediatamente o estado do lightbox, além dos listeners de reload.
+          if (typeof saveLightboxStateNow === 'function') saveLightboxStateNow();
+          return;
+        }
+        if (newPosterAssetPaths && newPosterStyleBtn.classList.contains('visible')) {
+          newPosterStyleBtn.click();
+          if (typeof saveLightboxStateNow === 'function') saveLightboxStateNow();
+        }
+      }
+
       document.addEventListener('keydown', function(e) {
         if (e.key !== 'a' && e.key !== 'A') return;
-        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (!lightbox.classList.contains('open')) return;
         const t = e.target;
         const tag = (t && t.tagName) || '';
@@ -998,8 +1462,44 @@ if ('scrollRestoration' in history) {
         if (!newPosterAssetPaths || !newPosterStyleBtn.classList.contains('visible')) return;
         e.preventDefault();
         e.stopPropagation();
-        newPosterStyleBtn.click();
+        if (e.repeat) return;
+        // O mesmo comportamento de segurar vale nos dois layouts:
+        // toque curto alterna; segurar ativa "só alternativos".
+        startAltHold('key');
       }, true);
+
+      document.addEventListener('keyup', function(e) {
+        if (e.key !== 'a' && e.key !== 'A') return;
+        if (altHoldSource === 'key-plain') {
+          altHoldSource = '';
+          if (lightbox.classList.contains('open')) { e.preventDefault(); newPosterStyleBtn.click(); }
+          return;
+        }
+        if (altHoldSource !== 'key') return;
+        const shortPress = endAltHold();
+        if (!lightbox.classList.contains('open')) return;
+        e.preventDefault();
+        if (shortPress) newPosterStyleBtn.click();
+        else enterAlternativeAfterHold();
+      }, true);
+
+      newPosterStyleBtn.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'touch' || event.button !== 0) return;
+        // A barra de carregamento também aparece ao segurar o botão já no alternativo.
+        startAltHold('pointer');
+      });
+      document.addEventListener('pointerup', () => {
+        if (altHoldSource !== 'pointer') return;
+        const shortPress = endAltHold();
+        if (!shortPress) {
+          if (lightbox.classList.contains('open')) enterAlternativeAfterHold();
+          // Segurou: o clique que o navegador dispara ao soltar não alterna o layout.
+          altSuppressClick = true;
+          setTimeout(() => { altSuppressClick = false; }, 60);
+        }
+      }, true);
+      document.addEventListener('pointercancel', () => { if (altHoldSource === 'pointer') endAltHold(); }, true);
+      window.addEventListener('blur', () => { if (altHoldSource) endAltHold(); });
 
       newPosterTabs.forEach(btn => btn.addEventListener('click', event => {
         event.preventDefault();
@@ -2033,12 +2533,18 @@ if ('scrollRestoration' in history) {
         const figureEl = lightbox.querySelector('.poster-lightbox-figure');
         const isMobile = window.matchMedia('(max-width: 760px)').matches;
 
-        // No layout alternativo, o player fica logo abaixo da lista True Characters.
-        // O mesmo elemento é reaproveitado para preservar áudio, controles e estado.
+        // No layout alternativo, o player permanece dentro da caixa SFX,
+        // logo abaixo de True Characters. O elemento original é reaproveitado
+        // para preservar áudio, controles, progresso e estado.
         if (!isMobile && newPosterStyleActive) {
           const charactersCol = newPosterTabPanel?.querySelector('.new-posterlightbox-details-col--characters');
-          if (charactersCol) {
-            if (soundBtn.parentNode !== charactersCol) charactersCol.appendChild(soundBtn);
+          const sfxPanel = charactersCol?.querySelector('.new-posterlightbox-sfx-panel');
+          // Nunca solta o player diretamente na coluna: ele deve ficar dentro
+          // da caixa SFX. Sem som cadastrado, mantém o botão fora do painel e
+          // oculto pela ausência da classe .visible.
+          const sfxTarget = soundBtn.classList.contains('visible') ? sfxPanel : null;
+          if (sfxTarget) {
+            if (soundBtn.parentNode !== sfxTarget) sfxTarget.appendChild(soundBtn);
             resetPosterSoundDrag();
             ['--poster-sound-player-right', 'left', 'right', 'top', 'bottom', 'margin-left', 'margin-right']
               .forEach(p => soundBtn.style.removeProperty(p));
@@ -2096,6 +2602,13 @@ if ('scrollRestoration' in history) {
 
       function updatePosterSoundPlayer(item, posterSrc) {
         if (!soundBtn || !item) return;
+        // Sincroniza a visibilidade pelo anime atual sempre que o pôster muda.
+        const hasSoundEffect = itemHasPosterSound(item);
+        soundBtn.classList.toggle('visible', hasSoundEffect);
+        soundBtn.setAttribute('aria-hidden', hasSoundEffect ? 'false' : 'true');
+        soundBtn.tabIndex = hasSoundEffect ? 0 : -1;
+        const sfxPanel = newPosterTabPanel?.querySelector('.new-posterlightbox-sfx-panel');
+        if (sfxPanel) sfxPanel.classList.toggle('is-hidden', !hasSoundEffect);
         const titleNode = soundBtn.querySelector('.poster-lightbox-sound-title');
         const art = soundBtn.querySelector('.poster-lightbox-sound-art');
         const titleEl = item.querySelector('.title-anime');
@@ -4460,6 +4973,47 @@ function getMetaFor(animeId) {
           + `</div><div class="poster-lightbox-fillers-list">${chips}</div>`;
       }
 
+      // Mantém a posição vertical do layout alternativo ao avançar/voltar
+      // entre pôsteres. Quando o usuário já está na região inferior, ancora
+      // a próxima obra no fim do conteúdo, mesmo que ela tenha outra altura.
+      let pendingNewPosterScrollRestore = null;
+      function captureNewPosterStyleScroll() {
+        if (!newPosterStyleActive || !newPosterStyleView) return null;
+        const maxScroll = Math.max(0, newPosterStyleView.scrollHeight - newPosterStyleView.clientHeight);
+        const top = Math.max(0, newPosterStyleView.scrollTop || 0);
+        if (maxScroll <= 1 || top <= 1) return { atTop: true, atBottom: false, ratio: 0 };
+        const ratio = Math.min(1, top / maxScroll);
+        const bottomGap = maxScroll - top;
+        return {
+          atTop: false,
+          atBottom: ratio >= 0.78 || bottomGap <= Math.max(100, newPosterStyleView.clientHeight * 0.14),
+          ratio
+        };
+      }
+
+      function restoreNewPosterStyleScroll() {
+        const saved = pendingNewPosterScrollRestore;
+        pendingNewPosterScrollRestore = null;
+        if (!saved || !newPosterStyleActive || !newPosterStyleView) return;
+        // Aguarda o painel do próximo anime terminar de ser reconstruído.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (!newPosterStyleActive || !newPosterStyleView.isConnected) return;
+          const view = newPosterStyleView;
+          const maxScroll = Math.max(0, view.scrollHeight - view.clientHeight);
+          const target = saved.atBottom
+            ? maxScroll
+            : saved.atTop
+              ? 0
+              : Math.min(maxScroll, Math.max(0, maxScroll * saved.ratio));
+          // O CSS do view usa scroll-behavior:smooth; durante a restauração
+          // precisamos aplicar o ponto diretamente, sem animar a rolagem.
+          const previousBehavior = view.style.scrollBehavior;
+          view.style.scrollBehavior = 'auto';
+          view.scrollTop = target;
+          requestAnimationFrame(() => { view.style.scrollBehavior = previousBehavior; });
+        }));
+      }
+
       function showItem(item) {
         if (!item) return;
         // Invalida testes anteriores. Ao trocar de um layout alternativo para
@@ -4468,8 +5022,8 @@ function getMetaFor(animeId) {
         // estarem carregadas — assim o pôster original nunca aparece de relance.
         // Só volta ao original se o próximo anime não tiver os dois arquivos.
         newPosterAssetToken++;
+        pendingNewPosterScrollRestore = captureNewPosterStyleScroll();
         newPosterStyleWanted = newPosterStyleActive || newPosterStyleWanted;
-        newPosterStyleView.scrollTop = 0;
         const nextPosterId = item.id ? String(item.id).trim() : '';
         const keepAlternativeLayout = newPosterStyleActive
           && !!nextPosterId
@@ -4478,6 +5032,7 @@ function getMetaFor(animeId) {
         if (keepAlternativeLayout) {
           newPosterStyleView.classList.add('is-switching');
         } else {
+          pendingNewPosterScrollRestore = null;
           newPosterStyleView.classList.remove('is-switching');
           setNewPosterStyleActive(false, true);
           newPosterStyleBtn.classList.remove('visible');
@@ -4487,6 +5042,7 @@ function getMetaFor(animeId) {
         const posterWrap = item.querySelector('.poster-wrap');
         const img = posterWrap ? posterWrap.querySelector('.thumb') : null;
         if (!img) {
+          pendingNewPosterScrollRestore = null;
           newPosterStyleView.classList.remove('is-switching');
           setNewPosterStyleActive(false, true);
           return;
@@ -4701,6 +5257,8 @@ function getMetaFor(animeId) {
           soundBtn.classList.toggle('visible', hasSoundEffect);
           soundBtn.setAttribute('aria-hidden', hasSoundEffect ? 'false' : 'true');
           soundBtn.tabIndex = hasSoundEffect ? 0 : -1;
+          const sfxPanel = newPosterTabPanel?.querySelector('.new-posterlightbox-sfx-panel');
+          if (sfxPanel) sfxPanel.classList.toggle('is-hidden', !hasSoundEffect);
           updatePosterSoundButton();
         }
 
@@ -5268,6 +5826,7 @@ function getMetaFor(animeId) {
           if (nextRandomItem) swapItem(nextRandomItem);
           return;
         }
+        if (altOnlyNavHeld || altOnlyNavSticky) { navigateAlternativeOnly(step); return; }
         const items = getVisibleItems();
         const activeItem = pendingItem || currentItem;
         if (!items.length || !activeItem) return;
@@ -5422,7 +5981,9 @@ function getMetaFor(animeId) {
             id: el.id,
             category: currentCategory,
             scrollY: __scrollLockY,
-            figScroll: lightboxFigure ? lightboxFigure.scrollTop : 0
+            figScroll: lightboxFigure ? lightboxFigure.scrollTop : 0,
+            // Mantém a navegação filtrada aos pôsteres alternativos após F5.
+            altOnlyNavigation: !!altOnlyNavSticky
           }));
         } catch (e) {}
       }
@@ -5443,6 +6004,8 @@ function getMetaFor(animeId) {
       };
 
       function closeLightbox(skipScrollRestore) {
+        if (altOnlyNavSticky) setAlternativeOnlyNavigationMode(false, true);
+        else altOnlyNavSticky = false;
         const wasLightboxOpen = lightbox.classList.contains('open');
         if (wasLightboxOpen && lightboxOpeningCycleId && lightboxOpeningCycleIndex != null) {
           const cycleId = lightboxOpeningCycleId;
@@ -13975,6 +14538,11 @@ function getMetaFor(animeId) {
           return;
         }
         if (typeof window.__openPosterLightboxForAnime !== 'function') return;
+        // Restaura o modo antes de abrir o anime: assim o layout alternativo
+        // já entra ativo e as setas continuam pulando obras sem assets próprios.
+        if (typeof window.__setAlternativeOnlyNavigationMode === 'function') {
+          window.__setAlternativeOnlyNavigationMode(!!st.altOnlyNavigation);
+        }
         if (__cancelScrollRestore) __cancelScrollRestore();
         // Volta pra posição de antes e só então abre (o lightbox trava o
         // body na posição atual; é pra ela que ele volta ao fechar).

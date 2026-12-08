@@ -20610,3 +20610,570 @@ ol.ranking.mode-true-characters.category-trueCharacters li.anime-item.true-chara
     display: none !important;
   }
 }
+
+/* ── Layout alternativo: caixa em volta do MyAnimeList ──
+   No normal, a caixa (fundo + padding + hover) vem de ".poster-lightbox-panel .rank-mal",
+   mas a cópia da aba "Detalhes" fica fora desse painel. Repete aqui o mesmo acabamento. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal {
+    border-radius: 15px;
+    border: 0;
+  }
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal:has(.rank-mal-rows) {
+    padding: 15px 18px 17px;
+    background: rgba(255,255,255,0.055);
+    box-shadow: none;
+    cursor: default;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal:has(.rank-mal-rows):hover {
+    background: rgba(255,255,255,0.09);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 10px 24px rgba(0,0,0,0.2);
+    transform: translateY(-2px);
+  }
+  .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--mal .rank-mal:has(.rank-mal-myranks-header) .rank-mal-content {
+    transform: translateY(2px);
+  }
+}
+
+/* ── Botão do layout alternativo: barra de "carregando" ao segurar ──
+   Enche o fundo do ícone da esquerda para a direita durante o tempo de
+   segurar (--alt-hold-ms, definido no JS). Soltar zera a barra. */
+.poster-lightbox-new-style-toggle svg { position: relative; z-index: 1; }
+/* Segurando a tecla A sem o mouse em cima: o botão não está em :hover, então
+   ganha o mesmo fundo escuro do hover para a barra aparecer com contraste. */
+.poster-lightbox-new-style-toggle.is-holding {
+  color: #fff !important;
+  background: rgba(0,0,0,0.28) !important;
+}
+
+/* ── Layout alternativo: caixa em volta do True Characters ──
+   Mesmo acabamento do posterlightbox normal (fundo, padding, cantos e hover).
+   A caixa envolve o título e os personagens; o player SFX fica fora, logo abaixo. */
+@media (min-width: 761px) {
+  html body .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--characters > .poster-lightbox-characters:not(:empty) {
+    box-sizing: border-box !important;
+    padding: 14px !important;
+    border-radius: 11px !important;
+    background: rgba(255,255,255,0.055) !important;
+    box-shadow: none !important;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+  }
+  html body .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details-col--characters > .poster-lightbox-characters:not(:empty):hover {
+    background: rgba(255,255,255,0.09) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 10px 24px rgba(0,0,0,0.2) !important;
+    transform: translateY(-2px) !important;
+  }
+}
+
+/* ── Layout alternativo: hover rosa no "TRUE CHARACTERS" ──
+   No normal o título fica rosa no hover; no alternativo a cor vinha fixa com
+   !important e o hover nunca aparecia. */
+@media (min-width: 761px) {
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters .poster-lightbox-characters-label {
+    transition: color 0.2s ease !important;
+  }
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters .poster-lightbox-characters-label:hover,
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details-col--characters .poster-lightbox-characters-label:focus-visible {
+    color: #f472b6 !important;
+  }
+}
+
+/* ── Layout alternativo: posição do anime (#01, #02...) ──
+   Fica logo acima do logo, sem empurrar o resto do conteúdo. */
+.new-posterlightbox-position { display: none; }
+@media (min-width: 761px) {
+  .new-posterlightbox-position:not(:empty) {
+    position: absolute;
+    left: 0;
+    top: -58px;
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--font-title, sans-serif);
+    font-size: clamp(38px, 3.4vw, 50px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.075em;
+    color: color-mix(in srgb, var(--lb-accent, #cbd5e1) 64%, rgba(255,255,255,0.18));
+    text-shadow: 0 1px 10px rgba(0,0,0,0.45);
+    pointer-events: none;
+  }
+  .new-posterlightbox-position .poster-lightbox-hero-rank-hash { margin-right: 1px; }
+  .new-posterlightbox-position.rank-gold { color: #d4af37; }
+  .new-posterlightbox-position.rank-silver { color: #aeb4bd; }
+  .new-posterlightbox-position.rank-bronze { color: #b97a56; }
+}
+
+/* ══ Layout alternativo: colunas da aba "Detalhes" ══
+   • Telas largas (>= 1680px): 3 colunas.
+       MyAnimeList curto : [ MAL ] [ True Characters ] [ SFX ]
+       MyAnimeList longo : [ MAL (2 colunas) ] [ True Characters + SFX ]
+   • Telas menores: 2 colunas; MAL longo ocupa a largura toda com a faixa
+     True Characters + SFX embaixo.
+   A classe .is-mal-wide (MAL longo) e .is-sticky-cols vêm do JS. */
+
+/* MyAnimeList longo: linhas em duas colunas (vale em qualquer largura). */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide .new-posterlightbox-details-col--mal .rank-mal-rows {
+    display: block !important;
+    column-count: 2;
+    column-gap: clamp(40px, 4.2vw, 68px);
+  }
+  /* Cada seção (título de bloco + suas linhas) fica inteira numa coluna. */
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide .new-posterlightbox-details-col--mal .rank-mal-rows > .rank-mal-col-section {
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  /* Seção única gigante: pode quebrar entre as duas colunas. */
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide.is-mal-split-groups .new-posterlightbox-details-col--mal .rank-mal-rows > .rank-mal-col-section,
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide.is-mal-split-groups .new-posterlightbox-details-col--mal .rank-mal-rows .rank-mal-align-group {
+    break-inside: auto;
+  }
+}
+
+/* ── Menos de 1680px: 2 colunas ── */
+@media (min-width: 761px) and (max-width: 1679px) {
+  /* Coluna da direita acompanha a rolagem quando o MAL é bem mais alto. */
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-sticky-cols:not(.is-mal-wide) .new-posterlightbox-details-col--characters {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+  /* MAL longo: largura toda, faixa True Characters + SFX embaixo. */
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide {
+    grid-template-columns: minmax(0, calc(1180px + clamp(40px, 4.2vw, 68px))) !important;
+    row-gap: 24px;
+  }
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide .new-posterlightbox-details-col--characters {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 590px));
+    column-gap: clamp(40px, 4.2vw, 68px);
+    align-items: start !important;
+  }
+  html body .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details.is-mal-wide .new-posterlightbox-details-col--characters > .poster-lightbox-characters:not(:empty) {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide .new-posterlightbox-details-col--characters > .poster-lightbox-sound {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    margin: 0 !important;
+  }
+}
+
+/* ── 1680px ou mais: 3 colunas ──
+   A coluna do True Characters vira "display: contents": a caixa dos
+   personagens e o player SFX passam a ser células da grade e cada um vai
+   para a sua coluna. */
+@media (min-width: 1680px) {
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details {
+    grid-template-columns: repeat(3, minmax(0, 590px)) !important;
+    column-gap: clamp(32px, 2.8vw, 52px);
+    align-items: start;
+  }
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details .new-posterlightbox-details-col--characters {
+    display: contents !important;
+  }
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details .new-posterlightbox-details-col--mal {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  html body .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details .new-posterlightbox-details-col--characters > .poster-lightbox-characters:not(:empty) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+  }
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .new-posterlightbox-details .new-posterlightbox-details-col--characters > .poster-lightbox-sound {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    margin: 0 !important;
+  }
+
+  /* MAL longo: ocupa as colunas 1-2; True Characters e SFX empilham na 3. */
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide {
+    grid-template-rows: auto 1fr;
+    row-gap: 14px;
+  }
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide .new-posterlightbox-details-col--mal {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+  }
+  html body .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details.is-mal-wide .new-posterlightbox-details-col--characters > .poster-lightbox-characters:not(:empty) {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+  }
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide .new-posterlightbox-details-col--characters > .poster-lightbox-sound {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+  }
+
+  /* Colunas da direita acompanham a rolagem quando o MAL é bem mais alto. */
+  html body .poster-lightbox.new-posterlightbox-active:not(.simple-mode) .new-posterlightbox-details.is-sticky-cols:not(.is-mal-wide) .new-posterlightbox-details-col--characters > .poster-lightbox-characters:not(:empty) {
+    position: sticky !important;
+    top: 24px;
+  }
+  html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-sticky-cols:not(.is-mal-wide) .new-posterlightbox-details-col--characters > .poster-lightbox-sound {
+    position: sticky !important;
+    top: 24px !important;
+  }
+}
+/* ── Layout alternativo: "cabecinha" do MAL / True Characters / SFX ──
+   Na tela inicial, o topo das caixas aparece no rodapé, indicando que dá pra
+   rolar. Para mostrar mais ou menos, mude só o --new-poster-peek. */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active {
+    --new-poster-peek: 42px;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-main {
+    display: flow-root;
+    min-height: calc(100vh - var(--new-poster-peek));
+  }
+
+  /* O bloco de cima passa a ocupar espaço de verdade: em telas baixas ou com
+     sinopse grande, as caixas descem em vez de passar por cima dele. */
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-intro {
+    position: relative !important;
+    top: 0 !important;
+    margin-top: 19vh;
+    margin-bottom: 24px;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-tab-panel {
+    padding-top: 0;
+  }
+}
+
+/* ── Alternative posterlightbox: caixa própria para o SFX ──
+   O player passa a ter um painel independente, com título e acabamento
+   iguais aos blocos MyAnimeList e True Characters. */
+@media (min-width: 761px) {
+  html body .poster-lightbox.new-posterlightbox-active:not(.simple-mode)
+  .new-posterlightbox-details-col--characters > .new-posterlightbox-sfx-panel {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 15px 0 0 !important;
+    padding: 14px !important;
+    border: 0 !important;
+    border-radius: 11px !important;
+    background: rgba(255,255,255,0.055) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+    align-self: stretch !important;
+    z-index: auto !important;
+  }
+
+  html body .poster-lightbox.new-posterlightbox-active:not(.simple-mode)
+  .new-posterlightbox-details-col--characters > .new-posterlightbox-sfx-panel:hover {
+    background: rgba(255,255,255,0.09) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 10px 24px rgba(0,0,0,0.2) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-sfx-label {
+    display: block !important;
+    align-self: flex-start !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    color: rgba(255,255,255,.78) !important;
+    font: 850 14px/1.25 var(--font-title, sans-serif) !important;
+    letter-spacing: .065em !important;
+  }
+
+  html body .poster-lightbox.new-posterlightbox-active:not(.simple-mode)
+  .new-posterlightbox-details-col--characters .new-posterlightbox-sfx-panel > .poster-lightbox-sound {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: flex !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 64px !important;
+    height: 64px !important;
+    margin: 0 !important;
+    padding: 7px 10px !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: rgba(255,255,255,.035) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    grid-column: auto !important;
+    align-self: stretch !important;
+    z-index: auto !important;
+  }
+
+  /* Sem faixa cadastrada para o anime, não mostra nem o painel nem o título. */
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-sfx-panel:has(> .poster-lightbox-sound:not(.visible)) {
+    display: none !important;
+  }
+
+  /* MAL longo: True Characters fica na primeira coluna e o painel SFX na segunda. */
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide
+  .new-posterlightbox-details-col--characters > .new-posterlightbox-sfx-panel {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    margin: 0 !important;
+  }
+}
+
+/* Em telas largas, o painel SFX ocupa a terceira coluna; no modo MAL longo,
+   fica empilhado abaixo de True Characters na mesma coluna. */
+@media (min-width: 1680px) {
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details
+  .new-posterlightbox-details-col--characters > .new-posterlightbox-sfx-panel {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    margin: 0 !important;
+  }
+
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-mal-wide
+  .new-posterlightbox-details-col--characters > .new-posterlightbox-sfx-panel {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+  }
+
+  html body .poster-lightbox.new-posterlightbox-active .new-posterlightbox-details.is-sticky-cols:not(.is-mal-wide)
+  .new-posterlightbox-details-col--characters > .new-posterlightbox-sfx-panel {
+    position: sticky !important;
+    top: 24px !important;
+  }
+}
+
+/* ── SFX no layout alternativo: cantos retos e visibilidade sincronizada ── */
+html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active:not(.simple-mode)
+.new-posterlightbox-details-col--characters > .new-posterlightbox-sfx-panel,
+html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active:not(.simple-mode)
+.new-posterlightbox-details-col--characters .new-posterlightbox-sfx-panel > .poster-lightbox-sound,
+html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active:not(.simple-mode)
+.new-posterlightbox-details-col--characters .new-posterlightbox-sfx-panel .poster-lightbox-sound-art-wrap,
+html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active:not(.simple-mode)
+.new-posterlightbox-details-col--characters .new-posterlightbox-sfx-panel .poster-lightbox-sound-art,
+html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active:not(.simple-mode)
+.new-posterlightbox-details-col--characters .new-posterlightbox-sfx-panel .poster-lightbox-sound-loop,
+html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active:not(.simple-mode)
+.new-posterlightbox-details-col--characters .new-posterlightbox-sfx-panel .poster-lightbox-sound-control {
+  border-radius: 0 !important;
+}
+
+/* Sem SFX para o anime atual: esconde a caixa inteira, inclusive o título. */
+html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.new-posterlightbox-active:not(.simple-mode)
+.new-posterlightbox-details-col--characters > .new-posterlightbox-sfx-panel.is-hidden {
+  display: none !important;
+}
+
+
+/* ── Animação ao trocar entre o layout original e o alternativo ──
+   Saída: o layout atual some (fade + leve zoom-out). Entrada: o novo surge
+   (fade + leve zoom-in; no alternativo, o texto sobe suavemente).
+   Durações: --layout-switch-out / --layout-switch-in (mantenha iguais às
+   constantes LAYOUT_SWITCH_OUT_MS / LAYOUT_SWITCH_IN_MS no script.js). */
+@media (min-width: 761px) {
+  .poster-lightbox {
+    --layout-switch-out: 160ms;
+    --layout-switch-in: 380ms;
+    --layout-switch-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* o fundo do lightbox também muda entre os layouts; suaviza essa troca */
+  .poster-lightbox.layout-switch-out,
+  .poster-lightbox.layout-switch-in {
+    transition: opacity 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  }
+
+  @keyframes layoutSwitchFadeOut {
+    from { opacity: 1; transform: scale(1); }
+    to   { opacity: 0; transform: scale(0.97); }
+  }
+  @keyframes layoutSwitchFadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes layoutSwitchViewIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes layoutSwitchRise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SAÍDA — layout original */
+  .poster-lightbox.layout-switch-out:not(.new-posterlightbox-active) .poster-lightbox-figure,
+  .poster-lightbox.layout-switch-out:not(.new-posterlightbox-active) .poster-lightbox-banner {
+    animation: layoutSwitchFadeOut var(--layout-switch-out) ease-in both;
+  }
+  /* SAÍDA — layout alternativo */
+  .poster-lightbox.layout-switch-out.new-posterlightbox-active .new-posterlightbox-view {
+    animation: layoutSwitchViewIn var(--layout-switch-out) ease-in reverse both;
+  }
+
+  /* ENTRADA — layout original */
+  .poster-lightbox.layout-switch-in:not(.new-posterlightbox-active) .poster-lightbox-figure,
+  .poster-lightbox.layout-switch-in:not(.new-posterlightbox-active) .poster-lightbox-banner {
+    animation: layoutSwitchFadeIn var(--layout-switch-in) var(--layout-switch-ease) both;
+  }
+  /* ENTRADA — layout alternativo */
+  .poster-lightbox.layout-switch-in.new-posterlightbox-active .new-posterlightbox-view {
+    animation: layoutSwitchViewIn var(--layout-switch-in) var(--layout-switch-ease) both;
+  }
+  .poster-lightbox.layout-switch-in.new-posterlightbox-active .new-posterlightbox-intro,
+  .poster-lightbox.layout-switch-in.new-posterlightbox-active .new-posterlightbox-tabs,
+  .poster-lightbox.layout-switch-in.new-posterlightbox-active .new-posterlightbox-tab-panel {
+    animation: layoutSwitchRise calc(var(--layout-switch-in) + 120ms) var(--layout-switch-ease) both;
+  }
+  .poster-lightbox.layout-switch-in.new-posterlightbox-active .new-posterlightbox-tabs {
+    animation-delay: 60ms;
+  }
+  .poster-lightbox.layout-switch-in.new-posterlightbox-active .new-posterlightbox-tab-panel {
+    animation-delay: 110ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster-lightbox.layout-switch-out *,
+  .poster-lightbox.layout-switch-in * { animation: none !important; }
+}
+
+/* ── Parallax do background (layout alternativo) ──
+   O JS atualiza --parallax-x/--parallax-y no .new-posterlightbox-view.
+   O scale(1.08) cria a folga para a imagem andar sem mostrar as bordas
+   (precisa ser maior que 2 × PARALLAX_MAX_PX / largura da tela). */
+@media (min-width: 761px) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-view {
+    --parallax-x: 0px;
+    --parallax-y: 0px;
+  }
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-background-img {
+    transform: translate3d(var(--parallax-x), var(--parallax-y), 0) scale(1.08);
+    will-change: transform;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster-lightbox.new-posterlightbox-active .new-posterlightbox-background-img { transform: none; }
+}
+
+/* ── Layout alternativo: idade, formato e gêneros ──
+   Linha logo abaixo de "X temporadas: Y episódios", tudo com o mesmo
+   tamanho e sem separador:  [idade] [formato] [gênero] [gênero] [gênero]
+   Dados: campos `age`, `format` e `genres` de cada anime no info.js. */
+@media (min-width: 761px) {
+  .new-posterlightbox-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    margin: 11px 0 0;
+    pointer-events: none;
+  }
+  .new-posterlightbox-tags:empty { display: none; }
+
+  .new-posterlightbox-badge,
+  .new-posterlightbox-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 24px;
+    padding: 0 11px;
+    border-radius: 5px;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: none;
+  }
+
+  /* Formato e gêneros: mesma etiqueta (contorno fino) */
+  .new-posterlightbox-badge--format,
+  .new-posterlightbox-chip {
+    color: rgba(255,255,255,.74);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+  }
+
+  /* Idade: mesmo tamanho, só que preenchida com a cor da classificação
+     indicativa brasileira */
+  .new-posterlightbox-badge--age {
+    padding: 0 9px;
+    font-weight: 800;
+    letter-spacing: .03em;
+    color: #fff;
+    background: #6b7280;
+  }
+  .new-posterlightbox-badge--age[data-age="L"]  { background: #00a651; }
+  .new-posterlightbox-badge--age[data-age="10"] { background: #0b8fd6; }
+  .new-posterlightbox-badge--age[data-age="12"] { background: #f2c200; color: #1a1400; }
+  .new-posterlightbox-badge--age[data-age="14"] { background: #f08a00; }
+  .new-posterlightbox-badge--age[data-age="16"] { background: #e2231a; }
+  .new-posterlightbox-badge--age[data-age="18"] { background: #111; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+}
+@media (max-width: 760px) {
+  .new-posterlightbox-tags { display: none !important; }
+}
+
+/* ── Layout alternativo: posição (#01, #02...) acima do logo escondida ──
+   Para voltar a mostrar, apague este bloco. */
+.new-posterlightbox-position,
+.new-posterlightbox-position:not(:empty) {
+  display: none !important;
+}
+
+/* ── Mini hover nas badges (idade, formato e gêneros) ──
+   Sobem 1px e clareiam de leve. Sem tooltip. Para remover, apague este bloco. */
+@media (min-width: 761px) {
+  .new-posterlightbox-badge,
+  .new-posterlightbox-chip {
+    pointer-events: auto;
+    cursor: default;
+    transition: transform .16s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color .16s ease,
+                color .16s ease,
+                box-shadow .16s ease,
+                filter .16s ease;
+  }
+  .new-posterlightbox-badge:hover,
+  .new-posterlightbox-chip:hover {
+    transform: translateY(-1px);
+  }
+  .new-posterlightbox-badge--format:hover,
+  .new-posterlightbox-chip:hover {
+    color: #fff;
+    background: rgba(255,255,255,.1);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.42);
+  }
+  .new-posterlightbox-badge--age:hover {
+    filter: brightness(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-posterlightbox-badge,
+  .new-posterlightbox-chip { transition: none; }
+  .new-posterlightbox-badge:hover,
+  .new-posterlightbox-chip:hover { transform: none; }
+}
