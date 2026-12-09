@@ -21177,3 +21177,330 @@ html body .poster-lightbox.poster-lightbox.poster-lightbox.poster-lightbox.poste
   .new-posterlightbox-badge:hover,
   .new-posterlightbox-chip:hover { transform: none; }
 }
+
+/* ==========================================================================
+   Mobile: Rewatch grande ganha uma linha só pra ele (igual ao Studio).
+   - Rewatch grande, Studio curto:  [Studio | Year] / [Rewatch]
+   - Studio e Rewatch grandes:      [Studio] / [Rewatch] / [Year]
+   As classes são aplicadas pelo script.js (renderMeta).
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* Rewatch grande + Studio curto */
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide {
+    grid-template-rows: 58px 78px;
+    height: 136px;
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide.is-meta-expanded {
+    height: 136px;
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide .rank-meta-item--studio {
+    grid-column: 1;
+    grid-row: 1;
+    border-right: 1px solid rgba(255,255,255,0.09);
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide .rank-meta-item--season {
+    grid-column: 2;
+    grid-row: 1;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide .rank-meta-item--rewatch {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  /* Studio e Rewatch grandes: uma linha pra cada */
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide.rank-meta--studio-wide {
+    grid-template-rows: 78px 78px 58px;
+    height: 214px;
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide.rank-meta--studio-wide.is-meta-expanded {
+    height: 214px;
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide.rank-meta--studio-wide .rank-meta-item--studio {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide.rank-meta--studio-wide .rank-meta-item--rewatch {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide.rank-meta--studio-wide .rank-meta-item--season {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    border-bottom: 0;
+  }
+
+  /* Rewatch aberto: ocupa a própria linha (largura total), sem o limite de 58px
+     da linha antiga. Se não couber, o .is-meta-tall (JS) expande o bloco todo. */
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--rewatch-wide.is-meta-expanded .rank-meta-item--rewatch.is-meta-expanded:not(.is-meta-tall) {
+    height: 100%;
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Mobile: com duas (ou mais) datas de Announced Sequels, cada uma vira uma
+   tag própria, separada por um espaço (mesmo gap de 8px das outras tags),
+   em vez de duas linhas coladas dentro de uma caixa só.
+   ========================================================================== */
+@media (max-width: 760px) {
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .poster-lightbox-list .list-tag-combined--announced {
+    gap: 8px !important;
+    overflow: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .poster-lightbox-list .list-tag-combined--announced:hover,
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .poster-lightbox-list .list-tag-combined--announced:focus-within {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .poster-lightbox-list .list-tag-combined--announced > .list-tag {
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.055), 0 8px 20px rgba(0,0,0,0.14) !important;
+  }
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .poster-lightbox-list .list-tag-combined--announced > .list-tag + .list-tag {
+    border-top: 0 !important;
+    border-left: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile: o bloco Studio / Year / MAL Score se adapta à quantidade de campos.
+   Sem link do MyAnimeList (sem MAL Score) sobram só Studio e Year:
+   1 campo = 100%, 2 campos = 50/50, 3 campos = 33/33/33.
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* Layout lado a lado (estúdio curto): colunas automáticas, uma por campo. */
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta.rank-meta--compact {
+    grid-template-columns: none !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  /* Layout com Studio em cima (estúdio grande): se não há Rewatch nem MAL Score,
+     o Year ocupa a linha de baixo inteira em vez de ficar só na metade direita. */
+  .poster-lightbox:not(.simple-mode) .poster-lightbox-panel .rank-meta:not(.rank-meta--compact):not(:has(.rank-meta-item--rewatch)):not(:has(.rank-meta-item--score)) .rank-meta-item--season {
+    grid-column: 1 / -1;
+    border-right: 0;
+  }
+}
+
+/* ==========================================================================
+   BUSCA — cards normais no padrão das listas
+   (fora: Coming Soon/announced, Upcoming, Peak Episodes e True Characters)
+   • #NN inline, à ESQUERDA do nome (Watching Now e Plan to Watch: sem número)
+   • info com a mesma fonte/tamanho das listas
+   • Next Season troca com o info no hover + as duas setinhas (.ns-badge)
+   ========================================================================== */
+.search-result-item--list .search-result-info {
+  padding: 15px 17px 14px 17px !important;
+}
+
+/* Posição + nome na mesma linha de texto (se quebrar, a 2ª linha volta pra baixo do número). */
+.search-result-item--list .search-result-title-row {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+/* Espaço pras setinhas do Next Season não cobrirem o nome. */
+.search-result-item--list .search-result-info:has(> .ns-badge) .search-result-title-row {
+  padding-right: 30px;
+}
+
+.search-result-item--list .search-result-title {
+  display: inline;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  white-space: normal;
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+  color: #fff;
+}
+
+.search-result-item--list .search-result-rank,
+.search-result-item--list .search-result-rank.rank-plain {
+  position: static;
+  display: inline-block;
+  width: auto;
+  min-width: 0;
+  margin-right: .4em;
+  transform: none;
+  text-align: left;
+  font: 900 16px/1.16 var(--font-title);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--acc, rgba(255,255,255,0.40));
+}
+.search-result-item--list .search-result-rank.rank-gold   { color: #e0c15a; }
+.search-result-item--list .search-result-rank.rank-silver { color: #d0d6df; }
+.search-result-item--list .search-result-rank.rank-bronze { color: #c98a54; }
+
+/* Info: mesma fonte das listas (Inter 11.5px / 600 / 0.025em). */
+.search-result-item--list .search-result-meta {
+  display: block;
+  -webkit-line-clamp: unset;
+  margin-top: 2px;
+  font-family: "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5) !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.search-result-item--list:hover .search-result-meta,
+.search-result-item--list.active .search-result-meta {
+  color: rgba(255,255,255,0.68) !important;
+}
+
+/* Next Season: sem caixa, texto à esquerda, mesma fonte do Next Season das listas. */
+.search-result-item--list .search-result-next-season {
+  position: relative !important;
+  display: flex;
+  width: 100%;
+  height: 16px;
+  min-height: 16px;
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.search-result-item--list .search-result-next-season .announce-line {
+  height: 16px;
+  line-height: 16px;
+  padding: 0;
+  text-align: left;
+  font-family: var(--font-title) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.025em !important;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.88);
+}
+
+/* Info e Next Season empilhados no mesmo lugar; o hover (ou seleção por teclado) troca um pelo outro. */
+.search-result-swap {
+  display: grid;
+  margin-top: 2px;
+  min-width: 0;
+}
+.search-result-swap > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin-top: 0 !important;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.search-result-item--list.info-ns-alt:not(:hover):not(.active) .search-result-swap > .search-result-next-season,
+.search-result-item--list.info-ns-alt:is(:hover, .active) .search-result-swap > .search-result-meta {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-result-swap > * { transition: none; }
+}
+
+/* As duas setinhas (mesmo ícone das listas), na cor da categoria. */
+.search-result-item--list .ns-badge {
+  top: 14px;
+  right: 14px;
+  color: var(--acc, #ffffff);
+}
+
+@media (max-width: 600px) {
+  .search-result-item--list .search-result-title,
+  .search-result-item--list .search-result-rank { font-size: 15px; }
+  .search-result-item--list .search-result-meta,
+  .search-result-item--list .search-result-next-season .announce-line { font-size: 10.5px !important; }
+  .search-result-item--list .ns-badge { top: 14px; right: 12px; width: 20px; height: 20px; }
+  .search-result-item--list .ns-badge svg { width: 20px; height: 20px; }
+}
+
+
+/* Peak Episodes na busca: posição pequena e inline, ao lado do nome
+   do episódio, seguindo o mesmo padrão dos outros rankings do site. */
+.search-result-item--favep .search-result-info {
+  padding-right: 17px !important;
+}
+
+.search-result-item--favep .search-result-title-row {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+.search-result-item--favep .search-result-rank {
+  position: static;
+  display: inline-block;
+  width: auto;
+  min-width: 0;
+  margin-right: .4em;
+  transform: none;
+  text-align: left;
+  font: 900 16px/1.16 var(--font-title);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--acc, rgba(255,255,255,0.40));
+}
+
+.search-result-item--favep .search-result-rank.rank-gold   { color: #e0c15a; }
+.search-result-item--favep .search-result-rank.rank-silver { color: #d0d6df; }
+.search-result-item--favep .search-result-rank.rank-bronze { color: #c98a54; }
+
+.search-result-item--favep .search-result-title {
+  display: inline;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  white-space: normal;
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .search-result-item--favep .search-result-title,
+  .search-result-item--favep .search-result-rank {
+    font-size: 15px;
+  }
+}
+
+/* Na busca, informações de animes ficam em caixa alta.
+   Exclui True Characters e Peak Episodes, que exibem outros tipos de texto. */
+.search-result-item:not(.search-result-item--tc):not(.search-result-item--favep) .search-result-meta {
+  text-transform: uppercase;
+}

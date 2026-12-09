@@ -1516,6 +1516,10 @@ if ('scrollRestoration' in history) {
         const targetMode = tag.getAttribute('data-mode');
         if (!targetId || !targetMode) return;
         closeLightbox(true);
+        if (targetMode === 'favEpisodes') {
+          navigateToFavoriteEpisodeById(targetId);
+          return;
+        }
         navigateToAnimeInCategory(targetId, targetMode);
       });
 
@@ -2966,12 +2970,15 @@ if ('scrollRestoration' in history) {
       // Campo extra que aparece à esquerda do Studio, só quando o anime
       // tem um "malUrl" cadastrado (Watching Now / Plan to Watch — ver
       // showItem/renderMeta). O número vem direto da API pública do
-      // Jikan (api.jikan.moe, espelho não-oficial do MyAnimeList), então
+      // Jikan-Edge (serviço comunitário compatível com dados públicos do MAL), então
       // se a nota mudar lá no MAL, ela muda sozinha aqui também — sem
       // precisar editar nada no site. O valor fica em cache (localStorage)
       // por algumas horas pra não bater na API toda hora à toa.
       const SCORE_FIELD = { key: 'score', label: 'MAL Score', placeholder: '–' };
-      const MAL_SCORE_CACHE_KEY = 'myanimerank_mal_score_cache';
+      // V2 evita reaproveitar resultados vazios gravados quando a API antiga
+      // do Jikan já estava encerrada. Notas numéricas do cache antigo são migradas.
+      const MAL_SCORE_CACHE_KEY = 'myanimerank_mal_score_cache_v2';
+      const MAL_SCORE_LEGACY_CACHE_KEY = 'myanimerank_mal_score_cache';
       const MAL_SCORE_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 horas (nota já existe)
       // Quando o anime ainda não estreou (ou a nota do MAL ainda não
       // existe), o cache dura bem menos — assim, assim que ele ganhar
@@ -2987,7 +2994,27 @@ if ('scrollRestoration' in history) {
 
       function loadMalScoreCache() {
         try {
-          return JSON.parse(localStorage.getItem(MAL_SCORE_CACHE_KEY) || '{}');
+          const current = localStorage.getItem(MAL_SCORE_CACHE_KEY);
+          if (current) {
+            const parsed = JSON.parse(current);
+            return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+          }
+
+          // Preserva notas válidas já guardadas, mas descarta respostas vazias
+          // antigas que poderiam manter o campo sem nota mesmo após a migração.
+          const legacy = JSON.parse(localStorage.getItem(MAL_SCORE_LEGACY_CACHE_KEY) || '{}');
+          const migrated = {};
+          if (legacy && typeof legacy === 'object' && !Array.isArray(legacy)) {
+            Object.entries(legacy).forEach(([id, entry]) => {
+              if (entry && typeof entry.score === 'number' && Number.isFinite(entry.score)) {
+                migrated[id] = entry;
+              }
+            });
+          }
+          if (Object.keys(migrated).length) {
+            localStorage.setItem(MAL_SCORE_CACHE_KEY, JSON.stringify(migrated));
+          }
+          return migrated;
         } catch (e) {
           return {};
         }
@@ -3063,37 +3090,22 @@ if ('scrollRestoration' in history) {
         return result;
       }
 
-      // GET genérico no Jikan, já respeitando fila, limite e retry.
+      // GET direto no Jikan-Edge, respeitando fila, limite, timeout e retry.
+      // A API pública antiga api.jikan.moe foi descontinuada; esta alternativa
+      // mantém os endpoints por ID e oferece CORS aberto para uso no navegador.
       // Resolve com o JSON, ou null se o recurso não existe (404).
       // Rejeita só quando a API está indisponível.
-      //
-      // Se a conexão DIRETA com api.jikan.moe falhar por rede (timeout,
-      // DNS, provedor/firewall bloqueando — ex: ERR_CONNECTION_TIMED_OUT),
-      // tenta o mesmo endereço por proxies CORS públicos. Quando um proxy
-      // funciona, o site passa a usá-lo por 5 minutos antes de tentar a
-      // conexão direta de novo. Para desligar: JIKAN_USE_PROXY_FALLBACK = false.
-      const JIKAN_BASE = 'https://api.jikan.moe/v4';
-      const JIKAN_USE_PROXY_FALLBACK = true;
-      const JIKAN_PROXIES = [
-        url => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
-        url => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url)
-      ];
-      const JIKAN_PROXY_STICKY_MS = 5 * 60 * 1000;
-      let jikanPreferProxyUntil = 0;
+      const JIKAN_BASE = 'https://jikan.lucashdo.com/v1';
 
-      // Uma tentativa de GET com timeout. Devolve { ok, json, status }
+      // Uma tentativa de GET com timeout. Devolve { ok, json, status, res }
       // (status = null quando não houve resposta: timeout/rede/bloqueio).
-      async function jikanFetchOnce(url, requireData) {
+      async function jikanFetchOnce(url) {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
         const timer = ctrl ? setTimeout(() => ctrl.abort(), JIKAN_TIMEOUT_MS) : null;
         try {
           const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
           if (!res.ok) return { ok: false, json: null, status: res.status, res };
           const json = await res.json();
-          // Proxies podem devolver páginas/erros em vez do JSON do Jikan.
-          if (requireData && !(json && typeof json === 'object' && 'data' in json)) {
-            return { ok: false, json: null, status: null };
-          }
           return { ok: true, json, status: 200 };
         } catch (e) {
           return { ok: false, json: null, status: null };
@@ -3103,32 +3115,10 @@ if ('scrollRestoration' in history) {
       }
 
       async function jikanGetJson(path) {
-        const directUrl = JIKAN_BASE + path;
+        const url = JIKAN_BASE + path;
         for (let attempt = 0; attempt <= JIKAN_MAX_RETRIES; attempt++) {
           await waitForJikanSlot();
-
-          const tryDirect = () => jikanFetchOnce(directUrl, false);
-          const tryProxies = async () => {
-            if (!JIKAN_USE_PROXY_FALLBACK) return null;
-            for (const build of JIKAN_PROXIES) {
-              const pr = await jikanFetchOnce(build(directUrl), true);
-              if (pr.ok) { jikanPreferProxyUntil = Date.now() + JIKAN_PROXY_STICKY_MS; return pr; }
-            }
-            return null;
-          };
-
-          let r;
-          if (Date.now() < jikanPreferProxyUntil) {
-            r = await tryProxies();
-            if (!r) { jikanPreferProxyUntil = 0; r = await tryDirect(); }
-          } else {
-            r = await tryDirect();
-            // Sem resposta nenhuma (rede/bloqueio): tenta pelos proxies.
-            if (!r.ok && r.status === null) {
-              const viaProxy = await tryProxies();
-              if (viaProxy) r = viaProxy;
-            }
-          }
+          const r = await jikanFetchOnce(url);
           if (r.ok) return r.json;
 
           window.__jikanLastError = {
@@ -3137,13 +3127,18 @@ if ('scrollRestoration' in history) {
             attempt: attempt + 1,
             at: new Date().toISOString()
           };
-          try { console.warn('[MAL Score] falha ao consultar o Jikan:', window.__jikanLastError); } catch (e) {}
+          try {
+            console.warn('[MAL Score] falha ao consultar o Jikan:', window.__jikanLastError);
+          } catch (_) {}
+
           if (r.status === 404) return null;
           // Outros 4xx (fora o 429) não adianta repetir.
           if (r.status !== null && r.status !== 429 && r.status < 500) break;
-          const retryAfter = r.res ? parseInt(r.res.headers.get('Retry-After'), 10) : NaN;
-          const backoff = Number.isFinite(retryAfter)
-            ? retryAfter * 1000
+
+          const retryAfter = r.res?.headers?.get('Retry-After');
+          const retryAfterSeconds = parseInt(retryAfter, 10);
+          const backoff = Number.isFinite(retryAfterSeconds)
+            ? retryAfterSeconds * 1000
             : Math.min(2000 * Math.pow(2, attempt), 15000);
           jikanBlockedUntil = Date.now() + backoff;
         }
@@ -3297,7 +3292,26 @@ function getMetaFor(animeId) {
         const hasStudioList = normalizeStudioEntries(metaObj.studios).length > 0;
         const hasRewatchList = fields.some(f => f.key === 'rewatch') && normalizeStudioEntries(metaObj.rewatchs).length > 0;
         const hasSeasonList = normalizeStudioEntries(metaObj.airedSeasons).length > 0;
+        // Mobile: Rewatch "grande" ganha uma linha só pra ele (igual ao Studio).
+        // Studio e Rewatch grandes: uma linha pra cada. Só vale com Rewatch
+        // (sem MAL Score) — o CSS usa as classes rank-meta--rewatch-wide e
+        // rank-meta--studio-wide.
+        const COMPACT_REWATCH_MAX_CHARS = 14;
+        const hasRewatchField = fields.some(f => f.key === 'rewatch');
+        const hasScoreField = fields.some(f => f.key === 'score');
+        const rewatchListEntries = hasRewatchField ? normalizeStudioEntries(metaObj.rewatchs) : [];
+        const rewatchPlainText = String(metaObj.rewatch || '').trim();
+        const rewatchIsBig = hasRewatchField && !hasScoreField && (
+          rewatchListEntries.length
+            ? (rewatchListEntries.length > 1
+                || `${rewatchListEntries[0].season} ${rewatchListEntries[0].name}`.length > COMPACT_REWATCH_MAX_CHARS + 2)
+            : rewatchPlainText.length > COMPACT_REWATCH_MAX_CHARS
+        );
+        const studioIsBig = hasStudioList
+          || compactStudioParts.length > 1
+          || compactStudioRaw.length > COMPACT_STUDIO_MAX_CHARS;
         const useCompactMeta = fields.length <= 3
+          && !rewatchIsBig
           && !hasStudioList
           && !hasRewatchList
           && !hasSeasonList
@@ -3401,6 +3415,8 @@ function getMetaFor(animeId) {
         studioSeparatorResizeObserver?.disconnect();
         lightboxMeta.innerHTML = fieldsHtml;
         lightboxMeta.classList.toggle('rank-meta--compact', useCompactMeta);
+        lightboxMeta.classList.toggle('rank-meta--rewatch-wide', !useCompactMeta && rewatchIsBig);
+        lightboxMeta.classList.toggle('rank-meta--studio-wide', !useCompactMeta && rewatchIsBig && studioIsBig);
         lightboxMeta.classList.remove('is-meta-expanded');
         lightboxMeta.querySelectorAll('.rank-meta-studio-list').forEach(list => {
           studioSeparatorResizeObserver?.observe(list);
@@ -3461,7 +3477,7 @@ function getMetaFor(animeId) {
         studioSeparatorResizeObserver?.disconnect();
         lightboxMeta.style.gridTemplateColumns = 'repeat(3, 1fr)';
         lightboxMeta.innerHTML = fieldsHtml;
-        lightboxMeta.classList.remove('rank-meta--compact', 'is-meta-expanded');
+        lightboxMeta.classList.remove('rank-meta--compact', 'rank-meta--rewatch-wide', 'rank-meta--studio-wide', 'is-meta-expanded');
 
         if (malId) {
           const scoreEl = lightboxMeta.querySelector('.rank-meta-value[data-field="score"]');
@@ -6502,6 +6518,10 @@ function getMetaFor(animeId) {
           const targetId = btn.getAttribute('data-target-id');
           const targetMode = btn.getAttribute('data-mode');
           closeLightbox(true);
+          if (targetMode === 'favEpisodes') {
+            navigateToFavoriteEpisodeById(targetId);
+            return;
+          }
           if (typeof navigateToAnimeInCategory === 'function') {
             navigateToAnimeInCategory(targetId, targetMode);
           }
@@ -8926,7 +8946,7 @@ function getMetaFor(animeId) {
             ${mode === 'seasonRanks' ? seasonRankRatingHtml : ''}
             <div class="title-row">
               <h3 class="title-anime">${anime.title}</h3>
-              ${(ns && mode !== 'seasonRanks' && mode !== 'announced' && mode !== 'announced-unwatched' && mode !== 'upcoming') ? '<span class="ns-badge" title="Tem Next Season" aria-label="Tem Next Season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>' : ''}
+              ${(ns && mode !== 'seasonRanks' && mode !== 'announced' && mode !== 'announced-unwatched' && mode !== 'upcoming') ? '<span class="ns-badge" title="Tem Next Season" aria-label="Tem Next Season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 6 12 11 17 6"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg></span>' : ''}
               ${mode !== 'seasonRanks' ? seasonRankRatingHtml : ''}
             </div>
             ${mode === 'seasonRanks' ? `<div class="season-card-line">${seasonRankTypeHtml}${seasonRankEpisodesHtml}</div>` : ''}
@@ -10964,11 +10984,9 @@ function getMetaFor(animeId) {
       if (__workspaceAnimCleanup && __slideDir === 0) __workspaceAnimCleanup();
       if (container.firstElementChild !== list) container.replaceChildren(list);
       if (__slideDir && __prevList && __prevList !== list) playWorkspaceSwitch(__prevList, list, __slideDir, __slideAxis);
-      // Cada lista alterna a cada vez que é aberta (fase guardada por lista).
-      if (__lastRenderedCategory !== currentCategory) {
-        __nsPhaseByCategory[currentCategory] = !__nsPhaseByCategory[currentCategory];
-      }
-      list.classList.toggle('show-next-season', !!__nsPhaseByCategory[currentCategory]);
+      // O info é sempre o fixo em toda lista; o Next Season só aparece no hover do card.
+      // (Sem a classe .show-next-season na <ol>, o CSS já mostra info por padrão.)
+      list.classList.remove('show-next-season');
       __lastRenderedCategory = currentCategory;
       updatePageTexts();
       updateYearBar();
@@ -11654,6 +11672,49 @@ function getMetaFor(animeId) {
       }
     }
 
+    // Peak Episodes tem entradas próprias (ex.: "mha" e "mha-2") que podem
+    // pertencer ao mesmo anime. As tags do poster lightbox guardam o ID do
+    // episódio; portanto, a navegação deve localizar o índice desse ID em
+    // favoriteEpisodesData e rolar até aquele card específico, não até o
+    // anime relacionado.
+    function navigateToFavoriteEpisodeIndex(index) {
+      if (!Number.isInteger(index) || index < 0) return;
+      releaseBodyScrollForNavigation();
+      if (currentCategory !== 'favEpisodes') {
+        currentCategory = 'favEpisodes';
+        render();
+      }
+      const reveal = typeof window.triggerExpand === 'function'
+        ? Promise.resolve(window.triggerExpand())
+        : Promise.resolve();
+      reveal.then(() => {
+        const findAndScroll = (attemptsLeft) => {
+          const list = document.getElementById('animeRankingList');
+          const card = list && list.querySelector(`.fav-ep-card[data-fav-ep-index="${index}"]`);
+          if (card) {
+            card.classList.remove('hidden-item');
+            releaseBodyScrollForNavigation();
+            requestAnimationFrame(() => {
+              card.scrollIntoView({ behavior: 'auto', block: 'center', inline: 'nearest' });
+              document.querySelectorAll('.highlight-active').forEach(el => el.classList.remove('highlight-active'));
+              card.classList.add('highlight-active');
+              setTimeout(() => card.classList.remove('highlight-active'), 3000);
+            });
+            return;
+          }
+          if (attemptsLeft > 0) setTimeout(() => findAndScroll(attemptsLeft - 1), 80);
+        };
+        findAndScroll(18);
+      });
+    }
+
+    function navigateToFavoriteEpisodeById(episodeId) {
+      if (episodeId == null || typeof favoriteEpisodesData === 'undefined' || !Array.isArray(favoriteEpisodesData)) return;
+      const wantedId = String(episodeId);
+      const index = favoriteEpisodesData.findIndex(entry => entry && String(entry.id) === wantedId);
+      if (index !== -1) navigateToFavoriteEpisodeIndex(index);
+    }
+
     let __searchMarqueeInitialized = false;
     function initSearchMarquee() {
       if (__searchMarqueeInitialized) return;
@@ -11857,6 +11918,8 @@ function getMetaFor(animeId) {
       });
 
       function buildSearchRankHtml(entry) {
+        // Watching Now e Plan to Watch: sem número de posição (01, 02, 03...).
+        if (entry.tag === 'watching' || entry.tag === 'plan') return '';
         let rank = null;
         let usesHash = true;
 
@@ -12084,12 +12147,18 @@ function getMetaFor(animeId) {
           if (typeof t === 'string' && /[a-z]/.test(normalize(t))) out.push(t.trim());
         };
         if (!item) return out;
+
+        // Jikan-Edge usa camelCase; os nomes antigos ficam como fallback
+        // para manter compatibilidade com qualquer dado já em cache.
         push(item.title);
-        push(item.title_english);
+        push(item.titleEnglish || item.title_english);
         (Array.isArray(item.titles) ? item.titles : []).forEach(x => {
           if (x && x.type !== 'Japanese') push(x.title);
         });
-        (Array.isArray(item.title_synonyms) ? item.title_synonyms : []).forEach(push);
+        const synonyms = Array.isArray(item.titleSynonyms)
+          ? item.titleSynonyms
+          : (Array.isArray(item.title_synonyms) ? item.title_synonyms : []);
+        synonyms.forEach(push);
         return out;
       }
 
@@ -12114,7 +12183,8 @@ function getMetaFor(animeId) {
       }
 
       async function fetchAltTitlesBySearch(localTitle) {
-        const json = await jikanGetJson(`/anime?q=${encodeURIComponent(localTitle)}&limit=5`);
+        // Jikan-Edge não aceita o parâmetro `limit` nessa rota de pesquisa.
+        const json = await jikanGetJson(`/anime?q=${encodeURIComponent(localTitle)}`);
         const list = json && Array.isArray(json.data) ? json.data : [];
         const lt = normalize(localTitle);
         const namesOf = item => jikanTitlesOf(item).map(normalize);
@@ -12676,9 +12746,14 @@ function getMetaFor(animeId) {
             // (pôster vertical à esquerda e texto sobre ambient à direita).
             const usesAnnouncedCardStyle = entry.tag === 'upcoming' ||
               (entry.forcedCategory === 'announced' && entry.tag !== 'favep' && entry.tag !== 'trueCharacters');
+            const isFavEpisodeCard = entry.tag === 'favep';
             // Next Season vira a 3ª linha dentro do bloco de texto (como nas listas),
             // em todos os cards da busca, exceto Peak Episodes e True Characters.
             const nestNs = entry.tag !== 'favep' && entry.tag !== 'trueCharacters' && entry.tag !== 'upcoming';
+            // Cards "normais" da busca seguem o padrão das listas: #NN à esquerda do
+            // nome, info trocando com o Next Season no hover e as duas setinhas.
+            // Ficam de fora: Coming Soon (announced), Upcoming, Peak Episodes e True Characters.
+            const isListCard = !usesAnnouncedCardStyle && entry.tag !== 'favep' && entry.tag !== 'trueCharacters' && entry.tag !== 'upcoming';
             const nsStripHtml = (() => {
                       // No card de Peak Episodes (favep) não mostramos a faixa de
                       // "nova temporada anunciada" — ela não faz sentido nesse
@@ -12693,8 +12768,28 @@ function getMetaFor(animeId) {
                                 <div class="announce-track"><span class="announce-line">${nsLines[0]}</span></div>
                               </div>`;
                     })();
+            const metaLineHtml = (() => {
+              if (entry.tag === 'favep') {
+                return entry.anime.subtitle ? `<span class="search-result-meta">${entry.anime.subtitle}</span>` : '';
+              }
+              if (entry.tag !== 'watching') {
+                return entry.anime.info ? `<span class="search-result-meta">${String(entry.anime.info).split(/<br\s*\/?>/i)[0].trim()}</span>` : '';
+              }
+              const remaining = String(entry.anime.info || '')
+                .split(/<br\s*\/?>/i)[0]
+                .replace(/[-–:]?\s*Progress:\s*(?:\d+|-)\s*\/\s*(?:\d+|-)\s*/i, '')
+                .trim();
+              return remaining ? `<span class="search-result-meta">${remaining}</span>` : '';
+            })();
+            const progressHtml = entry.tag === 'watching' ? buildSearchProgressHtml(entry.anime, acc) : '';
+            // Card com info E Next Season: mostra o info e troca pelo Next Season no hover.
+            const altInfoNs = isListCard && !!nsStripHtml && !!metaLineHtml;
+            const nsBadgeHtml = (isListCard && nsStripHtml)
+              ? '<span class="ns-badge" title="Tem Next Season" aria-label="Tem Next Season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 6 12 11 17 6"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg></span>'
+              : '';
+            const useTitleRow = usesAnnouncedCardStyle || isListCard || isFavEpisodeCard;
             return `
-              <div class="search-result-item${entry.tag === 'trueCharacters' ? ' search-result-item--tc' : ''}${usesAnnouncedCardStyle ? ' search-result-item--ann' : ''}${entry.tag === 'watching' ? ' search-result-item--watching' : ''}${(entry.tag !== 'favep' && entry.tag !== 'trueCharacters' && !nextSeasonMap[entry.anime.id] && reserveNs !== false) ? ' search-result-item--no-ns' : ''}" data-idx="${i}" role="option" style="--acc: ${acc}; --acc-glow: ${accGlow};">
+              <div class="search-result-item${entry.tag === 'trueCharacters' ? ' search-result-item--tc' : ''}${isFavEpisodeCard ? ' search-result-item--favep' : ''}${isListCard ? ' search-result-item--list' : ''}${altInfoNs ? ' info-ns-alt' : ''}${usesAnnouncedCardStyle ? ' search-result-item--ann' : ''}${entry.tag === 'watching' ? ' search-result-item--watching' : ''}${(entry.tag !== 'favep' && entry.tag !== 'trueCharacters' && !nextSeasonMap[entry.anime.id] && reserveNs !== false && !isListCard) ? ' search-result-item--no-ns' : ''}" data-idx="${i}" role="option" style="--acc: ${acc}; --acc-glow: ${accGlow};">
                 <div class="search-result-card-inner">
                   <div class="search-result-ambient" aria-hidden="true"></div>
                   <div class="search-result-ambient-shade" aria-hidden="true"></div>
@@ -12703,24 +12798,13 @@ function getMetaFor(animeId) {
 
                   </div>
                   <div class="search-result-info">
-                    ${usesAnnouncedCardStyle ? '<div class="search-result-title-row">' : ''}${buildSearchRankHtml(entry)}
-                    <span class="search-result-title">${highlightTitle(entry.anime.title, query)}</span>${usesAnnouncedCardStyle ? '</div>' : ''}
+                    ${nsBadgeHtml}
+                    ${useTitleRow ? '<div class="search-result-title-row">' : ''}${buildSearchRankHtml(entry)}
+                    <span class="search-result-title">${highlightTitle(entry.anime.title, query)}</span>${useTitleRow ? '</div>' : ''}
                     ${(entry.__matchedAlias && entry.tag !== 'favep') ? `<span class="search-result-alias">aka: ${escapeHtml(entry.__matchedAlias)}</span>` : ''}
-                    ${(() => {
-                      if (entry.tag === 'favep') {
-                        return entry.anime.subtitle ? `<span class="search-result-meta">${entry.anime.subtitle}</span>` : '';
-                      }
-                      if (entry.tag !== 'watching') {
-                        return entry.anime.info ? `<span class="search-result-meta">${String(entry.anime.info).split(/<br\s*\/?>/i)[0].trim()}</span>` : '';
-                      }
-                      const remaining = String(entry.anime.info || '')
-                        .split(/<br\s*\/?>/i)[0]
-                        .replace(/[-–:]?\s*Progress:\s*(?:\d+|-)\s*\/\s*(?:\d+|-)\s*/i, '')
-                        .trim();
-                      const metaHtml = remaining ? `<span class="search-result-meta">${remaining}</span>` : '';
-                      return metaHtml + buildSearchProgressHtml(entry.anime, acc);
-                    })()}
-                    ${nestNs ? nsStripHtml : ''}
+                    ${altInfoNs ? `<div class="search-result-swap">${metaLineHtml}${nsStripHtml}</div>` : metaLineHtml}
+                    ${progressHtml}
+                    ${(nestNs && !altInfoNs) ? nsStripHtml : ''}
                   </div>
                     ${nestNs ? '' : nsStripHtml}
                 </div>
@@ -13353,35 +13437,9 @@ function getMetaFor(animeId) {
       }
 
       function navigateToFavoriteEpisode(index) {
-        if (!Number.isInteger(index) || index < 0) return;
-        releaseBodyScrollForNavigation();
-        if (currentCategory !== 'favEpisodes') {
-          currentCategory = 'favEpisodes';
-          render();
-        }
-        const reveal = typeof window.triggerExpand === 'function'
-          ? Promise.resolve(window.triggerExpand())
-          : Promise.resolve();
-        reveal.then(() => {
-          const attempts = 18;
-          const findAndScroll = (left) => {
-            const list = document.getElementById('animeRankingList');
-            const card = list && list.querySelector(`.fav-ep-card[data-fav-ep-index="${index}"]`);
-            if (card) {
-              card.classList.remove('hidden-item');
-              releaseBodyScrollForNavigation();
-              requestAnimationFrame(() => {
-                card.scrollIntoView({ behavior: 'auto', block: 'center', inline: 'nearest' });
-                document.querySelectorAll('.highlight-active').forEach(el => el.classList.remove('highlight-active'));
-                card.classList.add('highlight-active');
-                setTimeout(() => card.classList.remove('highlight-active'), 3000);
-              });
-              return;
-            }
-            if (left > 0) setTimeout(() => findAndScroll(left - 1), 80);
-          };
-          findAndScroll(attempts);
-        });
+        // A busca já fornece o índice exato; usa a mesma navegação central
+        // das tags do poster lightbox para manter um único comportamento.
+        navigateToFavoriteEpisodeIndex(index);
       }
 
       function selectResult(idx) {
