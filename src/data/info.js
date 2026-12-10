@@ -1878,6 +1878,25 @@ const rawWatchingData = [
     seasons: [12],
   },
   {
+    id: "lom",
+    img: "assets/images/watchingnow-images/watchingnow/lom.webp",
+    title: "Lord of Mysteries",
+    info: "1 temporada: 13 episódios",
+    studio: "B.CMAY PICTURES",
+    airedSeason: "2025-2026",
+  
+    mal: [
+      { label: "1 temporada", episodes: 13, malName: "Guimi Zhi Zhu: Xiaochou Pian", unwatched: true },
+      { label: "LOM Specials", episodes: 3,malName: "Guimi Zhi Zhu Specials", unwatched: true },
+    ],
+
+    seasons: [13, 3],
+
+    url: "https://www.anime-planet.com/anime/lord-of-mysteries",
+    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GEXH3W2EZ/lord-of-mysteries",
+    malUrl: "https://myanimelist.net/anime/49818/Guimi_Zhi_Zhu__Xiaochou_Pian",
+  },
+  {
     id: "gintama",
     img: "assets/images/watchingnow-images/watchingnow/gintama.webp",
     title: "Gintama",
@@ -3097,17 +3116,7 @@ const rawPlanToWatchData = [
     crunchyroll: "https://www.crunchyroll.com/pt-br/series/G79H23W70/ranking-of-kings",
     malUrl: "https://myanimelist.net/anime/40834/Ousama_Ranking",
   },
-  {
-    id: "lom",
-    img: "assets/images/plantowatch-images/plantowatch/lom.webp",
-    title: "Lord of Mysteries",
-    info: "1 temporada: 13 episódios",
-    studio: "B.CMAY PICTURES",
-    airedSeason: "2025",
-    url: "https://www.anime-planet.com/anime/lord-of-mysteries",
-    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GEXH3W2EZ/lord-of-mysteries",
-    malUrl: "https://myanimelist.net/anime/49818/Guimi_Zhi_Zhu__Xiaochou_Pian",
-  },
+
   {
     id: "takopi",
     img: "assets/images/plantowatch-images/plantowatch/takopi.webp",
