@@ -4594,8 +4594,10 @@ const mechaIds = ["code-geass", "cyberpunk", "trapped-in-a-dating-sim", "eighty-
 // Next Season Map — status/anúncios de próximas temporadas por id.
 const nextSeasonMap = {
   // jan 27
+  "one-piece#3": { info: "The One Piece (REMAKE) in Jan 2027" },
   "shangri-la-frontier": { info: "Season 3 in Jan 2027" },
   "mashle": { info: "Season 3 in Jan 2027" },
+  "lom": { info: "Season 2 in Jan 2027" },
   "the-worlds-finest-assassin": { info: "Season 2 in Jan 2027" },
   "i-got-a-cheat-skill": { info: "Season 2 in Jan 2027" },
   "opm": { info: "Season 3 II in Jan 2027" },
@@ -4630,7 +4632,7 @@ const nextSeasonMap = {
 
   "healing-magic": { info: "Season 2 in Production" },//ago 24
 
-  "solo-leveling": { info: "New Movie in Production" },//mar 25
+  "solo-leveling": { info: "New Movie: Beyond the System in Production" },//mar 25
 
   "makeine": { info: "Season 2 in Production" },//apr 25
 

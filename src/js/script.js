@@ -1869,13 +1869,6 @@ if ('scrollRestoration' in history) {
 
       let lastFocused = null;
       let currentItem = null;
-      // One Piece e Haikyuu têm duas entradas de Next Season Map. O índice
-      // só avança quando a sessão do posterlightbox é fechada, nunca durante
-      // a navegação interna entre cards.
-      const ANNOUNCED_OVERLAY_CYCLE_IDS = new Set(['one-piece', 'haikyuu']);
-      const announcedOverlayCycleIndexes = new Map();
-      let lightboxOpeningCycleId = null;
-      let lightboxOpeningCycleIndex = null;
       let sequelPosterDefaultSrc = '';
       let sequelPosterAltSrc = '';
       let sequelPosterActive = false;
@@ -5098,20 +5091,13 @@ function getMetaFor(animeId) {
           || planToWatchData.find(a => a.id === item.id)
           || upcomingAnimeData.find(a => a.id === item.id);
         const explicitNextSeasonKey = item.getAttribute('data-ns-key') || '';
-        let selectedNextSeasonKey = explicitNextSeasonKey || item.id;
-        // Fora da própria lista Announced Sequels, One Piece e Haikyuu
-        // alternam entre a entrada principal (#1) e a #2. O índice fica
-        // congelado enquanto o lightbox está aberto e só muda ao fechá-lo.
-        if (!explicitNextSeasonKey
-            && currentCategory !== 'announced'
-            && ANNOUNCED_OVERLAY_CYCLE_IDS.has(item.id)) {
-          const announcedKeys = getAnnouncedKeys(item.id);
-          if (announcedKeys.length > 1) {
-            const orderedKeys = [item.id, ...announcedKeys.filter(key => key !== item.id)];
-            const cycleIndex = (announcedOverlayCycleIndexes.get(item.id) || 0) % orderedKeys.length;
-            selectedNextSeasonKey = orderedKeys[cycleIndex];
-          }
-        }
+        // Usa a mesma entrada que está visível na faixa do card atual.
+        // Cards de Announced Sequels preservam sua chave específica.
+        const selectedNextSeasonKey = getActiveNextSeasonKey(
+          item.id,
+          currentCategory,
+          explicitNextSeasonKey
+        ) || explicitNextSeasonKey || item.id;
         const sequelInfo = nextSeasonMap[selectedNextSeasonKey];
         // Banner: automático pela pasta (ou manual via "banner" no info.js)
         applyLightboxBanner(sequelAnimeSource);
@@ -5931,23 +5917,9 @@ function getMetaFor(animeId) {
       }
 
       function openLightbox(item, options = {}) {
-        // Inicia o ciclo apenas em uma abertura nova. Se trocar de anime
-        // usando setas/swipe enquanto o lightbox está aberto, não reinicia
-        // nem avança esse estado até a camada ser fechada.
-        if (!lightbox.classList.contains('open')) {
-          lightboxOpeningCycleId = null;
-          lightboxOpeningCycleIndex = null;
-          const explicitNextSeasonKey = item && item.getAttribute('data-ns-key');
-          if (item && !explicitNextSeasonKey && currentCategory !== 'announced'
-              && ANNOUNCED_OVERLAY_CYCLE_IDS.has(item.id)) {
-            const announcedKeys = getAnnouncedKeys(item.id);
-            if (announcedKeys.length > 1) {
-              const orderedKeys = [item.id, ...announcedKeys.filter(key => key !== item.id)];
-              lightboxOpeningCycleId = item.id;
-              lightboxOpeningCycleIndex = (announcedOverlayCycleIndexes.get(item.id) || 0) % orderedKeys.length;
-            }
-          }
-        }
+        // A rotação é controlada pela entrada/saída da lista, não pela
+        // abertura ou fechamento do lightbox. Assim o pôster sempre combina
+        // com a temporada que o card está mostrando.
         // Renderiza a imagem e os dados antes de abrir a camada, evitando
         // qualquer quadro vazio ou atraso perceptível na abertura.
         randomPlanNavigation = options.randomPlan === true;
@@ -6023,16 +5995,8 @@ function getMetaFor(animeId) {
         if (altOnlyNavSticky) setAlternativeOnlyNavigationMode(false, true);
         else altOnlyNavSticky = false;
         const wasLightboxOpen = lightbox.classList.contains('open');
-        if (wasLightboxOpen && lightboxOpeningCycleId && lightboxOpeningCycleIndex != null) {
-          const cycleId = lightboxOpeningCycleId;
-          const announcedKeys = getAnnouncedKeys(cycleId);
-          const orderedKeys = [cycleId, ...announcedKeys.filter(key => key !== cycleId)];
-          if (orderedKeys.length > 1) {
-            announcedOverlayCycleIndexes.set(cycleId, (lightboxOpeningCycleIndex + 1) % orderedKeys.length);
-          }
-        }
-        lightboxOpeningCycleId = null;
-        lightboxOpeningCycleIndex = null;
+        // Não avança o Next Season Map ao fechar: a próxima entrada só
+        // muda quando o usuário sair desta lista e voltar para ela.
         lightboxRenderToken++;
         pendingItem = null;
         sequelPosterToggleToken++;
@@ -8681,8 +8645,12 @@ function getMetaFor(animeId) {
         }
       }
       // Seasons & Movies não mostra o aviso do Next Season Map.
-      const ns = mode === 'seasonRanks' ? null : nextSeasonMap[anime.nsKey || anime.id];
-      const nsLines = ns ? String(ns.info).split(/<\/br>|<br\s*\/?>/i).map(s => formatNextSeasonText(s.trim())).filter(Boolean) : [];
+      // Nos cards comuns, reúne todas as chaves do anime (id, id#2, id#3...).
+      // Nos cards específicos de Announced Sequels, respeita apenas anime.nsKey.
+      const nsLines = mode === 'seasonRanks'
+        ? []
+        : getNextSeasonMapLines(anime.id, anime.nsKey || '', mode);
+      const ns = nsLines.length > 0;
       const isMulti = nsLines.length > 1;
 
       let stripHtml = ns ? `
@@ -10272,18 +10240,125 @@ function getMetaFor(animeId) {
     };
 
     // Um anime pode ter mais de uma entrada em nextSeasonMap usando chaves
-    // "id", "id#2", "id#3"... (ex: "one-piece" e "one-piece#2"). Cada chave
-    // vira um card, no grupo da sua própria data.
+    // "id", "id#2", "id#3"... Cada chave vira um card na sua própria data.
+    // A ordenação numérica mantém sempre a sequência #1, #2, #3...
     function getAnnouncedKeys(id) {
-      return Object.keys(nextSeasonMap).filter(k => k === id || k.startsWith(id + '#'));
+      return Object.keys(nextSeasonMap)
+        .filter(k => k === id || k.startsWith(id + '#'))
+        .sort((a, b) => {
+          if (a === id) return -1;
+          if (b === id) return 1;
+          const suffixA = a.slice(id.length + 1);
+          const suffixB = b.slice(id.length + 1);
+          const numA = /^\d+$/.test(suffixA) ? Number(suffixA) : Infinity;
+          const numB = /^\d+$/.test(suffixB) ? Number(suffixB) : Infinity;
+          if (numA !== numB) return numA - numB;
+          return a.localeCompare(b, undefined, {numeric: true});
+        });
     }
 
-    // Define qual entrada do Next Season Map alimenta a prévia de Announced
-    // Sequels no posterlightbox. Um item vindo diretamente da lista mantém
-    // sua própria chave. No All Ranking, One Piece e Haikyuu priorizam a
-    // entrada extra (#2) quando o código precisa de UMA arte padrão; quando
-    // ambos têm várias entradas, todas as datas continuam aparecendo juntas
-    // na tag combinada e cada metade mantém sua própria prévia.
+    // Cada lista mantém sua própria posição de rotação por anime.
+    // O índice avança quando o usuário sai da lista e volta para ela;
+    // o Poster Lightbox consulta exatamente a mesma entrada ativa.
+    const nextSeasonListCycleIndexes = new Map();
+    const nextSeasonListVisited = new Set();
+
+    // Retorna uma única chave ativa por anime/lista. Cada lista tem seu
+    // próprio índice, para que voltar ao All Ranking não altere a seleção
+    // que aparece, por exemplo, em Watching Now.
+    function getActiveNextSeasonKey(id, mode = currentCategory, explicitKey = '') {
+      const keys = getAnnouncedKeys(id);
+      if (explicitKey && keys.includes(explicitKey)) return explicitKey;
+      if (!keys.length) return null;
+      const cycleId = `${mode || 'all'}:${id}`;
+      const index = nextSeasonListCycleIndexes.get(cycleId) || 0;
+      return keys[index % keys.length];
+    }
+
+    // Lê somente as linhas da entrada atualmente selecionada. Se essa
+    // entrada tiver várias linhas próprias, elas continuam rotacionando
+    // dentro da faixa normalmente.
+    function getNextSeasonMapLines(id, explicitKey = '', mode = currentCategory) {
+      const key = getActiveNextSeasonKey(id, mode, explicitKey);
+      const info = key ? nextSeasonMap[key]?.info : null;
+      if (!info) return [];
+      return String(info)
+        .split(/<\/br>|<br\s*\/?>/i)
+        .map(line => formatNextSeasonText(line.trim()))
+        .filter(Boolean);
+    }
+
+    // Registra uma visita à lista. Na primeira vez mantém a entrada #1;
+    // nas próximas entradas na mesma lista avança uma posição (#2, #3...).
+    function registerNextSeasonListVisit(mode, data) {
+      if (['announced', 'favEpisodes', 'trueCharacters', 'seasonRanks'].includes(mode)
+          || !Array.isArray(data)) return;
+      const seenAnime = new Set();
+      data.forEach(anime => {
+        if (!anime || !anime.id || seenAnime.has(anime.id)) return;
+        seenAnime.add(anime.id);
+        const keys = getAnnouncedKeys(anime.id);
+        if (keys.length < 2) return;
+        const cycleId = `${mode || 'all'}:${anime.id}`;
+        if (nextSeasonListVisited.has(cycleId)) {
+          const current = nextSeasonListCycleIndexes.get(cycleId) || 0;
+          nextSeasonListCycleIndexes.set(cycleId, (current + 1) % keys.length);
+        } else {
+          nextSeasonListVisited.add(cycleId);
+          nextSeasonListCycleIndexes.set(cycleId, 0);
+        }
+      });
+    }
+
+    // Atualiza também listas reaproveitadas do cache. Sem isso o HTML antigo
+    // continuaria mostrando a faixa combinada quando o usuário voltasse.
+    function syncNextSeasonMapStrips(list, mode = currentCategory) {
+      if (!list) return;
+      list.querySelectorAll('.anime-item:not(.anime-item--placeholder)').forEach(item => {
+        const explicitKey = item.getAttribute('data-ns-key') || '';
+        const key = getActiveNextSeasonKey(item.id, mode, explicitKey);
+        if (!key) return;
+        const info = nextSeasonMap[key]?.info;
+        if (!info) return;
+        const lines = String(info)
+          .split(/<\/br>|<br\s*\/?>/i)
+          .map(line => formatNextSeasonText(line.trim()))
+          .filter(Boolean);
+        if (!lines.length) return;
+
+        const meta = item.querySelector('.meta');
+        if (!meta) return;
+        let strip = meta.querySelector('.announce-strip--meta');
+        if (!strip) {
+          strip = document.createElement('div');
+          strip.className = 'announce-strip announce-strip--meta';
+          const infoRow = meta.querySelector('.info-row');
+          const titleRow = meta.querySelector('.title-row');
+          if (infoRow) infoRow.after(strip);
+          else if (titleRow) titleRow.after(strip);
+          else meta.appendChild(strip);
+        }
+
+        strip.removeAttribute('data-rotate-ready');
+        if (lines.length > 1) strip.setAttribute('data-lines', JSON.stringify(lines));
+        else strip.removeAttribute('data-lines');
+
+        let track = strip.querySelector('.announce-track');
+        if (!track) {
+          track = document.createElement('div');
+          track.className = 'announce-track';
+          strip.appendChild(track);
+        }
+        track.style.animation = 'none';
+        track.style.removeProperty('animation-duration');
+        track.style.removeProperty('--marquee-distance');
+        track.innerHTML = `<span class="announce-line">${lines[0]}</span>`;
+      });
+    }
+
+    // Define a entrada correta para a prévia de Announced Sequels. Um item
+    // vindo diretamente da lista mantém sua própria chave; fora dela, o
+    // Poster Lightbox usa a mesma chave ativa que a faixa do card.
     function getPreferredAnnouncedKey(id, keys = getAnnouncedKeys(id), explicitKey = '') {
       if (explicitKey && keys.includes(explicitKey)) return explicitKey;
       if ((id === 'one-piece' || id === 'haikyuu') && keys.includes(id + '#2')) {
@@ -10346,7 +10421,10 @@ function getMetaFor(animeId) {
         getComingSoonKeys(anime.id).forEach(key => {
           const g = getAnnouncedDateGroup(key);
           if (!groups.has(g.key)) groups.set(g.key, { g, items: [] });
-          groups.get(g.key).items.push({ card: key === anime.id ? anime : { ...anime, nsKey: key }, unwatched });
+          // Toda entrada, inclusive a chave-base, recebe nsKey explícita.
+          // Assim cada card Announced Sequels e seu Poster Lightbox usam
+          // exatamente a mesma chave (#1, #2, #3...).
+          groups.get(g.key).items.push({ card: { ...anime, nsKey: key }, unwatched });
         });
       });
 
@@ -10908,6 +10986,10 @@ function getMetaFor(animeId) {
       if (UNAVAILABLE_MODES.has(currentCategory)) currentCategory = 'all';
       // O ano filtrado é de cada lista: ao trocar de lista, limpa.
       if (__lastRenderedCategory && __lastRenderedCategory !== currentCategory) { __selectedYear = null; __selectedPeriod = null; __selectedStudio = null; __selectedPlot = null; }
+      const categoryVisitData = getRenderData(currentCategory);
+      if (__lastRenderedCategory !== currentCategory) {
+        registerNextSeasonListVisit(currentCategory, categoryVisitData);
+      }
       if (__cancelScrollRestore) __cancelScrollRestore();
       __posterRenderGeneration++;
       __posterLoadJobs.length = 0;
@@ -10940,7 +11022,7 @@ function getMetaFor(animeId) {
             ? 'mode-season-ranks'
             : 'mode-true-characters';
         list.className = 'ranking ' + rankingModeClass + ' category-' + currentCategory;
-        const data = getRenderData(currentCategory);
+        const data = categoryVisitData;
         const usesStandardCards = currentCategory !== 'watching'
           && currentCategory !== 'announced'
           && currentCategory !== 'favEpisodes';
@@ -10984,6 +11066,9 @@ function getMetaFor(animeId) {
       if (__workspaceAnimCleanup && __slideDir === 0) __workspaceAnimCleanup();
       if (container.firstElementChild !== list) container.replaceChildren(list);
       if (__slideDir && __prevList && __prevList !== list) playWorkspaceSwitch(__prevList, list, __slideDir, __slideAxis);
+      // Sincroniza a faixa com a entrada ativa mesmo quando a lista veio do
+      // cache. Assim cada retorno mostra uma única chave diferente.
+      syncNextSeasonMapStrips(list, currentCategory);
       // O info é sempre o fixo em toda lista; o Next Season só aparece no hover do card.
       // (Sem a classe .show-next-season na <ol>, o CSS já mostra info por padrão.)
       list.classList.remove('show-next-season');
@@ -12760,9 +12845,8 @@ function getMetaFor(animeId) {
                       // contexto (o card é sobre um episódio específico, não sobre
                       // o anime como um todo).
                       if (entry.tag === 'favep' || entry.tag === 'upcoming') return '';
-                      const ns = nextSeasonMap[entry.anime.id];
-                      if (!ns) return '';
-                      const nsLines = String(ns.info).split(/<\/br>|<br\s*\/?>/i).map(s => formatNextSeasonText(s.trim())).filter(Boolean);
+                      const nsLines = getNextSeasonMapLines(entry.anime.id);
+                      if (!nsLines.length) return '';
                       const isMulti = nsLines.length > 1;
                       return `<div class="announce-strip search-result-next-season"${isMulti ? ` data-lines='${JSON.stringify(nsLines).replace(/'/g, "&apos;")}'` : ''}>
                                 <div class="announce-track"><span class="announce-line">${nsLines[0]}</span></div>
@@ -12789,7 +12873,7 @@ function getMetaFor(animeId) {
               : '';
             const useTitleRow = usesAnnouncedCardStyle || isListCard || isFavEpisodeCard;
             return `
-              <div class="search-result-item${entry.tag === 'trueCharacters' ? ' search-result-item--tc' : ''}${isFavEpisodeCard ? ' search-result-item--favep' : ''}${isListCard ? ' search-result-item--list' : ''}${altInfoNs ? ' info-ns-alt' : ''}${usesAnnouncedCardStyle ? ' search-result-item--ann' : ''}${entry.tag === 'watching' ? ' search-result-item--watching' : ''}${(entry.tag !== 'favep' && entry.tag !== 'trueCharacters' && !nextSeasonMap[entry.anime.id] && reserveNs !== false && !isListCard) ? ' search-result-item--no-ns' : ''}" data-idx="${i}" role="option" style="--acc: ${acc}; --acc-glow: ${accGlow};">
+              <div class="search-result-item${entry.tag === 'trueCharacters' ? ' search-result-item--tc' : ''}${isFavEpisodeCard ? ' search-result-item--favep' : ''}${isListCard ? ' search-result-item--list' : ''}${altInfoNs ? ' info-ns-alt' : ''}${usesAnnouncedCardStyle ? ' search-result-item--ann' : ''}${entry.tag === 'watching' ? ' search-result-item--watching' : ''}${(entry.tag !== 'favep' && entry.tag !== 'trueCharacters' && !getNextSeasonMapLines(entry.anime.id).length && reserveNs !== false && !isListCard) ? ' search-result-item--no-ns' : ''}" data-idx="${i}" role="option" style="--acc: ${acc}; --acc-glow: ${accGlow};">
                 <div class="search-result-card-inner">
                   <div class="search-result-ambient" aria-hidden="true"></div>
                   <div class="search-result-ambient-shade" aria-hidden="true"></div>
@@ -12953,7 +13037,7 @@ function getMetaFor(animeId) {
           // Cada pedaço (piece) é uma fileira. Se ALGUM card da fileira tem a
           // faixa de "nova temporada", todos reservam o espaço dela (ficam
           // alinhados); se nenhum tem, ninguém reserva o espaço extra.
-          const rowHasNs = pc.items.some(e => e.tag !== 'favep' && !!nextSeasonMap[e.anime.id]);
+          const rowHasNs = pc.items.some(e => e.tag !== 'favep' && getNextSeasonMapLines(e.anime.id).length > 0);
           const reserveNs = expandedLayout ? rowHasNs : true;
           const itemsHtml = pc.items.map(entry => buildResultItemHtml(entry, idxCounter++, acc, accGlow, query, reserveNs)).join('');
           const style = expandedLayout
@@ -13254,7 +13338,7 @@ function getMetaFor(animeId) {
         const pvPerRow = (mode === 'trueCharacters' || mode === 'announced') ? Math.min(2, pvBase) : pvBase;
         const pvRowHasNs = [];
         for (let k = 0; k < picked.length; k += pvPerRow) {
-          pvRowHasNs.push(picked.slice(k, k + pvPerRow).some(p => p.entry.tag !== 'favep' && !!nextSeasonMap[p.entry.anime.id]));
+          pvRowHasNs.push(picked.slice(k, k + pvPerRow).some(p => p.entry.tag !== 'favep' && getNextSeasonMapLines(p.entry.anime.id).length > 0));
         }
         picked.forEach(({ section, entry }, pi) => {
           const acc = section.color || '#e2e8f0';
