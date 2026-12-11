@@ -1897,6 +1897,25 @@ const rawWatchingData = [
     malUrl: "https://myanimelist.net/anime/49818/Guimi_Zhi_Zhu__Xiaochou_Pian",
   },
   {
+    id: "takopi",
+    img: "assets/images/watchingnow-images/watchingnow/takopi.webp",
+    title: "Takopi's Original Sin",
+    info: "6 episódios",
+    studio: "Enishiya",
+    airedSeason: "2025",
+
+    seasons: [6],
+
+    mal: [
+      { label: "1 temporada", episodes: 6, malName: "Takopii no Genzai", unwatched: true },
+    ],
+
+    url: "https://www.anime-planet.com/anime/takopis-original-sin",
+    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GKEH2G0X4/takopis-original-sin",
+    malUrl: "https://myanimelist.net/anime/60489/Takopii_no_Genzai",
+
+  },
+  {
     id: "gintama",
     img: "assets/images/watchingnow-images/watchingnow/gintama.webp",
     title: "Gintama",
@@ -3117,17 +3136,6 @@ const rawPlanToWatchData = [
     malUrl: "https://myanimelist.net/anime/40834/Ousama_Ranking",
   },
 
-  {
-    id: "takopi",
-    img: "assets/images/plantowatch-images/plantowatch/takopi.webp",
-    title: "Takopi's Original Sin",
-    info: "1 temporada: 6 episódios",
-    studio: "Enishiya",
-    airedSeason: "2025-2025",
-    url: "https://www.anime-planet.com/anime/takopis-original-sin",
-    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GKEH2G0X4/takopis-original-sin",
-    malUrl: "https://myanimelist.net/anime/60489/Takopii_no_Genzai",
-  },
   {
     id: "monster",
     img: "assets/images/plantowatch-images/plantowatch/monster.webp",
