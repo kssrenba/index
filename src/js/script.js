@@ -397,7 +397,6 @@ if ('scrollRestoration' in history) {
             <div class="new-posterlightbox-position" aria-label="Posição no ranking"></div>
             <img class="new-posterlightbox-logo" alt="" decoding="async">
             <div class="new-posterlightbox-info"></div>
-            <div class="new-posterlightbox-tags" aria-label="Formato, classificação e gêneros"></div>
             <div class="new-posterlightbox-synopsis"></div>
             <div class="new-posterlightbox-meta"></div>
             <div class="new-posterlightbox-ranks"></div>
@@ -415,7 +414,6 @@ if ('scrollRestoration' in history) {
       const newPosterInfo = newPosterStyleView.querySelector('.new-posterlightbox-info');
       const newPosterPosition = newPosterStyleView.querySelector('.new-posterlightbox-position');
       const newPosterSynopsis = newPosterStyleView.querySelector('.new-posterlightbox-synopsis');
-      const newPosterTags = newPosterStyleView.querySelector('.new-posterlightbox-tags');
       const newPosterMeta = newPosterStyleView.querySelector('.new-posterlightbox-meta');
       const newPosterRanks = newPosterStyleView.querySelector('.new-posterlightbox-ranks');
       const newPosterTabPanel = newPosterStyleView.querySelector('.new-posterlightbox-tab-panel');
@@ -906,36 +904,6 @@ if ('scrollRestoration' in history) {
           : '';
         if (newPosterSynopsis) newPosterSynopsis.textContent = synopsisText;
 
-        // Formato (TV/Filme/ONA/OVA), classificação indicativa e gêneros: campos
-        // opcionais `format`, `age` e `genres` do mesmo objeto no info.js.
-        if (newPosterTags) {
-          newPosterTags.replaceChildren();
-          const fmt = typeof synopsisEntry?.format === 'string' ? synopsisEntry.format.trim() : '';
-          const age = synopsisEntry?.age != null ? String(synopsisEntry.age).trim().toUpperCase() : '';
-          const genres = Array.isArray(synopsisEntry?.genres)
-            ? synopsisEntry.genres.map(g => String(g || '').trim()).filter(Boolean)
-            : [];
-          if (age) {
-            const badge = document.createElement('span');
-            badge.className = 'new-posterlightbox-badge new-posterlightbox-badge--age';
-            badge.dataset.age = age;
-            badge.textContent = age;
-            newPosterTags.appendChild(badge);
-          }
-          if (fmt) {
-            const badge = document.createElement('span');
-            badge.className = 'new-posterlightbox-badge new-posterlightbox-badge--format';
-            badge.textContent = fmt;
-            newPosterTags.appendChild(badge);
-          }
-          genres.forEach(g => {
-            const chip = document.createElement('span');
-            chip.className = 'new-posterlightbox-chip';
-            chip.textContent = g;
-            newPosterTags.appendChild(chip);
-          });
-        }
-
         if (newPosterRanks) {
           newPosterRanks.replaceChildren();
           const listClone = cloneForNewPosterPanel(lightboxList);
@@ -1041,6 +1009,19 @@ if ('scrollRestoration' in history) {
       function updateNewPosterStyleAvailability(item) {
         const token = ++newPosterAssetToken;
         const itemId = item && item.id ? String(item.id).trim() : '';
+        // Demon Slayer e 86 Eighty-Six usam o mesmo ajuste: logos maiores,
+        // deslocados para cima para preservar a posição da sinopse e do restante.
+        if (itemId === 'demon-slayer' || itemId === 'eighty-six') {
+          newPosterLogoImg.style.setProperty('height', '150px', 'important');
+          newPosterLogoImg.style.setProperty('max-height', '150px', 'important');
+          newPosterLogoImg.style.setProperty('margin-bottom', '-22px', 'important');
+          newPosterLogoImg.style.setProperty('transform', 'translateY(-38px)', 'important');
+        } else {
+          newPosterLogoImg.style.removeProperty('height');
+          newPosterLogoImg.style.removeProperty('max-height');
+          newPosterLogoImg.style.removeProperty('margin-bottom');
+          newPosterLogoImg.style.removeProperty('transform');
+        }
         const isDesktop = window.matchMedia('(min-width: 761px)').matches;
         const finishSwitch = () => newPosterStyleView.classList.remove('is-switching');
         const hideStyleBtn = () => {
