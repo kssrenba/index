@@ -1678,6 +1678,26 @@ const rawWatchingData = [
       eps: ["1-2", "50", "57", "75", "106", "114", "124-125", "135", "137", "150", "155", "164", "166", "171", "173-174", "176", "185", "189", "209", "252"],
     },
   },
+  {
+    id: "genius-prince",
+    img: "assets/images/watchingnow-images/watchingnow/genius-prince.webp",
+    title: "The Genius Prince's Guide to Raising a Nation Out of Debt",
+    info: "12 episódios",
+    studio: " Yokohama Animation Lab",
+    airedSeason: "2022",
+
+    season: null,
+    seasons: [12],
+
+    url: "https://www.anime-planet.com/anime/the-genius-princes-guide-to-raising-a-nation-out-of-debt",
+    crunchyroll: "https://www.crunchyroll.com/pt-br/series/GQWH0M7QP/",
+    malUrl: "https://myanimelist.net/anime/47159/Tensai_Ouji_no_Akaji_Kokka_Saisei_Jutsu",
+  
+    mal: [
+      { label: "1ª temporada", episodes: 201, malName: "Gintama", unwatched: true },
+    ],
+
+  },
 
   // Fall 2026
   {
